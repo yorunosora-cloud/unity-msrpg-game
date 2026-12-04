@@ -81,6 +81,22 @@ chemistry_spectrum-lighthouse_boss_bunsen,분젠,Chemistry,아날리티카 연�
 chemistry_spectrum-lighthouse_boss_kirchhoff,키르히호프,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·키르히호프.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Kirchhoff
 chemistry_spectrum-lighthouse_boss_moseley,모즐리,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·모즐리.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Moseley
 
+# 오비탈 혁명파 — 전자구름의 혼돈 지대(알케미아 다섯 번째·마지막 던전): HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
+# 공통 잡몹 4종(양자수 정령, 전 구역) + 구역 전용 3종(중간보스 작은 버전, 불확정→파동→상대론 구역 고정 진행)
+chemistry_electron-cloud_normal_principal-spirit,주양자수 정령,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Normal,양자수정령,Swarm,전 구역,Chemistry,70,5,40,크기변화박치기:근접,10,1,,,,크기와 에너지(n)를 나타내는 정령. n이 클수록 크고 느리게 부딪힌다.,
+chemistry_electron-cloud_normal_azimuthal-spirit,방위 양자수 정령,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Normal,양자수정령,Swarm,전 구역,Chemistry,65,4,40,모양변형:원거리,10,1,,,,모양(l)을 나타내는 정령. 공·아령 모양으로 변하며 공격 형태가 바뀐다.,
+chemistry_electron-cloud_normal_magnetic-spirit,자기 양자수 정령,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Normal,양자수정령,Solo,전 구역,Chemistry,65,4,40,방향전환발사:원거리,10,1,,,,방향(m)을 나타내는 정령. 공격 방향을 계속 바꿔 발사한다.,
+chemistry_electron-cloud_normal_spin-spirit,스핀 양자수 정령,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Normal,양자수정령,Swarm,전 구역,Chemistry,70,5,40,반대회전협공:근접,10,1,,,,스핀(±½)을 나타내는 정령. 두 마리가 반대로 회전하며 협공한다.,
+chemistry_electron-cloud_normal_tiny-s-vine,작은 s 덩굴,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Normal,구름덩굴,Solo,지상·불확정 구역,Chemistry,75,5,45,흔들덮침:근접,10,1,,,,s 오비탈 덩굴의 작은 버전. 짧게 흔들리며 덮친다.,
+chemistry_electron-cloud_normal_tiny-p-vine,작은 p 덩굴,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Normal,구름덩굴,Solo,지상·파동 구역,Chemistry,85,6,46,아령휘두르기:근접,11,1,,,,p 오비탈 덩굴의 작은 버전. 아령 모양으로 휘두른다.,
+chemistry_electron-cloud_normal_tiny-d-vine,작은 d 덩굴,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Normal,구름덩굴,Swarm,지상·상대론 구역,Chemistry,90,6,48,네잎회전:광역,11,1,,,,d 오비탈 덩굴의 작은 버전. 네잎 모양으로 회전한다.,
+chemistry_electron-cloud_miniboss_s-vine,s 오비탈 덩굴,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,MiniBoss,구름덩굴,Solo,지상·불확정 구역,Chemistry,110,7,70,흔들리는위치:이동형; 구형확산:장판,17,2,,,,공 모양 오비탈로 거대해진 구름덩굴. 위치가 흔들리며 사방으로 퍼진다 — 입문 관문.,
+chemistry_electron-cloud_miniboss_p-vine,p 오비탈 덩굴,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,MiniBoss,구름덩굴,Solo,지상·파동 구역,Chemistry,120,7,80,세방향아령:광역; 마디틈:장판,19,3,,,,아령 모양 오비탈로 거대해진 구름덩굴. 세 방향으로 휘두르며 가운데 마디만 안전하다.,
+chemistry_electron-cloud_miniboss_d-vine,d 오비탈 덩굴,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,MiniBoss,구름덩굴,Solo,지상·상대론 구역,Chemistry,140,8,95,네잎회전:광역; 교차마디:장판,21,3,,,,네잎 모양 오비탈로 거대해진 구름덩굴. 회전하며 두 마디면 틈만 안전하다 — 최고 난이도.,
+chemistry_electron-cloud_boss_heisenberg,하이젠베르크,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·하이젠베르크.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Heisenberg
+chemistry_electron-cloud_boss_schrodinger,슈뢰딩거,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·슈뢰딩거.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Schrodinger
+chemistry_electron-cloud_boss_dirac,디랙,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·디랙.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Dirac
+
 # ===== Biology (생명과학 — 바이오스) =====
 # 국가: 헬릭스 제국 / 제네시스 왕국 / 에코스 연맹
 # 랜드마크: 이중나선 황궁, CRISPR 편집 연구소, 멘델의 유전 도서관, 해부학의 지하 성역, 진화의 도원, 생태계 순환 대원
