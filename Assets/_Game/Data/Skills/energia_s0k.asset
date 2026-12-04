@@ -32,6 +32,7 @@ MonoBehaviour:
     whenForm: 
     consumeOnHit: 0
     damageBasis: 0
+    ignoreEvasion: 0
     ignoreDefense: 0
     scaleBy: 2
     scaleCoeff: 0

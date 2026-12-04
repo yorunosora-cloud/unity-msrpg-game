@@ -10,11 +10,12 @@ public static class HitPipeline
 {
     public static void Apply(ISkillTarget target, int baseAtk, CombatCharacter caster, float hitMult,
                              float skillRange, Vector3 playerPos, string skillId, bool isBasic,
-                             int actionId, List<HitInfo> hits, string[] strengthTags = null, bool ignoreDefense = false)
+                             int actionId, List<HitInfo> hits, string[] strengthTags = null, bool ignoreDefense = false, bool ignoreEvasion = false)
     {
         if (target == null) return;
         if (target is Object o && o == null) return;     // 이미 파괴된 대상
         if (target.IsDead) return;
+        if (!ignoreEvasion && target.Evasion > 0f && SkillExecutor.Roll() < target.Evasion) return;   // 회피 성공: 피해·적중 기록 없음
 
         float formula = caster.FormulaMultiplier(target, skillRange, playerPos);
         float tagMult = TagRuleTable.Multiplier(strengthTags, target.Attributes);   // 강점 태그(설계도 18)

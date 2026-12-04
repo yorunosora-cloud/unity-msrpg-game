@@ -19,19 +19,20 @@ MonoBehaviour:
   lineWidth: 1
   radius: 5
   effects:
-  - type: 11
+  - type: 21
     target: 0
     stat: 0
     value: 0
-    duration: 0
+    duration: 4
     maxStacks: 0
     targetCap: 0
     areaRadius: 0
     milestoneValue: 0
-    milestoneDuration: 0
+    milestoneDuration: 6
     whenForm: 
     consumeOnHit: 0
     damageBasis: 0
+    ignoreEvasion: 0
     ignoreDefense: 0
     scaleBy: 0
     scaleCoeff: 0
@@ -52,9 +53,12 @@ MonoBehaviour:
     requireCounterFull: 0
     counterWindow: 0
   factNoteKo: 
-  gameNoteKo: "\uC5B4\uADF8\uB85C(\uC801 \uD0C0\uAC9F\uD305 \uC6B0\uC120\uC21C\uC704)
-    \uC2DC\uC2A4\uD15C\uC774 \uC5C6\uC5B4 \uBBF8\uAD6C\uD604 \u2014 \uD604\uC7AC\uB294
-    \uC9C1\uC811 \uD53C\uD574 \uC5C6\uC774 \uC18D\uC131 \uD45C\uC2DD\uB9CC \uB0A8\uAE34\uB2E4"
+  gameNoteKo: "\uC8FC\uBCC0 \uC801(\uBC18\uACBD 5m)\uC744 4\uCD08(Lv.3 6\uCD08) \uB3D9\uC548
+    \uB3C4\uBC1C\uD574 \uAC10\uC9C0 \uBC94\uC704\uC640 \uC0C1\uAD00\uC5C6\uC774 \uC790\uC2E0\uC744
+    \uCD94\uC801\uD558\uAC8C \uD55C\uB2E4. \uC9C0\uC18D\uC2DC\uAC04\uC740 \uBB38\uC11C\uC5D0
+    \uC5C6\uC5B4 \uC784\uC2DC\uAC12(4\uCD08). \uBCF4\uC2A4\uB294 \uB3C4\uBC1C \uBA74\uC5ED.
+    \uB2E8\uC77C \uCE90\uB9AD\uD130 \uC870\uC791\uC774\uB77C \"\uBAA9\uD45C \uC6B0\uC120\uC21C\uC704\"
+    \uB300\uC2E0 \uCD94\uC801 \uAC15\uC81C\uB85C \uAD6C\uD604"
   passive:
     trigger: 0
     value: 0

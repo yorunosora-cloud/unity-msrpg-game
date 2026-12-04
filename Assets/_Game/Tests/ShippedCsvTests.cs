@@ -209,7 +209,7 @@ public class ShippedCsvTests
     {
         var s = Skill("spasia_s2");
         Assert.AreEqual((8f, 0.1f, 0f), (s.dashDistance, s.dashTime, s.damageMultiplier));
-        Assert.AreEqual(0.92f, Skill("spasia_s3").passive.modifiers[0].value, 0.0001f);
+        Assert.AreEqual((StatKind.Evasion, 1.08f), (Skill("spasia_s3").passive.modifiers[0].stat, Skill("spasia_s3").passive.modifiers[0].value), "고유 공간: 회피율 +8%");
         Assert.AreEqual(5f, Skill("spasia_s1").radius);
     }
 
@@ -336,6 +336,40 @@ public class ShippedCsvTests
 
         var dr = Skill("semira_s0p").effects;
         Assert.AreEqual((SkillEffectType.RestoreMp, TargetScope.SelfAndBench), (dr[1].type, dr[1].target));
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // 회피·어그로 데이터(23-E)
+    // ════════════════════════════════════════════════════════════════════════
+
+    [Test]
+    public void EvasionAggro_ShippedSkills()
+    {
+        Assert.IsTrue(Skill("vektor_s1").effects[0].ignoreEvasion, "직선거리: 회피 무시");
+        var uncertain = Skill("gluon_s6").effects.Single();
+        Assert.AreEqual((SkillEffectType.StatBuff, StatKind.Evasion, 2f, 2f), (uncertain.type, uncertain.stat, uncertain.value, uncertain.duration), "불확정성 원리: 2초 100% 회피");
+        var nexus = Skill("spasia_s1").effects.Single();
+        Assert.AreEqual((SkillEffectType.Taunt, TargetScope.EnemyArea, 4f, 6f), (nexus.type, nexus.target, nexus.duration, nexus.milestoneDuration), "넥서스: 도발");
+    }
+
+    [Test]
+    public void Evasion_ShippedUncertaintyPrinciple_MakesTheCharacterUntouchable_ForTwoSeconds()
+    {
+        var def = Char("gluon_ur");
+        var c = new CombatCharacter(def, new OwnedCharacter { id = def.id, level = 1 });
+        for (int i = 0; i < def.skills.Length; i++) c.Unlock(i);
+        c.TickStatus(0f, true);
+        int idx = System.Array.FindIndex(def.skills, sk => sk.id == "gluon_s6");
+        var origin = new GameObject("O");
+        SkillExecutor.Execute(def.skills[idx], idx, c, origin.transform);
+        SkillExecutor.Random01 = () => 0.999f;
+        try
+        {
+            int hp = c.Hp; c.TakeHit(999); Assert.AreEqual(hp, c.Hp, "100% 회피");
+            c.TickStatus(2.1f, true);
+            c.TakeHit(10); Assert.Less(c.Hp, hp, "지속시간이 지나면 피격");
+        }
+        finally { SkillExecutor.Random01 = null; Object.DestroyImmediate(origin); }
     }
 
     // ════════════════════════════════════════════════════════════════════════

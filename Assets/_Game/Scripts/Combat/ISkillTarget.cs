@@ -25,6 +25,12 @@ public interface ISkillTarget : IDamageable
     /// <summary>id 상태 효과를 소모(제거).</summary>
     void ConsumeStatus(string id);
 
+    /// <summary>회피율(0~1). 플레이어 공격이 이 확률로 빗나간다. 없으면 0.</summary>
+    float Evasion { get; }
+
+    /// <summary>도발: seconds초 동안 감지 범위와 상관없이 플레이어를 추적한다.</summary>
+    void Taunt(float seconds);
+
     /// <summary>공격 속성(속성별 피해 감소·면역이 읽는다). 없으면 None.</summary>
     AttackElement AttackElement { get; }
 

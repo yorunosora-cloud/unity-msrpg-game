@@ -33,6 +33,7 @@ public enum SkillEffectType
     ReverseMove,     // duration = 반전 시간(초). 적 이동방향 반전(적 대상)
     Dispel,          // 대상의 이로운 상태 효과 해제(적 대상)
     RandomizeElement, // 대상의 공격 속성을 무작위 속성으로 바꾼다(적 대상)
+    Taunt,           // duration = 도발 시간(초). 적이 감지 범위와 상관없이 시전자를 추적한다(적 대상, 보스 면역)
     StoreDamage,     // value = 방출 배율, duration = 저장 시간(초), areaRadius = 방출 반경(m). 받은 피해를 모았다가 끝나면 주변에 방출(자신 대상)
 }
 
@@ -55,6 +56,7 @@ public struct SkillEffectEntry
 
     // 계산 경로(23-G) — Damage 효과 전용
     public DamageBasis     damageBasis;          // CasterAtk(기본) / TargetAtk(상대 공격력 기반)
+    public bool            ignoreEvasion;        // 대상의 회피를 무시하고 명중
     public bool            ignoreDefense;        // 방어력·약점 무시 고정 피해
     public ScaleBy         scaleBy;              // 상황 비례 위력: 위력 ×(1+bonus)
     public float           scaleCoeff;           // SpeedDiff: 속도 1당 증분

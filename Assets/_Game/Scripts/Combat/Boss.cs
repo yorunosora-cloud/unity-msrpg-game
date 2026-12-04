@@ -68,6 +68,8 @@ public class Boss : MonoBehaviour, ISkillTarget
     public float Spd => 0f;
     public int   AttackPower => 0;
     public AttackElement AttackElement => AttackElement.None;
+    public float Evasion => 0f;
+    public void  Taunt(float seconds) { }   // 보스는 도발 면역
     public void  RandomizeAttackElement(System.Func<float> roll) { }   // 보스는 속성 변경 면역
     public void  Dispel() { }                                          // 보스는 해제 면역
     public void  ReceiveFixedHit(int damage)

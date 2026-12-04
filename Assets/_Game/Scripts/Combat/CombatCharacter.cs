@@ -116,6 +116,12 @@ public class CombatCharacter
     /// <summary>저장한 피해를 방출한다(방출량, 반경). 월드 효과는 PassiveHost가 실행한다.</summary>
     public event Action<int, float> StoredDamageReleased;
 
+    /// <summary>회피율 = 회피 배율(StatMult) − 1, 0~1로 제한.</summary>
+    public float EvasionChance => Mathf.Clamp01(StatMult(StatKind.Evasion) - 1f);
+
+    /// <summary>적의 공격을 회피했다.</summary>
+    public event Action Evaded;
+
     /// <summary>치명 피해에서 부활했다(전투당 1회 패시브).</summary>
     public event Action Revived;
 
@@ -602,6 +608,12 @@ public class CombatCharacter
     /// </summary>
     public int TakeHit(int rawDamage, ISkillTarget attacker = null)
     {
+        float evade = EvasionChance;
+        if (evade > 0f && SkillExecutor.Roll() < evade)
+        {
+            Evaded?.Invoke();         // 회피: 피해·반응(피격 패시브·카운터·저장) 없음
+            return 0;
+        }
         _sinceHit = 0f;
         var attackEl = attacker != null ? attacker.AttackElement : AttackElement.None;
         int dmg = (int)Math.Round(rawDamage * StatMultVs(StatKind.DamageTaken, attackEl));

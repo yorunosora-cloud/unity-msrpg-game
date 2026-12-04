@@ -49,6 +49,21 @@ public class Enemy : MonoBehaviour, ISkillTarget
 
     [SerializeField] AttackElement attackElement = AttackElement.None;
     public AttackElement AttackElement => attackElement;
+
+    [Tooltip("플레이어 공격을 회피할 확률(0~1)")]
+    [SerializeField] float evasion = 0f;
+    public float Evasion => evasion;
+    public void SetEvasion(float v) => evasion = Mathf.Clamp01(v);
+
+    // ── 도발(어그로) ──
+    float _taunt;
+    public bool  IsTaunted     => _taunt > 0f;
+    public float TauntRemaining => _taunt;
+    public void  Taunt(float seconds) { if (!ccImmune && seconds > _taunt) _taunt = seconds; }
+    public void  TickTaunt(float dt) { if (_taunt > 0f) _taunt = Mathf.Max(0f, _taunt - dt); }
+
+    /// <summary>추적할지: 감지 범위 안이거나 도발당한 경우.</summary>
+    public static bool ShouldChase(float distance, float detectRange, bool taunted) => taunted || distance <= detectRange;
     public void SetAttackElement(AttackElement e) => attackElement = e;
     public void RandomizeAttackElement(System.Func<float> roll)
     {
@@ -162,6 +177,7 @@ public class Enemy : MonoBehaviour, ISkillTarget
         if (frameDt > 0f) _vel = (transform.position - _lastPos) / frameDt;
         _lastPos = transform.position;
         TickMarks(frameDt);
+        TickTaunt(frameDt);
 
         // 상태 효과는 플레이어 유무·UI와 무관하게 흐른다 (도트 포함)
         Status.Tick(Time.deltaTime, false, ReceiveDot);
@@ -184,7 +200,7 @@ public class Enemy : MonoBehaviour, ISkillTarget
         if (Status.IsStunned) return;   // 스턴: 이동·공격 불가
 
         // 탐지 범위 내 → 추적
-        if (dist <= detectRange)
+        if (ShouldChase(dist, detectRange, IsTaunted))
         {
             Vector3 dir = ChaseDirection((_player.position - transform.position).normalized, Status.IsReversed);
             dir.y = 0f;

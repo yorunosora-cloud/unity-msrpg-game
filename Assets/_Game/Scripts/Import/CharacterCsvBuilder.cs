@@ -448,7 +448,7 @@ public static class CharacterCsvBuilder
             "areaRadius", "milestoneValue", "milestoneDuration", "whenForm", "consumeOnHit",
             "counterId", "counterMode", "counterCoeff", "milestoneCounterCoeff", "counterConsume", "requireCounterFull", "counterWindow", "markId",
             "damageBasis", "ignoreDefense", "scaleBy", "scaleCoeff", "scaleCap", "milestoneScaleCap", "critMult", "critHalfAngle", "branchGroup", "branchId",
-            "elementMask", "elementInvert");
+            "elementMask", "elementInvert", "ignoreEvasion");
 
         var by = new Dictionary<string, List<(int order, int idx, SkillEffectEntry e)>>();
         int idx = 0;
@@ -474,11 +474,11 @@ public static class CharacterCsvBuilder
                 scaleBy = row.Enum("scaleBy", ScaleBy.None), scaleCoeff = row.Float("scaleCoeff"), scaleCap = row.Float("scaleCap"),
                 milestoneScaleCap = row.Float("milestoneScaleCap"), critMult = row.Float("critMult"), critHalfAngle = row.Float("critHalfAngle"),
                 branchGroup = row.Str("branchGroup"), branchId = row.Str("branchId"),
-                elementMask = ParseElements(row, "elementMask"), elementInvert = row.Bool("elementInvert"),
+                elementMask = ParseElements(row, "elementMask"), elementInvert = row.Bool("elementInvert"), ignoreEvasion = row.Bool("ignoreEvasion"),
             };
             if ((e.elementMask != AttackElement.None || e.elementInvert) && e.type != SkillEffectType.DamageTakenMult) { row.Error("elementMask·elementInvert는 type=DamageTakenMult 효과에서만 쓸 수 있습니다"); continue; }
             if (e.elementInvert && e.elementMask == AttackElement.None) { row.Error("elementInvert를 쓰려면 elementMask가 필요합니다"); continue; }
-            bool usesDamageColumns = e.damageBasis != DamageBasis.CasterAtk || e.ignoreDefense || e.scaleBy != ScaleBy.None || e.critMult > 0f;
+            bool usesDamageColumns = e.damageBasis != DamageBasis.CasterAtk || e.ignoreDefense || e.ignoreEvasion || e.scaleBy != ScaleBy.None || e.critMult > 0f;
             if (usesDamageColumns && e.type != SkillEffectType.Damage) { row.Error("damageBasis·ignoreDefense·scaleBy·critMult는 type=Damage 효과에서만 쓸 수 있습니다"); continue; }
             if (e.critMult > 0f && e.critHalfAngle <= 0f) { row.Error("critMult를 쓰려면 critHalfAngle(>0)이 필요합니다"); continue; }
             if (e.scaleBy != ScaleBy.None && e.scaleCap <= 0f) { row.Error("scaleBy를 쓰려면 scaleCap(>0)이 필요합니다"); continue; }

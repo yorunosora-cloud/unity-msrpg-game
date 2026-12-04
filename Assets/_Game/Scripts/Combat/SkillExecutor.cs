@@ -232,7 +232,7 @@ public static class SkillExecutor
 
     /// <summary>확률 분기·난수 주입(테스트). null이면 UnityEngine.Random.</summary>
     public static System.Func<float> Random01;
-    static float Roll() => Random01 != null ? Random01() : Random.value;
+    internal static float Roll() => Random01 != null ? Random01() : Random.value;
 
     /// <summary>Damage 효과의 상황 비례 증분(0 이상). 대상별(SpeedDiff) 또는 시전 시점 공통.</summary>
     static float ScaleBonus(SkillEffectEntry e, ISkillTarget t, CombatCharacter caster, bool milestone)
@@ -296,7 +296,7 @@ public static class SkillExecutor
                     if (e.critMult > 0f && IsCrit(origin, t, e.critHalfAngle)) dv *= e.critMult;
                     int baseAtk = e.damageBasis == DamageBasis.TargetAtk ? Mathf.Max(1, t.AttackPower) : caster.Atk;
                     HitPipeline.Apply(t, Mathf.RoundToInt(baseAtk * dv), caster, ctx.hitMult, ctx.range,
-                                      ctx.origin.position, ctx.skillId, ctx.isBasic, ctx.actionId, ctx.hits, ctx.tags, e.ignoreDefense);
+                                      ctx.origin.position, ctx.skillId, ctx.isBasic, ctx.actionId, ctx.hits, ctx.tags, e.ignoreDefense, e.ignoreEvasion);
                     break;
                 }
                 case SkillEffectType.Dot:
@@ -320,6 +320,9 @@ public static class SkillExecutor
                     break;
                 case SkillEffectType.ReverseMove:
                     t.ApplyStatus(Harmful(skill, e, StatusKind.Reverse, StatKind.Atk, 0f));
+                    break;
+                case SkillEffectType.Taunt:
+                    t.Taunt(e.duration);
                     break;
                 case SkillEffectType.Dispel:
                     t.Dispel();

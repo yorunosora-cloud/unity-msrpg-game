@@ -19,7 +19,7 @@ MonoBehaviour:
   lineWidth: 1
   radius: 3
   effects:
-  - type: 21
+  - type: 22
     target: 1
     stat: 0
     value: 1.5
@@ -32,6 +32,7 @@ MonoBehaviour:
     whenForm: 
     consumeOnHit: 0
     damageBasis: 0
+    ignoreEvasion: 0
     ignoreDefense: 0
     scaleBy: 0
     scaleCoeff: 0

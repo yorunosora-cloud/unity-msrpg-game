@@ -20,8 +20,9 @@ MonoBehaviour:
   radius: 3
   effects: []
   factNoteKo: 
-  gameNoteKo: "\uD68C\uD53C\uC728 +8%\uB294 \uC544\uC9C1 \uD68C\uD53C \uD310\uC815\uC774
-    \uC5C6\uC5B4 \uBC1B\uB294 \uD53C\uD574 \u22128%\uB85C \uADFC\uC0AC"
+  gameNoteKo: "\uD68C\uD53C\uC728 +8%(\uC801\uC758 \uC811\uCD09 \uACF5\uACA9\uC774
+    8% \uD655\uB960\uB85C \uBE57\uB098\uAC10). \uBCF4\uC2A4 \uACF5\uACA9\uC740 \uC544\uC9C1
+    \uD68C\uD53C \uD310\uC815\uC774 \uC5C6\uB2E4"
   passive:
     trigger: 0
     value: 0
@@ -44,8 +45,8 @@ MonoBehaviour:
       counterId: 
       requireElement: 0
       requireElementInvert: 0
-      stat: 3
-      value: 0.92
+      stat: 10
+      value: 1.08
       cap: 0
       decayPerSecond: 0
       partyWide: 0
