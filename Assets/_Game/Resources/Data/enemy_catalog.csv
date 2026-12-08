@@ -12,7 +12,21 @@ id,nameKo,continent,nation,region,regionKind,tier,family,grouping,habitat,weakne
 # ===== Physics (물리 — 뉴토니아 퀀티카) =====
 # 국가: 뉴턴 제국 / 맥스웰 공국 / 볼츠만 열공화국 / 아인슈타인 연방 / 양자혁명군
 # 랜드마크: 만유인력의 왕궁, 빛의 속도 철로, 엔트로피의 대로, 시공간 왜곡 관측소, 슈뢰딩거의 상자 연구소
-# (아직 입력된 몬스터 없음 — 이 섹션 아래에 행을 추가하세요)
+# 뉴턴 제국 — 만유인력의 왕궁(뉴토니아 첫 던전): HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
+# 공통 잡몹 4종(운동법칙·만유인력, 전 구역) + 구역 전용 3종. 세 구역은 병렬·순서 자유라 전용 잡몹·중간보스가 모두 같은 수치(①)
+physics_newton-palace_normal_inertia-ox,관성 황소,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Normal,운동법칙,Solo,전 구역,Physics,70,5,40,직선돌진:근접,10,1,,,,한 번 돌진하면 멈추지 못하고 직선으로 끝까지 가는 황소(운동 제1법칙).,
+physics_newton-palace_normal_acceleration-carriage,가속도 마차 정령,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Normal,운동법칙,Solo,전 구역,Physics,70,5,40,가속돌진:근접,10,1,,,,힘이 쌓일수록 점점 빨라지는 마차 정령(운동 제2법칙).,
+physics_newton-palace_normal_reaction-striker,반작용 마주기,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Normal,운동법칙,Swarm,전 구역,Physics,70,5,40,반작용튕김:근접,10,1,,,,맞으면 반대 방향으로 튕겨 나가며 되받아치는 존재(운동 제3법칙).,
+physics_newton-palace_normal_gravity-apple,만유인력 사과,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Normal,운동법칙,Swarm,전 구역,Physics,65,4,40,낙하폭발:광역,10,1,,,,높은 곳에서 떨어져 터지는 사과 열매. 낙하 지점이 예고된다.,
+physics_newton-palace_normal_tiny-friction-spirit,작은 마찰력 정령,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Normal,힘의정령,Solo,지상·관성 구역,Physics,75,5,45,감쇠장판:장판,10,1,,,,마찰력 정령의 작은 버전. 짧게 속도를 줄이는 장판을 깐다.,
+physics_newton-palace_normal_tiny-elastic-spirit,작은 탄성력 정령,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Normal,힘의정령,Solo,지상·탄성 구역,Physics,75,5,45,늘임박치기:근접,10,1,,,,탄성력 정령의 작은 버전. 늘어났다 튕기며 박치기한다.,
+physics_newton-palace_normal_tiny-gravity-spirit,작은 중력 정령,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Normal,힘의정령,Solo,지상·만유인력 구역,Physics,75,5,45,작은인력:장판,10,1,,,,중력 정령의 작은 버전. 작은 인력 장판을 편다.,
+physics_newton-palace_miniboss_friction-spirit,마찰력 정령,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,MiniBoss,힘의정령,Solo,지상·관성 구역,Physics,110,7,70,속도감쇠:장판; 밀어내기:이동형,17,2,,,,운동을 방해하는 힘의 정령. 감쇠 장판을 깔고 미끄러지는 상대를 붙잡는다.,
+physics_newton-palace_miniboss_elastic-spirit,탄성력 정령,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,MiniBoss,힘의정령,Solo,지상·탄성 구역,Physics,110,7,70,채찍질:근접; 튕기기:광역,17,2,,,,늘어난 만큼 되돌아오는 힘의 정령. 몸을 늘였다 세게 되돌리며 튕긴다.,
+physics_newton-palace_miniboss_gravity-spirit,중력 정령,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,MiniBoss,힘의정령,Solo,지상·만유인력 구역,Physics,110,7,70,인력장판:장판; 낙하:광역,17,2,,,,질량을 끌어당기는 힘의 정령. 중심으로 끌어당기고 높은 곳에서 내리꽂는다.,
+physics_newton-palace_boss_galileo,갈릴레이,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·갈릴레이_역학.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,GalileoMechanics
+physics_newton-palace_boss_hooke,훅,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·훅.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hooke
+physics_newton-palace_boss_newton,뉴턴,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·뉴턴.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Newton
 
 # ===== Chemistry (화학 — 알케미아 신성연합) =====
 # 국가: 교황청 인오르가니아 / 황제령 오르가니아 / 피지컬리아 공국 / 아날리티카 연맹 / 오비탈 혁명파
