@@ -28,6 +28,22 @@ physics_newton-palace_boss_galileo,갈릴레이,Physics,뉴턴 제국,만유인�
 physics_newton-palace_boss_hooke,훅,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·훅.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hooke
 physics_newton-palace_boss_newton,뉴턴,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·뉴턴.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Newton
 
+# 맥스웰 공국 — 빛의 속도 기차역(뉴토니아 두 번째 던전): HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
+# 공통 잡몹 4종(자라난 생명체·전기 부품, 전 구역) + 구역 전용 3종. 발전 구역(선행)은 ① 값, 선로·신호 구역(순서 자유)은 ② 값
+physics_light-station_normal_rusty-photon-flock,녹슨 광자새 떼,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Normal,변종생물,Swarm,전 구역,Physics,65,4,40,무리쪼기:근접,10,1,,,,빛 알갱이를 흘리며 무리 지어 쪼아 대는 새 떼.,
+physics_light-station_normal_wild-em-rose,야생 전자기 장미,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Normal,변종생물,Solo,전 구역,Physics,70,5,40,가시방전:근접,10,1,,,,선로 틈에 번진 전자기 장미. 가시에서 작은 방전이 튄다.,
+physics_light-station_normal_capacitor-bug,커패시터 벌레,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Normal,전기부품,Swarm,전 구역,Physics,65,4,40,축전방전:광역,10,1,,,,전기를 모았다가 한 번에 방전하는 벌레. 충전하는 동안 예고된다.,
+physics_light-station_normal_tangled-wire-bush,뒤엉킨 전선 덤불,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Normal,전기부품,Solo,전 구역,Physics,70,5,40,감전접촉:근접,10,1,,,,끊긴 전선이 얽힌 덤불. 느리게 다가와 닿으면 감전시킨다.,
+physics_light-station_normal_tiny-coil-rose,작은 코일 장미,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Normal,변종생물,Solo,지상·발전 구역,Physics,75,5,45,유도방전:장판,10,1,,,,코일 장미의 작은 버전. 흔들리며 작은 유도 방전을 일으킨다.,
+physics_light-station_normal_tiny-cross-wing-bird,작은 직교날개 새,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Normal,변종생물,Swarm,공중·선로 구역,Physics,85,6,46,직교파동:원거리,11,1,,,,직교날개 광자새의 작은 버전. 서로 수직인 두 방향으로 파동을 쏜다.,
+physics_light-station_normal_tiny-relay-symbiote,작은 송수신 공생체,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Normal,변종생물,Swarm,지상·신호 구역,Physics,85,6,46,원격불꽃:원거리,11,1,,,,송수신 공생체의 작은 버전. 짝끼리 떨어진 곳에 불꽃을 튀긴다.,
+physics_light-station_miniboss_coil-rose,코일 장미,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,MiniBoss,변종생물,Solo,지상·발전 구역,Physics,110,7,70,덩굴방전:장판; 코일속박:강화,17,2,,,,녹슨 선로를 코일처럼 감고 자란 장미. 자기장이 변하면 유도 전류로 방전한다.,
+physics_light-station_miniboss_cross-wing-photon-bird,직교날개 광자새,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,MiniBoss,변종생물,Solo,공중·선로 구역,Physics,120,7,80,직교파동:장판; 광속돌진:이동형,19,3,,,,서로 수직인 두 쌍의 날개를 같은 박자로 퍼덕이는 거대한 광자 새.,
+physics_light-station_miniboss_relay-symbiote,송수신 공생체,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,MiniBoss,변종생물,Solo,지상·신호 구역,Physics,120,7,80,원격불꽃:원거리; 전파고리:광역,19,3,,,,신호탑에 자란 장미(송신)와 새(수신)의 공생체. 한쪽의 불꽃이 떨어진 다른 쪽에서도 튄다.,
+physics_light-station_boss_faraday,패러데이,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·패러데이.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Faraday
+physics_light-station_boss_maxwell,맥스웰,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·맥스웰.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Maxwell
+physics_light-station_boss_hertz,헤르츠,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·헤르츠.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hertz
+
 # ===== Chemistry (화학 — 알케미아 신성연합) =====
 # 국가: 교황청 인오르가니아 / 황제령 오르가니아 / 피지컬리아 공국 / 아날리티카 연맹 / 오비탈 혁명파
 # 랜드마크: 원소 주기율표 대성당, 벤젠의 육각 신전, 촉매의 영원한 화로, 분광 분석의 등대, 전자구름의 혼돈 지대
