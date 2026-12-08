@@ -278,7 +278,19 @@ math_euclid-plains_boss_euclid,유클리드,Math,유클리드 평원,유클리�
 # ===== Info (정보 — 사이버네시아) =====
 # 국가: 튜링 중앙집권국 / 오픈소스 연합 / 암호화 제국 / 데이터 마이닝 공화국 / 해커 길드
 # 랜드마크: 튜링 테스트 탑, 알고리즘 코어, 포크의 자유 광장, 불가능한 퍼즐 요새, 언더넷 심연
-# (아직 입력된 몬스터 없음)
+info_turing-tower_normal_read-scanner,읽기 스캐너,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Normal,튜링기계,Solo,전 구역,Info,70,5,40,위치읽기:원거리,10,1,,,,빛으로 상대를 읽고 잠시 뒤 읽었던 위치를 공격한다.,
+info_turing-tower_normal_write-nib,쓰기 펜촉,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Normal,튜링기계,Solo,전 구역,Info,70,5,40,기호쓰기:장판,10,1,,,,바닥에 기호를 써서 장판을 남기는 펜촉.,
+info_turing-tower_normal_move-arrow,이동 화살,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Normal,튜링기계,Swarm,전 구역,Info,65,4,40,칸이동돌진:근접,10,1,,,,한 칸씩 끊어 움직이다가 직선으로 돌진하는 화살.,
+info_turing-tower_normal_halt-sign,정지 표지기,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Normal,튜링기계,Solo,전 구역,Info,70,5,40,정지속박:근접,10,1,,,,닿으면 잠시 움직임을 멈추게 하는 표지기.,
+info_turing-tower_normal_tiny-noise-golem,작은 신호 골렘,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Normal,계산의한계,Solo,지상·섀넌 구역,Info,75,5,45,비트반전탄:원거리,10,1,,,,신호 골렘의 작은 버전. 맞으면 잠시 조작이 뒤바뀐다.,
+info_turing-tower_normal_tiny-twin-unit,작은 쌍둥이 장치,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Normal,계산의한계,Pack,지상·폰노이만 구역,Info,75,5,45,신호전달:원거리,10,1,,,,둘이 신호를 주고받으며 공격한다. 신호를 가로막으면 경직된다.,
+info_turing-tower_normal_tiny-loop-snake,작은 꼬리 문 뱀,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Normal,계산의한계,Solo,지상·튜링 구역,Info,75,5,45,반복돌진:근접,10,1,,,,꼬리 문 뱀의 작은 버전. 같은 돌진을 반복한다.,
+info_turing-tower_miniboss_noise-golem,지직거리는 신호 골렘,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,MiniBoss,계산의한계,Solo,지상·섀넌 구역,Info,110,7,70,비트반전탄:원거리; 잡음장막:장판,17,2,,,,잡음이 뭉친 골렘. 오류 정정 장치를 밟으면 장막이 걷힌다.,
+info_turing-tower_miniboss_cpu-memory-twins,연산·기억 장치 쌍둥이,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,MiniBoss,계산의한계,Solo,지상·폰노이만 구역,Info,110,7,70,신호전달:원거리; 거리변화:이동형,17,2,,,,두 몸이 신호를 주고받는다. 신호를 가로막으면 약점이 드러난다.,
+info_turing-tower_miniboss_loop-snake,꼬리 문 뱀,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,MiniBoss,계산의한계,Solo,지상·튜링 구역,Info,110,7,70,반복공격:광역; 무한루프:근접,17,2,,,,종료 조건을 얻기 전까지 쓰러지지 않는 뱀. 공격 주기의 틈에 종료 조건이 나타난다.,
+info_turing-tower_boss_shannon,섀넌,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·섀넌.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Shannon
+info_turing-tower_boss_vonneumann,폰노이만,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·폰노이만.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,VonNeumann
+info_turing-tower_boss_turing,튜링,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·튜링.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Turing
 
 # ===== Mesoria (중앙대륙 — 메조리아) =====
 # 구역: 그랜드 하버 / 지식의 거래 시장 / 통합 학술원 / 실크로드 광장 / 중립 조약의 탑
