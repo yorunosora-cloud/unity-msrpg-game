@@ -1,0 +1,232 @@
+﻿# 잡몹·중간보스 공격 데이터 (1행 = 공격 1건). 기준·코드값 설명: 설계도/24_전투-밸런스-기준.md
+# damage는 Lv1 원본값(DEF 감소 전). damageType: Hit(1회, hits가 2 이상이면 합계) / PerSecond(지속 장판 초당) / None
+# 새 적을 enemy_catalog.csv에 추가하면 여기에도 행을 넣을 것
+enemyId,nameKo,tier,order,attackName,grade,form,damage,damageType,warnSec,cooldownSec,radius,width,length,angle,speed,duration,hits,effects,note
+physics_newton-palace_normal_inertia-ox,관성 황소,Normal,1,직선돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+physics_newton-palace_normal_acceleration-carriage,가속도 마차 정령,Normal,1,가속돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Accel,
+physics_newton-palace_normal_reaction-striker,반작용 마주기,Normal,1,반작용튕김,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Push,맞으면 반대로 튕겨 나간 뒤 되받아침
+physics_newton-palace_normal_gravity-apple,만유인력 사과,Normal,1,낙하폭발,Mob,Leap,50,Hit,0.8,3,1.2,,,,,,1,,
+physics_newton-palace_normal_tiny-friction-spirit,작은 마찰력 정령,Normal,1,감쇠장판,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,Slow,
+physics_newton-palace_normal_tiny-elastic-spirit,작은 탄성력 정령,Normal,1,늘임박치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+physics_newton-palace_normal_tiny-gravity-spirit,작은 중력 정령,Normal,1,작은인력,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,Pull,
+physics_newton-palace_miniboss_friction-spirit,마찰력 정령,MiniBoss,1,속도감쇠,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Slow,
+physics_newton-palace_miniboss_friction-spirit,마찰력 정령,MiniBoss,2,밀어내기,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,Push,
+physics_newton-palace_miniboss_elastic-spirit,탄성력 정령,MiniBoss,1,채찍질,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
+physics_newton-palace_miniboss_elastic-spirit,탄성력 정령,MiniBoss,2,튕기기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Push,
+physics_newton-palace_miniboss_gravity-spirit,중력 정령,MiniBoss,1,인력장판,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Pull,
+physics_newton-palace_miniboss_gravity-spirit,중력 정령,MiniBoss,2,낙하,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,
+physics_light-station_normal_rusty-photon-flock,녹슨 광자새 떼,Normal,1,무리쪼기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+physics_light-station_normal_wild-em-rose,야생 전자기 장미,Normal,1,가시방전,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+physics_light-station_normal_capacitor-bug,커패시터 벌레,Normal,1,축전방전,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,,충전하는 동안 예고
+physics_light-station_normal_tangled-wire-bush,뒤엉킨 전선 덤불,Normal,1,감전접촉,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Slow,
+physics_light-station_normal_tiny-coil-rose,작은 코일 장미,Normal,1,유도방전,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
+physics_light-station_normal_tiny-cross-wing-bird,작은 직교날개 새,Normal,1,직교파동,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,2,,서로 수직인 두 방향
+physics_light-station_normal_tiny-relay-symbiote,작은 송수신 공생체,Normal,1,원격불꽃,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,RandomPos,짝에게서 떨어진 위치에 불꽃
+physics_light-station_miniboss_coil-rose,코일 장미,MiniBoss,1,덩굴방전,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
+physics_light-station_miniboss_coil-rose,코일 장미,MiniBoss,2,코일속박,Strong,Strike,240,Hit,1.5,2.5,,,3.5,120,,,1,Root,원본 유형은 '강화'였으나 속박 공격으로 처리
+physics_light-station_miniboss_cross-wing-photon-bird,직교날개 광자새,MiniBoss,1,직교파동,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,2,,
+physics_light-station_miniboss_cross-wing-photon-bird,직교날개 광자새,MiniBoss,2,광속돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,
+physics_light-station_miniboss_relay-symbiote,송수신 공생체,MiniBoss,1,원격불꽃,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,1,RandomPos,
+physics_light-station_miniboss_relay-symbiote,송수신 공생체,MiniBoss,2,전파고리,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
+chemistry_periodic-cathedral_normal_molecular-crystal,분자 결정,Normal,1,승화기체,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
+chemistry_periodic-cathedral_normal_ionic-crystal,이온 결정,Normal,1,쪼개진파편,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,3,,
+chemistry_periodic-cathedral_normal_covalent-crystal,공유 결정,Normal,1,경질돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+chemistry_periodic-cathedral_normal_metallic-crystal,금속 결정,Normal,1,전류방출,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Push,
+chemistry_periodic-cathedral_normal_tiny-oxygen-statue,작은 산소 성상,Normal,1,불씨,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+chemistry_periodic-cathedral_normal_tiny-sodium-statue,작은 나트륨 성상,Normal,1,작은물폭발,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,,
+chemistry_periodic-cathedral_normal_tiny-gallium-statue,작은 갈륨 성상,Normal,1,융해재응고,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+chemistry_periodic-cathedral_miniboss_oxygen-statue,산소 성상,MiniBoss,1,연소장판,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
+chemistry_periodic-cathedral_miniboss_oxygen-statue,산소 성상,MiniBoss,2,불길확산,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Grow,
+chemistry_periodic-cathedral_miniboss_sodium-statue,나트륨 성상,MiniBoss,1,물폭발,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,1,,
+chemistry_periodic-cathedral_miniboss_sodium-statue,나트륨 성상,MiniBoss,2,반복박자,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Delayed,8번째마다 같은 공격 반복
+chemistry_periodic-cathedral_miniboss_gallium-statue,갈륨 성상,MiniBoss,1,융해,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
+chemistry_periodic-cathedral_miniboss_gallium-statue,갈륨 성상,MiniBoss,2,재응고,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
+chemistry_benzene-temple_normal_alkane,알케인,Normal,1,연소박치기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+chemistry_benzene-temple_normal_alkene,알켄,Normal,1,첨가연타,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,2,,
+chemistry_benzene-temple_normal_alkyne,알카인,Normal,1,삼중화염,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,3,,
+chemistry_benzene-temple_normal_aromatic,방향족,Normal,1,고리돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,DefUp,
+chemistry_benzene-temple_normal_tiny-graphite-golem,작은 흑연 골렘,Normal,1,미끄럼돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+chemistry_benzene-temple_normal_tiny-fullerene-golem,작은 풀러렌 골렘,Normal,1,구르기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+chemistry_benzene-temple_normal_tiny-diamond-golem,작은 다이아몬드 골렘,Normal,1,결정가시,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+chemistry_benzene-temple_miniboss_graphite-golem,흑연 골렘,MiniBoss,1,층미끄럼돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
+chemistry_benzene-temple_miniboss_graphite-golem,흑연 골렘,MiniBoss,2,전류방출,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
+chemistry_benzene-temple_miniboss_fullerene-golem,풀러렌 골렘,MiniBoss,1,구르기돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
+chemistry_benzene-temple_miniboss_fullerene-golem,풀러렌 골렘,MiniBoss,2,튕겨오르기,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,
+chemistry_benzene-temple_miniboss_diamond-golem,다이아몬드 골렘,MiniBoss,1,사면체가시,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
+chemistry_benzene-temple_miniboss_diamond-golem,다이아몬드 골렘,MiniBoss,2,경질방벽,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,DefUp,
+chemistry_catalyst-furnace_normal_synthesizer,합성체,Normal,1,합체돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,두 마리가 만나면 합쳐져 커지고 단단해짐
+chemistry_catalyst-furnace_normal_decomposer,분해체,Normal,1,분해박치기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Split,
+chemistry_catalyst-furnace_normal_displacer,치환체,Normal,1,조각투척,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,다른 몬스터의 조각을 빼앗아 던짐
+chemistry_catalyst-furnace_normal_exchanger,복분해체,Normal,1,자리교환,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,Teleport,두 마리가 자리를 맞바꾸며 공격
+chemistry_catalyst-furnace_normal_tiny-concentration-doll,작은 농도 인형,Normal,1,구슬발사,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,3,,
+chemistry_catalyst-furnace_normal_tiny-temperature-doll,작은 온도 인형,Normal,1,과열돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Accel,
+chemistry_catalyst-furnace_normal_tiny-surface-doll,작은 표면적 인형,Normal,1,분열협공,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,둘로 쪼개져 협공
+chemistry_catalyst-furnace_miniboss_concentration-doll,농도 인형,MiniBoss,1,분자응집,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,SpeedUp,모은 분자 수만큼 다음 탄 수 증가
+chemistry_catalyst-furnace_miniboss_concentration-doll,농도 인형,MiniBoss,2,연속충돌탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,4,,
+chemistry_catalyst-furnace_miniboss_temperature-doll,온도 인형,MiniBoss,1,과열,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,SpeedUp,
+chemistry_catalyst-furnace_miniboss_temperature-doll,온도 인형,MiniBoss,2,열장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
+chemistry_catalyst-furnace_miniboss_surface-doll,표면적 인형,MiniBoss,1,분열,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"2마리, 최대 4마리"
+chemistry_catalyst-furnace_miniboss_surface-doll,표면적 인형,MiniBoss,2,동시접촉,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
+chemistry_spectrum-lighthouse_normal_lithium-flame,리튬 불꽃정령,Normal,1,붉은불씨,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
+chemistry_spectrum-lighthouse_normal_sodium-flame,나트륨 불꽃정령,Normal,1,노란섬광,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,Blind,
+chemistry_spectrum-lighthouse_normal_potassium-flame,칼륨 불꽃정령,Normal,1,튀어박치기,Mob,Leap,50,Hit,0.8,3,1.2,,,,,,1,,
+chemistry_spectrum-lighthouse_normal_copper-flame,구리 불꽃정령,Normal,1,불꽃고리,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
+chemistry_spectrum-lighthouse_normal_tiny-cesium-beast,작은 세슘 환영수,Normal,1,푸른이중선,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,2,,
+chemistry_spectrum-lighthouse_normal_tiny-rubidium-beast,작은 루비듐 환영수,Normal,1,붉은선돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+chemistry_spectrum-lighthouse_normal_tiny-vacant-beast,작은 빈자리 환영수,Normal,1,흐릿한습격,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Teleport,
+chemistry_spectrum-lighthouse_miniboss_cesium-beast,세슘 환영수,MiniBoss,1,푸른이중선,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,
+chemistry_spectrum-lighthouse_miniboss_cesium-beast,세슘 환영수,MiniBoss,2,불꽃도약,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,
+chemistry_spectrum-lighthouse_miniboss_rubidium-beast,루비듐 환영수,MiniBoss,1,붉은선돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
+chemistry_spectrum-lighthouse_miniboss_rubidium-beast,루비듐 환영수,MiniBoss,2,흡수선장막,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Slow,
+chemistry_spectrum-lighthouse_miniboss_vacant-beast,43번 빈자리 환영수,MiniBoss,1,흐릿한실체,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,Stealth,X선에 비춰야 드러남
+chemistry_spectrum-lighthouse_miniboss_vacant-beast,43번 빈자리 환영수,MiniBoss,2,빈자리흡인,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Pull,
+chemistry_electron-cloud_normal_principal-spirit,주양자수 정령,Normal,1,크기변화박치기,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,Grow,n이 클수록 크고 느림
+chemistry_electron-cloud_normal_azimuthal-spirit,방위 양자수 정령,Normal,1,모양변형,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,공 모양과 아령 모양에 따라 탄 형태 변화
+chemistry_electron-cloud_normal_magnetic-spirit,자기 양자수 정령,Normal,1,방향전환발사,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,발사 방향이 계속 바뀜
+chemistry_electron-cloud_normal_spin-spirit,스핀 양자수 정령,Normal,1,반대회전협공,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Spiral,두 마리가 반대로 회전
+chemistry_electron-cloud_normal_tiny-s-vine,작은 s 덩굴,Normal,1,흔들덮침,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+chemistry_electron-cloud_normal_tiny-p-vine,작은 p 덩굴,Normal,1,아령휘두르기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+chemistry_electron-cloud_normal_tiny-d-vine,작은 d 덩굴,Normal,1,네잎회전,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,,
+chemistry_electron-cloud_miniboss_s-vine,s 오비탈 덩굴,MiniBoss,1,흔들리는위치,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,Teleport,
+chemistry_electron-cloud_miniboss_s-vine,s 오비탈 덩굴,MiniBoss,2,구형확산,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Grow,
+chemistry_electron-cloud_miniboss_p-vine,p 오비탈 덩굴,MiniBoss,1,세방향아령,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,3,,가운데 마디는 안전
+chemistry_electron-cloud_miniboss_p-vine,p 오비탈 덩굴,MiniBoss,2,마디틈,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,마디 틈만 안전
+chemistry_electron-cloud_miniboss_d-vine,d 오비탈 덩굴,MiniBoss,1,네잎회전,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,4,Spiral,
+chemistry_electron-cloud_miniboss_d-vine,d 오비탈 덩굴,MiniBoss,2,교차마디,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,두 마디면 틈만 안전
+biology_evolution-garden_normal_symbiotic-slime,공생슬라임,Normal,1,몸통박치기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+biology_evolution-garden_normal_peach-blossom-moth,도화나비,Normal,1,꽃가루낙하,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
+biology_evolution-garden_normal_baby-hoard-beetle,아기저장갑충,Normal,1,열매튕기기,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+biology_evolution-garden_normal_baby-surge-vine,애기덩굴수,Normal,1,덩굴채찍,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+biology_evolution-garden_normal_spore-sproutling,포자새끼,Normal,1,포자폭발,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,Explode,
+biology_evolution-garden_miniboss_hoard-fruit-beetle,저장열매갑충,MiniBoss,1,열매던지기,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
+biology_evolution-garden_miniboss_hoard-fruit-beetle,저장열매갑충,MiniBoss,2,저장방어,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,Heal;DefUp,
+biology_evolution-garden_miniboss_surge-vine-beast,폭생덩굴수,MiniBoss,1,덩굴돌진,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Grow,
+biology_evolution-garden_miniboss_surge-vine-beast,폭생덩굴수,MiniBoss,2,성장폭발,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Grow,
+biology_evolution-garden_miniboss_blossom-spore-mother,개화포자모체,MiniBoss,1,포자살포,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"포자새끼 소환 · 2마리, 최대 4마리"
+biology_evolution-garden_miniboss_blossom-spore-mother,개화포자모체,MiniBoss,2,개화폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
+biology_ecosystem-arena_normal_grasshopper-swarm,메뚜기떼,Normal,1,떼돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
+biology_ecosystem-arena_normal_seed-bunting,씨앗멧새,Normal,1,씨앗낙하,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
+biology_ecosystem-arena_normal_baby-trap-vine,아기포식덩굴,Normal,1,덩굴채찍,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+biology_ecosystem-arena_normal_wolf-pup,새끼이리,Normal,1,물어뜯기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+biology_ecosystem-arena_normal_mycelium-shard,균사조각,Normal,1,균사점착,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,Slow,
+biology_ecosystem-arena_miniboss_trap-vine,포식덩굴,MiniBoss,1,덩굴조임,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Slow,
+biology_ecosystem-arena_miniboss_trap-vine,포식덩굴,MiniBoss,2,소화통삼키기,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Pull,
+biology_ecosystem-arena_miniboss_pack-hunter-wolf,군집사냥이리,MiniBoss,1,추격돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,
+biology_ecosystem-arena_miniboss_pack-hunter-wolf,군집사냥이리,MiniBoss,2,포효소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"새끼이리 소환 · 2마리, 최대 4마리"
+biology_ecosystem-arena_miniboss_mycelium-decomposer,균사분해체,MiniBoss,1,균사점령,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
+biology_ecosystem-arena_miniboss_mycelium-decomposer,균사분해체,MiniBoss,2,부패확산,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Slow,분해 디버프: 장판을 벗어난 뒤에도 4초 지속 피해
+biology_mendel-library_normal_pea-weevil,완두바구미,Normal,1,떼돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
+biology_mendel-library_normal_pollen-moth,꽃가루나방,Normal,1,꽃가루낙하,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
+biology_mendel-library_normal_baby-wrinkled-pea,아기주름완두,Normal,1,완두탄,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+biology_mendel-library_normal_baby-white-eye-fly,새끼흰눈초파리,Normal,1,섬광박치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+biology_mendel-library_normal_crumpled-kernel,쭈글낟알,Normal,1,낟알튕기기,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,,
+biology_mendel-library_miniboss_wrinkled-pea-giant,주름완두거수,MiniBoss,1,주름접기,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
+biology_mendel-library_miniboss_wrinkled-pea-giant,주름완두거수,MiniBoss,2,완두탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,3,,
+biology_mendel-library_miniboss_white-eye-fly,흰눈초파리,MiniBoss,1,흰눈섬광,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,1,Blind,
+biology_mendel-library_miniboss_white-eye-fly,흰눈초파리,MiniBoss,2,연관돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,두 개체가 연결되어 함께 돌진
+biology_mendel-library_miniboss_crumpled-green-mutant,쭈글초록변이체,MiniBoss,1,형질전이,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Teleport,
+biology_mendel-library_miniboss_crumpled-green-mutant,쭈글초록변이체,MiniBoss,2,변이증식,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"2마리, 최대 4마리"
+biology_anatomy-sanctum_normal_anatomy-doll,해부인형,Normal,1,달려들기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+biology_anatomy-sanctum_normal_microscope-ghost,현미경유령,Normal,1,광선발사,Mob,Line,50,Hit,0.8,3,,0.8,8,,,,1,,
+biology_anatomy-sanctum_normal_baby-plant-model,아기식물모형,Normal,1,뿌리찌르기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+biology_anatomy-sanctum_normal_baby-animal-model,아기동물모형,Normal,1,근육박치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+biology_anatomy-sanctum_normal_tiny-dividing-cell,작은분열세포,Normal,1,세포분열,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,Split,
+biology_anatomy-sanctum_miniboss_plant-anatomy-model,식물해부모형,MiniBoss,1,뿌리뻗기,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
+biology_anatomy-sanctum_miniboss_plant-anatomy-model,식물해부모형,MiniBoss,2,잎부채질,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Push,
+biology_anatomy-sanctum_miniboss_animal-anatomy-model,동물해부모형,MiniBoss,1,근육수축돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
+biology_anatomy-sanctum_miniboss_animal-anatomy-model,동물해부모형,MiniBoss,2,신경충격,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,충격이 선을 따라 이동
+biology_anatomy-sanctum_miniboss_dividing-cell-model,분열세포모형,MiniBoss,1,세포분열,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,2,,둘로 갈라져 동시 공격
+biology_anatomy-sanctum_miniboss_dividing-cell-model,분열세포모형,MiniBoss,2,핵막붕괴,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Grow,
+biology_double-helix-palace_normal_transgenic-mouse,형질전환쥐,Normal,1,갉아물기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+biology_double-helix-palace_normal_helix-bat,나선박쥐,Normal,1,초음파발사,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
+biology_double-helix-palace_normal_baby-helix-eagle,아기나선독수리,Normal,1,나선돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Spiral,
+biology_double-helix-palace_normal_tiny-transcriptor,작은전사체,Normal,1,전사탄,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+biology_double-helix-palace_normal_twin-helix-fragment,쌍나선조각,Normal,1,나선회전,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,Spiral,
+biology_double-helix-palace_miniboss_helix-eagle-weapon,나선독수리병기,MiniBoss,1,나선급강하,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,Spiral,
+biology_double-helix-palace_miniboss_helix-eagle-weapon,나선독수리병기,MiniBoss,2,깃털나선탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,3,Spiral,
+biology_double-helix-palace_miniboss_transcription-weapon,전사번역병기,MiniBoss,1,전사빔,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,Delayed,
+biology_double-helix-palace_miniboss_transcription-weapon,전사번역병기,MiniBoss,2,단백질탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,3,,
+biology_double-helix-palace_miniboss_twin-helix-guardian,쌍나선수호병기,MiniBoss,1,쌍나선회전,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Spiral,
+biology_double-helix-palace_miniboss_twin-helix-guardian,쌍나선수호병기,MiniBoss,2,염기쌍폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,3,,염기쌍 연결선 폭발
+biology_crispr-lab_normal_crispr-rose,CRISPR 장미,Normal,1,가시찌르기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+biology_crispr-lab_normal_editing-drone,편집드론,Normal,1,편집빔,Mob,Line,50,Hit,0.8,3,,0.8,8,,,,1,,
+biology_crispr-lab_normal_tiny-cut-fragment,작은절단파편,Normal,1,파편박치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+biology_crispr-lab_normal_tiny-misinsert-piece,작은오삽입조각,Normal,1,조각튕기기,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+biology_crispr-lab_normal_tiny-mutant-editor,작은변이편집체,Normal,1,돌발폭발,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,RandomPos,
+biology_crispr-lab_miniboss_cut-fragment,절단파편체,MiniBoss,1,파편투척,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,3,,부채꼴
+biology_crispr-lab_miniboss_cut-fragment,절단파편체,MiniBoss,2,절단선,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,,
+biology_crispr-lab_miniboss_misinsert-composite,오삽입합성체,MiniBoss,1,불규칙융합,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,RandomPos,
+biology_crispr-lab_miniboss_misinsert-composite,오삽입합성체,MiniBoss,2,삽입돌출,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Delayed,바닥에서 조각이 솟음
+biology_crispr-lab_miniboss_multi-edit-mutant,다중편집변이체,MiniBoss,1,다점절단,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,3,,
+biology_crispr-lab_miniboss_multi-edit-mutant,다중편집변이체,MiniBoss,2,오프타겟폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,2,RandomPos,
+earthsci_tornado-plains_normal_anemometer-tripod,풍속계 삼발이,Normal,1,회전베기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+earthsci_tornado-plains_normal_radiosonde-balloon,라디오존데 풍선,Normal,1,바람구슬투척,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+earthsci_tornado-plains_normal_gale-sprite,바람정령 새끼,Normal,1,상승돌풍,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,Push,
+earthsci_tornado-plains_normal_mist-fox-kit,짧은다리 안개여우,Normal,1,안개도약,Mob,Leap,50,Hit,0.8,3,1.2,,,,,,1,Teleport,
+earthsci_tornado-plains_normal_wind-wyrmling,바람무녀기,Normal,1,S자돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,SCurve,
+earthsci_tornado-plains_miniboss_hadley-guardian,해들리의 파수꾼,MiniBoss,1,상승기류,Normal,Burst,0,None,1.0,2.5,1.8,,,,,,1,Stun,"띄워서 0.8초 조작 불가, 피해 없음(던전 문서 §2-bis)"
+earthsci_tornado-plains_miniboss_hadley-guardian,해들리의 파수꾼,MiniBoss,2,하강기류,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Stun,피해와 1초 기절(던전 문서 §2-bis)
+earthsci_tornado-plains_miniboss_ferrel-wanderer,페렐의 방랑자,MiniBoss,1,순간이동일격,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,Teleport,
+earthsci_tornado-plains_miniboss_ferrel-wanderer,페렐의 방랑자,MiniBoss,2,안개장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Blind,
+earthsci_tornado-plains_miniboss_rossby-wyrm,로스비의 이무기,MiniBoss,1,S자돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,SCurve,
+earthsci_tornado-plains_miniboss_rossby-wyrm,로스비의 이무기,MiniBoss,2,무녀기소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"바람무녀기 소환 · 2마리, 최대 4마리"
+earthsci_pangea-ruins_normal_rock-shard,암석파편,Normal,1,암석돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
+earthsci_pangea-ruins_normal_salt-crystal,염분결정,Normal,1,결정파열,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
+earthsci_pangea-ruins_normal_rock-giant-cub,새끼암석거인,Normal,1,암석주먹,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+earthsci_pangea-ruins_normal_mini-chimney-crystal,미니굴뚝결정,Normal,1,열수분사,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+earthsci_pangea-ruins_normal_lone-magnetite,홀자철석,Normal,1,자기충격,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+earthsci_pangea-ruins_miniboss_rift-rock-giant,균열암석거인,MiniBoss,1,암석강타,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
+earthsci_pangea-ruins_miniboss_rift-rock-giant,균열암석거인,MiniBoss,2,균열장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
+earthsci_pangea-ruins_miniboss_vent-chimney,열수구굴뚝괴물,MiniBoss,1,광물분출,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,3,,
+earthsci_pangea-ruins_miniboss_vent-chimney,열수구굴뚝괴물,MiniBoss,2,압력파폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
+earthsci_pangea-ruins_miniboss_twin-magnetite,쌍둥자철석,MiniBoss,1,대칭공격,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,2,,두 개체가 대칭 위치에서 동시 공격
+earthsci_pangea-ruins_miniboss_twin-magnetite,쌍둥자철석,MiniBoss,2,자기역전,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Reverse,추가(초안) · 지자기 역전. 장판에 닿으면 조작 반전(게임적 설정)
+earthsci_pyramid-observatory_normal_star-swarm-spirit,별무리정령,Normal,1,빛산탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,3,,
+earthsci_pyramid-observatory_normal_relief-guardian,부조수호상,Normal,1,근접타격,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+earthsci_pyramid-observatory_normal_baby-sun,새끼태양,Normal,1,공전충돌,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Ellipse,
+earthsci_pyramid-observatory_normal_lone-moon,홀로위성,Normal,1,위성돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+earthsci_pyramid-observatory_normal_short-tail-comet,짧은꼬리혜성,Normal,1,타원돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Ellipse,
+earthsci_pyramid-observatory_miniboss_drifting-sun,떠도는소형태양,MiniBoss,1,공전장판조임,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Spiral,공전 장판이 점점 조여듦
+earthsci_pyramid-observatory_miniboss_drifting-sun,떠도는소형태양,MiniBoss,2,플레어분출,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Push,추가(초안) · 태양 플레어. 자기 주위로 폭발해 바깥으로 밀어냄
+earthsci_pyramid-observatory_miniboss_jovian-moons,목성위성무리,MiniBoss,1,시차위성돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,4,,안쪽 위성부터 순차 돌진
+earthsci_pyramid-observatory_miniboss_jovian-moons,목성위성무리,MiniBoss,2,그림자통과,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,,추가(초안) · 목성 위성의 그림자가 표면을 지나가는 현상. 직선 타격
+earthsci_pyramid-observatory_miniboss_elliptical-comet,타원궤도혜성,MiniBoss,1,근일점돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,Ellipse;Accel,
+earthsci_pyramid-observatory_miniboss_elliptical-comet,타원궤도혜성,MiniBoss,2,꼬리분출,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Slow,추가(초안) · 태양에 가까워질 때 길어지는 혜성 꼬리. 느려지게 하는 잔해 장판
+earthsci_ocean-current-temple_normal_current-anchovy-swarm,조류멸치떼,Normal,1,멸치돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
+earthsci_ocean-current-temple_normal_coral-crab,산호갑각류,Normal,1,집게치기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+earthsci_ocean-current-temple_normal_baby-drift-turtle,새끼표류거북,Normal,1,얼음갑각돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+earthsci_ocean-current-temple_normal_baby-spiral-eel,애기나선장어,Normal,1,나선돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Spiral,
+earthsci_ocean-current-temple_normal_baby-circulation-whale,새끼순환고래,Normal,1,순환파동,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,,
+earthsci_ocean-current-temple_miniboss_drift-ice-turtle,표류얼음거북,MiniBoss,1,직선돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
+earthsci_ocean-current-temple_miniboss_drift-ice-turtle,표류얼음거북,MiniBoss,2,얼음파편산탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,5,,
+earthsci_ocean-current-temple_miniboss_spiral-current-eel,나선조류장어,MiniBoss,1,나선투사,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,1,Spiral,
+earthsci_ocean-current-temple_miniboss_spiral-current-eel,나선조류장어,MiniBoss,2,에크만수송,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,Push,추가(초안) · 바람 방향의 직각으로 물이 옮겨지는 현상. 선의 오른쪽 직각 방향으로 밀어냄
+earthsci_ocean-current-temple_miniboss_deep-circulation-whale,심해순환고래,MiniBoss,1,다중순환장판,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,3,Spiral,
+earthsci_ocean-current-temple_miniboss_deep-circulation-whale,심해순환고래,MiniBoss,2,심층수침강,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,Pull,추가(초안) · 차고 짠 물이 가라앉는 현상. 솟았다 내리꽂고 착지점으로 끌어당김
+earthsci_tectonic-mountain-temple_normal_fossil-trilobite,화석삼엽류,Normal,1,집게협공,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+earthsci_tectonic-mountain-temple_normal_fossil-pterosaur,화석익룡류,Normal,1,빛가루낙하,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
+earthsci_tectonic-mountain-temple_normal_baby-fossil-amphibian,새끼화석양서류,Normal,1,느린돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+earthsci_tectonic-mountain-temple_normal_baby-tremor-fossil,애기진동화석룡,Normal,1,진동파,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,,
+earthsci_tectonic-mountain-temple_normal_fossil-sprout,화석새순,Normal,1,체감진동,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,Blind,
+earthsci_tectonic-mountain-temple_miniboss_fossil-amphibian,화석양서류,MiniBoss,1,근접돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
+earthsci_tectonic-mountain-temple_miniboss_fossil-amphibian,화석양서류,MiniBoss,2,물웅덩이장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
+earthsci_tectonic-mountain-temple_miniboss_tremor-fossil-dragon,진동화석룡,MiniBoss,1,단계별진동파,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,3,Grow,약·중·강 순차 발동
+earthsci_tectonic-mountain-temple_miniboss_tremor-fossil-dragon,진동화석룡,MiniBoss,2,본진강타,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,추가(초안) · 가장 큰 지진인 본진. 크게 뛰어올라 내리찍음
+earthsci_tectonic-mountain-temple_miniboss_impact-fossil-plant,체감화석초,MiniBoss,1,체감디버프,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,Reverse;Blind,
+earthsci_tectonic-mountain-temple_miniboss_impact-fossil-plant,체감화석초,MiniBoss,2,여진,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Slow,추가(초안) · 본진 뒤에 이어지는 약한 지진. 주위를 흔들어 느려지게 함
+math_forest-algebra_normal_unknown-vine,미지수 덩굴,Normal,1,채찍질,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,1,무한도약,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,1,Teleport,
+math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,2,모순의숨결,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,,
+info_turing-tower_normal_read-scanner,읽기 스캐너,Normal,1,위치읽기,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,Delayed,읽었던 위치를 잠시 뒤 공격
+info_turing-tower_normal_write-nib,쓰기 펜촉,Normal,1,기호쓰기,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
+info_turing-tower_normal_move-arrow,이동 화살,Normal,1,칸이동돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
+info_turing-tower_normal_halt-sign,정지 표지기,Normal,1,정지속박,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Root,
+info_turing-tower_normal_tiny-noise-golem,작은 신호 골렘,Normal,1,비트반전탄,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,Reverse,
+info_turing-tower_normal_tiny-twin-unit,작은 쌍둥이 장치,Normal,1,신호전달,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,신호를 가로막으면 경직
+info_turing-tower_normal_tiny-loop-snake,작은 꼬리 문 뱀,Normal,1,반복돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,2,,같은 돌진 반복
+info_turing-tower_miniboss_noise-golem,지직거리는 신호 골렘,MiniBoss,1,비트반전탄,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,1,Reverse,
+info_turing-tower_miniboss_noise-golem,지직거리는 신호 골렘,MiniBoss,2,잡음장막,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Blind,오류 정정 장치를 밟으면 장막 제거
+info_turing-tower_miniboss_cpu-memory-twins,연산·기억 장치 쌍둥이,MiniBoss,1,신호전달,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,1,,신호를 가로막으면 약점 노출
+info_turing-tower_miniboss_cpu-memory-twins,연산·기억 장치 쌍둥이,MiniBoss,2,거리변화,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,
+info_turing-tower_miniboss_loop-snake,꼬리 문 뱀,MiniBoss,1,반복공격,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,3,,
+info_turing-tower_miniboss_loop-snake,꼬리 문 뱀,MiniBoss,2,무한루프,Strong,Strike,240,Hit,1.5,2.5,,,3.5,120,,,1,,종료 조건을 얻기 전까지 쓰러지지 않음
