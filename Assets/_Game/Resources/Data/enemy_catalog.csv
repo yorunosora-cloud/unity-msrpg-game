@@ -349,6 +349,19 @@ info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,Info,데이터 
 info_algorithm-core_boss_fisher,피셔,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·피셔.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Fisher
 info_algorithm-core_boss_samuel,사무엘,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·사무엘.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Samuel
 info_algorithm-core_boss_hinton,힌튼,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·힌튼.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hinton
+info_fork-plaza_normal_syntax-bug,문법 오류 벌레,Info,오픈소스 연합,포크의 자유 광장,Landmark,Normal,버그,Swarm,전 구역,Info,70,5,40,기호돌진:근접,10,1,,,,비뚤어진 기호 몸으로 달려드는 벌레.,
+info_fork-plaza_normal_leak-slime,메모리 누수 슬라임,Info,오픈소스 연합,포크의 자유 광장,Landmark,Normal,버그,Solo,전 구역,Info,70,5,40,누수자국:장판,10,1,,,,지나간 자리에 점점 커지는 자국을 남긴다.,
+info_fork-plaza_normal_race-twins,경쟁 상태 쌍둥이,Info,오픈소스 연합,포크의 자유 광장,Landmark,Normal,버그,Pack,전 구역,Info,70,5,40,선점돌진:근접,10,1,,,,서로 먼저 치려고 동시에 튀어나온다.,
+info_fork-plaza_normal_compat-shard,호환성 깨짐 조각,Info,오픈소스 연합,포크의 자유 광장,Landmark,Normal,버그,Swarm,전 구역,Info,65,4,40,어긋난조각:원거리,10,1,,,,맞지 않는 조각을 흩뿌린다.,
+info_fork-plaza_normal_toll-thug,수금 졸개,Info,오픈소스 연합,포크의 자유 광장,Landmark,Normal,조직졸개,Pack,지상·스톨먼 구역,Info,75,5,45,장벽남기기:근접,10,1,,,,달려들어 작은 통행료 장벽을 남긴다.,
+info_fork-plaza_normal_gang-thug,패거리 졸개,Info,오픈소스 연합,포크의 자유 광장,Landmark,Normal,조직졸개,Pack,지상·토르발스 구역,Info,75,5,45,패싸움:근접,10,1,,,,두 패로 나뉘어 서로 노리며 상대도 친다.,
+info_fork-plaza_normal_sewer-spy,수로 첩자,Info,오픈소스 연합,포크의 자유 광장,Landmark,Normal,조직졸개,Solo,수중·버너스리 구역,Info,75,5,45,매복:근접,10,1,,,,물속에 숨었다가 튀어나온다.,
+info_fork-plaza_miniboss_toll-boss,가격 매기는 수금업자,Info,오픈소스 연합,포크의 자유 광장,Landmark,MiniBoss,조직보스,Solo,지상·스톨먼 구역,Info,110,7,70,수금타:근접; 통행료 장벽:광역,17,2,,,,장벽을 세워 돈을 받는 두목. 장벽을 부수면 약점이 드러난다.,
+info_fork-plaza_miniboss_conflict-bosses,충돌하는 두 두목,Info,오픈소스 연합,포크의 자유 광장,Landmark,MiniBoss,조직보스,Solo,지상·토르발스 구역,Info,110,7,70,난투:근접; 덮어쓰기 돌진:이동형,17,2,,,,같은 곳을 노리게 하면 서로 부딪친다.,
+info_fork-plaza_miniboss_broken-link,끊어진 링크 두목,Info,오픈소스 연합,포크의 자유 광장,Landmark,MiniBoss,조직보스,Solo,지하·버너스리 구역,Info,110,7,70,가위질:근접; 404 추방:원거리,17,2,,,,지하 수로에 숨어 연결을 끊는 두목.,
+info_fork-plaza_boss_stallman,스톨먼,Info,오픈소스 연합,포크의 자유 광장,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·스톨먼.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Stallman
+info_fork-plaza_boss_torvalds,토르발스,Info,오픈소스 연합,포크의 자유 광장,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·토르발스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Torvalds
+info_fork-plaza_boss_bernerslee,버너스리,Info,오픈소스 연합,포크의 자유 광장,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·버너스리.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,BernersLee
 
 # ===== Mesoria (중앙대륙 — 메조리아) =====
 # 구역: 그랜드 하버 / 지식의 거래 시장 / 통합 학술원 / 실크로드 광장 / 중립 조약의 탑

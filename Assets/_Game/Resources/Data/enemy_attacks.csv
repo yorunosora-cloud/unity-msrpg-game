@@ -273,3 +273,16 @@ physics_entropy-avenue_miniboss_tree-giant,가로수 거인,MiniBoss,1,열번짐
 physics_entropy-avenue_miniboss_tree-giant,가로수 거인,MiniBoss,2,뿌리휘감기,Strong,Strike,240,Hit,1.5,2.5,,,3.5,120,,,1,Root,원본 유형은 강화였으나 속박 공격으로 처리
 physics_entropy-avenue_miniboss_melted-mass,녹아 흐르는 건물 덩어리,MiniBoss,1,파편난사,Normal,Projectile,160,Hit,1,2.5,,0.5,14,,8,,1,RandomPos,
 physics_entropy-avenue_miniboss_melted-mass,녹아 흐르는 건물 덩어리,MiniBoss,2,퍼져뭉치기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
+info_fork-plaza_normal_syntax-bug,문법 오류 벌레,Normal,1,기호돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
+info_fork-plaza_normal_leak-slime,메모리 누수 슬라임,Normal,1,누수자국,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,Grow,
+info_fork-plaza_normal_race-twins,경쟁 상태 쌍둥이,Normal,1,선점돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
+info_fork-plaza_normal_compat-shard,호환성 깨짐 조각,Normal,1,어긋난조각,Mob,Projectile,50,Hit,0.8,3,,,10,,7,,1,,
+info_fork-plaza_normal_toll-thug,수금 졸개,Normal,1,장벽남기기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+info_fork-plaza_normal_gang-thug,패거리 졸개,Normal,1,패싸움,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+info_fork-plaza_normal_sewer-spy,수로 첩자,Normal,1,매복,Mob,Leap,80,Hit,0.8,3,1.2,,,,,,1,,
+info_fork-plaza_miniboss_toll-boss,가격 매기는 수금업자,MiniBoss,1,수금타,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
+info_fork-plaza_miniboss_toll-boss,가격 매기는 수금업자,MiniBoss,2,통행료 장벽,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Push,장벽을 부수면 약점 노출
+info_fork-plaza_miniboss_conflict-bosses,충돌하는 두 두목,MiniBoss,1,난투,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
+info_fork-plaza_miniboss_conflict-bosses,충돌하는 두 두목,MiniBoss,2,덮어쓰기 돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,같은 곳을 노리면 서로 충돌해 약점 노출
+info_fork-plaza_miniboss_broken-link,끊어진 링크 두목,MiniBoss,1,가위질,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
+info_fork-plaza_miniboss_broken-link,끊어진 링크 두목,MiniBoss,2,404 추방,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,Teleport,맞으면 빈 수로로 보내짐
