@@ -260,7 +260,6 @@ info_algorithm-core_miniboss_search-overseer,탐색 감독관,MiniBoss,1,이진 
 info_algorithm-core_miniboss_search-overseer,탐색 감독관,MiniBoss,2,순차 탐색,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,
 info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,MiniBoss,1,재귀 호출,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,3단계에서 멈춤
 info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,MiniBoss,2,연쇄 폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,반경이 절반씩 감소
-
 physics_entropy-avenue_normal_leaf-wraith,낙엽·종이 망령,Normal,1,흩날려베기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
 physics_entropy-avenue_normal_gaslamp-flame,가스등 불꽃,Normal,1,불꽃장판,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
 physics_entropy-avenue_normal_ornament-shard,조각 파편,Normal,1,튕겨치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
