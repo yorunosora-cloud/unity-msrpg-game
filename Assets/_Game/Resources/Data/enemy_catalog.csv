@@ -44,6 +44,22 @@ physics_light-station_boss_faraday,패러데이,Physics,맥스웰 공국,빛의 
 physics_light-station_boss_maxwell,맥스웰,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·맥스웰.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Maxwell
 physics_light-station_boss_hertz,헤르츠,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·헤르츠.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hertz
 
+# 볼츠만 열공화국 — 엔트로피의 대로(뉴토니아 세 번째 던전): HP·DEF·EXP·골드는 Lv1 역할별 공통표(설계도 21번) 값
+# 공통 잡몹 4종(거리 사물, 전 구역) + 구역 전용 3종. 구역 순서 고정: 정연한 거리 ① · 섞여 가는 거리 ② · 흩어진 거리 ③
+physics_entropy-avenue_normal_leaf-wraith,낙엽·종이 망령,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Normal,거리사물,Swarm,전 구역,Physics,65,4,40,흩날려베기:근접,10,1,,,,흩날리는 낙엽과 종이가 뭉쳐 여러 방향에서 다가온다.,
+physics_entropy-avenue_normal_gaslamp-flame,가스등 불꽃,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Normal,거리사물,Solo,전 구역,Physics,65,4,40,불꽃장판:장판,10,1,,,,가스등에서 빠져나와 떠다니는 불꽃.,
+physics_entropy-avenue_normal_ornament-shard,조각 파편,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Normal,거리사물,Swarm,전 구역,Physics,70,5,40,튕겨치기:근접,10,1,,,,건물 장식에서 떨어져 튀어 다니는 조각.,
+physics_entropy-avenue_normal_fountain-droplet,분수 물방울,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Normal,거리사물,Swarm,전 구역,Physics,65,4,40,찬물방울:원거리,10,1,,,,분수의 차가운 물방울. 맞으면 느려진다.,
+physics_entropy-avenue_normal_tiny-statue-knight,작은 조각상 기사,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Normal,거리사물,Solo,지상·정연한 거리,Physics,75,5,45,온냉베기:근접,10,1,,,,조각상 기사의 작은 버전.,
+physics_entropy-avenue_normal_tiny-street-tree,작은 가로수,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Normal,거리사물,Solo,지상·섞여 가는 거리,Physics,85,6,46,번짐장판:장판,11,1,,,,뿌리가 풀린 작은 가로수.,
+physics_entropy-avenue_normal_tiny-melted-clump,작은 녹은 덩이,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Normal,거리사물,Swarm,지상·흩어진 거리,Physics,90,6,48,흩어뭉침:광역,11,1,,,,녹아 흐르는 건물 조각.,
+physics_entropy-avenue_miniboss_statue-knight,조각상 기사,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,MiniBoss,거리사물,Solo,지상·정연한 거리,Physics,110,7,70,온냉베기:근접; 대칭돌진:이동형,17,2,,,,뜨거운 가스등 방패와 차가운 분수 창을 든 대칭 조각상.,
+physics_entropy-avenue_miniboss_tree-giant,가로수 거인,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,MiniBoss,거리사물,Solo,지상·섞여 가는 거리,Physics,120,7,80,열번짐:장판; 뿌리휘감기:강화,19,3,,,,뿌리가 풀려 걸어 다니는 거대한 가로수.,
+physics_entropy-avenue_miniboss_melted-mass,녹아 흐르는 건물 덩어리,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,MiniBoss,거리사물,Solo,지상·흩어진 거리,Physics,140,8,95,파편난사:원거리; 퍼져뭉치기:광역,21,3,,,,여러 양식의 벽과 기둥이 녹아 뭉친 덩어리.,
+physics_entropy-avenue_boss_carnot,카르노,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·카르노.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Carnot
+physics_entropy-avenue_boss_clausius,클라우지우스,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·클라우지우스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Clausius
+physics_entropy-avenue_boss_boltzmann,볼츠만,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·볼츠만.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Boltzmann
+
 # ===== Chemistry (화학 — 알케미아 신성연합) =====
 # 국가: 교황청 인오르가니아 / 황제령 오르가니아 / 피지컬리아 공국 / 아날리티카 연맹 / 오비탈 혁명파
 # 랜드마크: 원소 주기율표 대성당, 벤젠의 육각 신전, 촉매의 영원한 화로, 분광 분석의 등대, 전자구름의 혼돈 지대

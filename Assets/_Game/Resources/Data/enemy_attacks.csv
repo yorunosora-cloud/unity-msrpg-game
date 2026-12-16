@@ -260,3 +260,17 @@ info_algorithm-core_miniboss_search-overseer,탐색 감독관,MiniBoss,1,이진 
 info_algorithm-core_miniboss_search-overseer,탐색 감독관,MiniBoss,2,순차 탐색,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,
 info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,MiniBoss,1,재귀 호출,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,3단계에서 멈춤
 info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,MiniBoss,2,연쇄 폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,반경이 절반씩 감소
+
+physics_entropy-avenue_normal_leaf-wraith,낙엽·종이 망령,Normal,1,흩날려베기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+physics_entropy-avenue_normal_gaslamp-flame,가스등 불꽃,Normal,1,불꽃장판,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
+physics_entropy-avenue_normal_ornament-shard,조각 파편,Normal,1,튕겨치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+physics_entropy-avenue_normal_fountain-droplet,분수 물방울,Normal,1,찬물방울,Mob,Projectile,50,Hit,0.8,3,,0.5,14,,8,,1,Slow,
+physics_entropy-avenue_normal_tiny-statue-knight,작은 조각상 기사,Normal,1,온냉베기,Mob,Strike,80,Hit,0.8,3,,,1.5,120,,,1,,
+physics_entropy-avenue_normal_tiny-street-tree,작은 가로수,Normal,1,번짐장판,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
+physics_entropy-avenue_normal_tiny-melted-clump,작은 녹은 덩이,Normal,1,흩어뭉침,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,,
+physics_entropy-avenue_miniboss_statue-knight,조각상 기사,MiniBoss,1,온냉베기,Normal,Strike,160,Hit,1,2.5,,,2.5,120,,,1,,
+physics_entropy-avenue_miniboss_statue-knight,조각상 기사,MiniBoss,2,대칭돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,
+physics_entropy-avenue_miniboss_tree-giant,가로수 거인,MiniBoss,1,열번짐,Normal,Zone,80,PerSecond,1,2.5,2,,,,,4,1,,
+physics_entropy-avenue_miniboss_tree-giant,가로수 거인,MiniBoss,2,뿌리휘감기,Strong,Strike,240,Hit,1.5,2.5,,,3.5,120,,,1,Root,원본 유형은 강화였으나 속박 공격으로 처리
+physics_entropy-avenue_miniboss_melted-mass,녹아 흐르는 건물 덩어리,MiniBoss,1,파편난사,Normal,Projectile,160,Hit,1,2.5,,0.5,14,,8,,1,RandomPos,
+physics_entropy-avenue_miniboss_melted-mass,녹아 흐르는 건물 덩어리,MiniBoss,2,퍼져뭉치기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
