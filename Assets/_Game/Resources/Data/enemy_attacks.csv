@@ -162,12 +162,12 @@ biology_crispr-lab_miniboss_multi-edit-mutant,다중편집변이체,MiniBoss,2,�
 earthsci_tornado-plains_normal_anemometer-tripod,풍속계 삼발이,Normal,1,회전베기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
 earthsci_tornado-plains_normal_radiosonde-balloon,라디오존데 풍선,Normal,1,바람구슬투척,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
 earthsci_tornado-plains_normal_gale-sprite,바람정령 새끼,Normal,1,상승돌풍,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,Push,
-earthsci_tornado-plains_normal_mist-fox-kit,짧은다리 안개여우,Normal,1,안개도약,Mob,Leap,50,Hit,0.8,3,1.2,,,,,,1,Teleport,
+earthsci_tornado-plains_normal_mist-fox-kit,짧은다리 안개여우,Normal,1,휘는도약,Mob,Leap,50,Hit,0.8,3,1.2,,,,,,1,Curve,
 earthsci_tornado-plains_normal_wind-wyrmling,바람무녀기,Normal,1,S자돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,SCurve,
 earthsci_tornado-plains_miniboss_hadley-guardian,해들리의 파수꾼,MiniBoss,1,상승기류,Normal,Burst,0,None,1.0,2.5,1.8,,,,,,1,Stun,"띄워서 0.8초 조작 불가, 피해 없음(던전 문서 §2-bis)"
 earthsci_tornado-plains_miniboss_hadley-guardian,해들리의 파수꾼,MiniBoss,2,하강기류,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Stun,피해와 1초 기절(던전 문서 §2-bis)
-earthsci_tornado-plains_miniboss_ferrel-wanderer,페렐의 방랑자,MiniBoss,1,순간이동일격,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,Teleport,
-earthsci_tornado-plains_miniboss_ferrel-wanderer,페렐의 방랑자,MiniBoss,2,안개장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Blind,
+earthsci_tornado-plains_miniboss_ferrel-wanderer,페렐의 방랑자,MiniBoss,1,휘는돌풍,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,1,Curve,전향력 · 오른쪽으로 휘어 날아감
+earthsci_tornado-plains_miniboss_ferrel-wanderer,페렐의 방랑자,MiniBoss,2,기압소용돌이,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Push,장판 안에서 회전 방향(반시계)으로 밀려남
 earthsci_tornado-plains_miniboss_rossby-wyrm,로스비의 이무기,MiniBoss,1,S자돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,SCurve,
 earthsci_tornado-plains_miniboss_rossby-wyrm,로스비의 이무기,MiniBoss,2,무녀기소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"바람무녀기 소환 · 2마리, 최대 4마리"
 earthsci_pangea-ruins_normal_rock-shard,암석파편,Normal,1,암석돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
@@ -180,7 +180,7 @@ earthsci_pangea-ruins_miniboss_rift-rock-giant,균열암석거인,MiniBoss,2,균
 earthsci_pangea-ruins_miniboss_vent-chimney,열수구굴뚝괴물,MiniBoss,1,광물분출,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,3,,
 earthsci_pangea-ruins_miniboss_vent-chimney,열수구굴뚝괴물,MiniBoss,2,압력파폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
 earthsci_pangea-ruins_miniboss_twin-magnetite,쌍둥자철석,MiniBoss,1,대칭공격,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,2,,두 개체가 대칭 위치에서 동시 공격
-earthsci_pangea-ruins_miniboss_twin-magnetite,쌍둥자철석,MiniBoss,2,자기역전,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Reverse,추가(초안) · 지자기 역전. 장판에 닿으면 조작 반전(게임적 설정)
+earthsci_pangea-ruins_miniboss_twin-magnetite,쌍둥자철석,MiniBoss,2,확장밀어내기,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Push,추가(초안) · 해령에서 양쪽으로 벌어지는 지각. 중심선에서 좌우 대칭으로 밀어냄
 earthsci_pyramid-observatory_normal_star-swarm-spirit,별무리정령,Normal,1,빛산탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,3,,
 earthsci_pyramid-observatory_normal_relief-guardian,부조수호상,Normal,1,근접타격,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
 earthsci_pyramid-observatory_normal_baby-sun,새끼태양,Normal,1,공전충돌,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Ellipse,
