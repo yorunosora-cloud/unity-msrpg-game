@@ -230,3 +230,33 @@ info_turing-tower_miniboss_cpu-memory-twins,연산·기억 장치 쌍둥이,Mini
 info_turing-tower_miniboss_cpu-memory-twins,연산·기억 장치 쌍둥이,MiniBoss,2,거리변화,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,
 info_turing-tower_miniboss_loop-snake,꼬리 문 뱀,MiniBoss,1,반복공격,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,3,,
 info_turing-tower_miniboss_loop-snake,꼬리 문 뱀,MiniBoss,2,무한루프,Strong,Strike,240,Hit,1.5,2.5,,,3.5,120,,,1,,종료 조건을 얻기 전까지 쓰러지지 않음
+info_puzzle-fortress_normal_confidential-veil,기밀 장막병,Normal,1,은폐일격,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+info_puzzle-fortress_normal_integrity-seal,무결성 봉인병,Normal,1,봉인복구,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+info_puzzle-fortress_normal_availability-ringer,가용성 종지기,Normal,1,요청폭주,Mob,Projectile,50,Hit,0.8,3,,,10,,7,,1,Slow,
+info_puzzle-fortress_normal_auth-gatekeeper,인증 문지기,Normal,1,가로막기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Push,
+info_puzzle-fortress_normal_squire-archer,병졸 궁수,Normal,1,순차사격,Mob,Line,50,Hit,0.8,3,,0.8,8,,,,1,,
+info_puzzle-fortress_normal_squire-thief,병졸 도적,Normal,1,강화훔치기,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,강화 효과를 잠시 훔침
+info_puzzle-fortress_normal_squire-knight,병졸 기사,Normal,1,따라베기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+info_puzzle-fortress_miniboss_mutant-archer,변이한 궁수,MiniBoss,1,순차사격,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,칸 순서대로 발사
+info_puzzle-fortress_miniboss_mutant-archer,변이한 궁수,MiniBoss,2,전칸순차사격,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,긴 암호 발판이 안전지대
+info_puzzle-fortress_miniboss_mutant-thief,변이한 도적,MiniBoss,1,스탯훔치기,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
+info_puzzle-fortress_miniboss_mutant-thief,변이한 도적,MiniBoss,2,가로채기,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,암호화 데이터로 유인됨
+info_puzzle-fortress_miniboss_mutant-knight,변이한 기사,MiniBoss,1,검술연마,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,nonce 획득 후 가장 약한 기록 공격을 느리게 반복
+info_puzzle-fortress_miniboss_mutant-knight,변이한 기사,MiniBoss,2,재전송검격,Strong,Strike,240,Hit,1.5,2.5,,,3.5,120,,,1,,10회 반복·피해는 기록 기반이며 3대 안팎 상한(초안)
+info_algorithm-core_normal_noise-miner,잡음 광부,Normal,1,불규칙돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+info_algorithm-core_normal_missing-miner,결측 광부,Normal,1,빈틈타격,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+info_algorithm-core_normal_overfit-miner,과적합 광부,Normal,1,암기반격,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+info_algorithm-core_normal_bias-miner,편향 광부,Normal,1,편향사격,Mob,Projectile,80,Hit,0.8,3,,,10,,7,,1,,
+info_algorithm-core_normal_number-worker,번호 블록 일꾼,Normal,1,순번돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
+info_algorithm-core_normal_search-worker,탐색 일꾼,Normal,1,탐색폭발,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,,
+info_algorithm-core_normal_clone-worker,복제 일꾼,Normal,1,복제돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,Split,한 번만 분열
+info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,1,버블 정렬,Normal,Line,120,Hit,1.0,2.5,,0.8,8,,,,1,,5종 순환·24번 예외(개별 피해 낮춤)
+info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,2,퀵 정렬,Normal,Line,120,Hit,1.0,2.5,,0.8,8,,,,1,,5종 순환·24번 예외(개별 피해 낮춤)
+info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,3,합병 정렬,Normal,Charge,120,Hit,1.0,2.5,,2,10,,,,1,,5종 순환·24번 예외(개별 피해 낮춤)
+info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,4,선택 정렬,Normal,Leap,120,Hit,1.0,2.5,1.8,,,,,,1,,5종 순환·24번 예외(개별 피해 낮춤)
+info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,5,삽입 정렬,Normal,Line,120,Hit,1.0,2.5,,0.8,8,,,,1,,5종 순환·24번 예외(개별 피해 낮춤)
+info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,6,정렬 완료 내리치기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,마지막 번호 자리가 안전
+info_algorithm-core_miniboss_search-overseer,탐색 감독관,MiniBoss,1,이진 탐색,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,범위를 반씩 좁힘
+info_algorithm-core_miniboss_search-overseer,탐색 감독관,MiniBoss,2,순차 탐색,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,
+info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,MiniBoss,1,재귀 호출,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,3단계에서 멈춤
+info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,MiniBoss,2,연쇄 폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,반경이 절반씩 감소
