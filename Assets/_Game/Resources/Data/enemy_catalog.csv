@@ -60,6 +60,22 @@ physics_entropy-avenue_boss_carnot,카르노,Physics,볼츠만 열공화국,엔�
 physics_entropy-avenue_boss_clausius,클라우지우스,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·클라우지우스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Clausius
 physics_entropy-avenue_boss_boltzmann,볼츠만,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·볼츠만.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Boltzmann
 
+# 아인슈타인 연방 — 엔트로피의 대로(뉴토니아 네 번째 던전): HP·DEF·EXP·골드는 Lv1 역할별 공통표(설계도 21번) 값
+# 공통 잡몹 4종(변종생물 2·관측도구 2) + 층 전용 3종. 층 순서 고정: 1층 ① · 2층 ② · 꼭대기 ③
+physics_spacetime-observatory_normal_willow-sapling,시공간 왜곡 버드나무 묘목,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Normal,변종생물,Solo,전 구역,Physics,70,5,40,가지휘두르기:근접,10,1,,,,가지가 휘어진 버드나무 묘목.,
+physics_spacetime-observatory_normal_blackhole-turtle,작은 블랙홀 거북,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Normal,변종생물,Solo,전 구역,Physics,70,5,40,끌어당김:장판,10,1,,,,등딱지 속 작은 블랙홀로 느리게 끌어당긴다.,
+physics_spacetime-observatory_normal_flying-plate,떠도는 사진 건판,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Normal,관측도구,Swarm,전 구역,Physics,65,4,40,번쩍돌진:근접,10,1,,,,번쩍이며 스쳐 지나가는 건판.,
+physics_spacetime-observatory_normal_bent-ruler,휜 눈금자 망령,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Normal,관측도구,Solo,전 구역,Physics,65,4,40,튕겨치기:근접,10,1,,,,휘어진 자가 튕기며 때린다.,
+physics_spacetime-observatory_normal_tiny-pendulum,작은 시계추,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Normal,관측도구,Swarm,지상·1층,Physics,75,5,45,추휘두르기:근접,10,1,,,,시계추 기사의 작은 버전.,
+physics_spacetime-observatory_normal_tiny-armillary,작은 혼천의,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Normal,관측도구,Swarm,지상·2층,Physics,85,6,46,휘는장판:장판,11,1,,,,혼천의 거인의 작은 버전.,
+physics_spacetime-observatory_normal_tiny-lens,작은 렌즈,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Normal,관측도구,Swarm,지상·꼭대기,Physics,90,6,48,휘는광선:원거리,11,1,,,,빛굴절 렌즈의 작은 버전.,
+physics_spacetime-observatory_miniboss_pendulum-knight,시계추 기사,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,MiniBoss,관측도구,Solo,지상·1층,Physics,110,7,70,수축돌진:이동형; 추휘두르기:근접,17,2,,,,시계추를 창처럼 든 기사. 돌진할 때 납작해진다.,
+physics_spacetime-observatory_miniboss_armillary-giant,혼천의 거인,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,MiniBoss,관측도구,Solo,지상·2층,Physics,120,7,80,휘는인력:장판; 천체던지기:원거리,19,3,,,,무거운 천체 모형을 돌리는 거인.,
+physics_spacetime-observatory_miniboss_bending-lens,빛굴절 렌즈,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,MiniBoss,관측도구,Solo,지상·꼭대기,Physics,140,8,95,휘는광선:원거리; 빛모으기:광역,21,3,,,,거대 망원경에서 빠져나온 렌즈.,
+physics_spacetime-observatory_boss_lorentz,로런츠,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·로런츠.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Lorentz
+physics_spacetime-observatory_boss_einstein,아인슈타인,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·아인슈타인.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Einstein
+physics_spacetime-observatory_boss_eddington,에딩턴,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·에딩턴.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Eddington
+
 # ===== Chemistry (화학 — 알케미아 신성연합) =====
 # 국가: 교황청 인오르가니아 / 황제령 오르가니아 / 피지컬리아 공국 / 아날리티카 연맹 / 오비탈 혁명파
 # 랜드마크: 원소 주기율표 대성당, 벤젠의 육각 신전, 촉매의 영원한 화로, 분광 분석의 등대, 전자구름의 혼돈 지대

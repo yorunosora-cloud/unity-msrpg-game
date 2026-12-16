@@ -286,3 +286,16 @@ info_fork-plaza_miniboss_conflict-bosses,충돌하는 두 두목,MiniBoss,1,난�
 info_fork-plaza_miniboss_conflict-bosses,충돌하는 두 두목,MiniBoss,2,덮어쓰기 돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,같은 곳을 노리면 서로 충돌해 약점 노출
 info_fork-plaza_miniboss_broken-link,끊어진 링크 두목,MiniBoss,1,가위질,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
 info_fork-plaza_miniboss_broken-link,끊어진 링크 두목,MiniBoss,2,404 추방,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,Teleport,맞으면 빈 수로로 보내짐
+physics_spacetime-observatory_normal_willow-sapling,시공간 왜곡 버드나무 묘목,Normal,1,가지휘두르기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+physics_spacetime-observatory_normal_blackhole-turtle,작은 블랙홀 거북,Normal,1,끌어당김,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,Pull,
+physics_spacetime-observatory_normal_flying-plate,떠도는 사진 건판,Normal,1,번쩍돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
+physics_spacetime-observatory_normal_bent-ruler,휜 눈금자 망령,Normal,1,튕겨치기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Push,
+physics_spacetime-observatory_normal_tiny-pendulum,작은 시계추,Normal,1,추휘두르기,Mob,Strike,80,Hit,0.8,3,,,1.5,120,,,1,,
+physics_spacetime-observatory_normal_tiny-armillary,작은 혼천의,Normal,1,휘는장판,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
+physics_spacetime-observatory_normal_tiny-lens,작은 렌즈,Normal,1,휘는광선,Mob,Projectile,80,Hit,0.8,3,,0.5,14,,8,,1,,
+physics_spacetime-observatory_miniboss_pendulum-knight,시계추 기사,MiniBoss,1,수축돌진,Normal,Charge,160,Hit,1,2.5,,2,10,,,,1,,
+physics_spacetime-observatory_miniboss_pendulum-knight,시계추 기사,MiniBoss,2,추휘두르기,Strong,Strike,240,Hit,1.5,2.5,,,3.5,120,,,1,,
+physics_spacetime-observatory_miniboss_armillary-giant,혼천의 거인,MiniBoss,1,휘는인력,Normal,Zone,80,PerSecond,1,2.5,2,,,,,4,1,Pull,
+physics_spacetime-observatory_miniboss_armillary-giant,혼천의 거인,MiniBoss,2,천체던지기,Strong,Projectile,240,Hit,1.5,2.5,,1,14,,8,,1,,
+physics_spacetime-observatory_miniboss_bending-lens,빛굴절 렌즈,MiniBoss,1,휘는광선,Normal,Line,160,Hit,1,2.5,,0.5,14,,,,1,,
+physics_spacetime-observatory_miniboss_bending-lens,빛굴절 렌즈,MiniBoss,2,빛모으기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
