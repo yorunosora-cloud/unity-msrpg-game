@@ -76,6 +76,25 @@ physics_spacetime-observatory_boss_lorentz,로런츠,Physics,아인슈타인 연
 physics_spacetime-observatory_boss_einstein,아인슈타인,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·아인슈타인.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Einstein
 physics_spacetime-observatory_boss_eddington,에딩턴,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·에딩턴.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Eddington
 
+# 양자혁명군 — 슈뢰딩거의 상자 연구소(뉴토니아 다섯 번째 던전): HP·DEF·EXP·골드는 Lv1 역할별 공통표(설계도 21번) 값
+# 공통 잡몹 4종(확률현상 2·연구도구 2) + 상자 전용 4종. 상자 순서 고정: 1번째 ① · 2·3번째 ② · 4번째 ③
+physics_box-lab_normal_probability-cloud,확률 구름 덩어리,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Normal,확률현상,Solo,전 구역,Physics,70,5,40,퍼짐장판:장판,10,1,,,,퍼졌다 뭉치는 구름 덩어리.,
+physics_box-lab_normal_hopping-light,도약하는 빛점,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Normal,확률현상,Swarm,전 구역,Physics,65,4,40,도약충돌:근접,10,1,,,,띄엄띄엄 위치를 옮기는 빛점.,
+physics_box-lab_normal_drifting-note,떠도는 실험 노트,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Normal,연구도구,Swarm,전 구역,Physics,65,4,40,종이날리기:원거리,10,1,,,,낱장이 된 실험 노트가 날아다닌다.,
+physics_box-lab_normal_broken-tube,깨진 유리관 망령,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Normal,연구도구,Solo,전 구역,Physics,70,5,40,유리돌진:근접,10,1,,,,깨진 유리관이 파편을 끌며 돌진한다.,
+physics_box-lab_normal_tiny-step-catgrass,작은 계단 고양이풀,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Normal,변종생물,Solo,지상·1번째 상자,Physics,75,5,45,단계뻗기:근접,10,1,,,,계단 고양이풀의 작은 버전.,
+physics_box-lab_normal_tiny-wave-vine,작은 물결 덩굴,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Normal,변종생물,Solo,지상·2번째 상자,Physics,85,6,46,물결장판:장판,11,1,,,,물결 고양이풀 덩굴의 작은 버전.,
+physics_box-lab_normal_tiny-blur-rabbit,작은 흐릿 토끼,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Normal,변종생물,Swarm,지상·3번째 상자,Physics,85,6,46,번진돌진:근접,11,1,,,,흐릿 토끼의 작은 버전.,
+physics_box-lab_normal_tiny-superposed-rabbit,작은 중첩 토끼,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Normal,변종생물,Swarm,지상·4번째 상자,Physics,90,6,48,겹침도약:근접,11,1,,,,중첩 토끼의 작은 버전.,
+physics_box-lab_miniboss_step-catgrass,계단 고양이풀,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,MiniBoss,변종생물,Solo,지상·1번째 상자,Physics,110,7,70,단계뻗기:근접; 덩어리씨앗:원거리,17,2,,,,뚝뚝 끊기며 자라는 거대한 고양이풀.,
+physics_box-lab_miniboss_wave-vine,물결 고양이풀 덩굴,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,MiniBoss,변종생물,Solo,지상·2번째 상자,Physics,120,7,80,물결장판:장판; 간섭채찍:근접,19,3,,,,파동처럼 일렁이는 덩굴.,
+physics_box-lab_miniboss_blur-rabbit,흐릿 토끼,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,MiniBoss,변종생물,Solo,지상·3번째 상자,Physics,120,7,80,번진돌진:이동형; 흩뿌리기:광역,19,3,,,,윤곽이 번진 커다란 토끼.,
+physics_box-lab_miniboss_superposed-rabbit,중첩 토끼,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,MiniBoss,변종생물,Solo,지상·4번째 상자,Physics,140,8,95,두곳도약:광역; 하나로모임:광역,21,3,,,,두 자리에 겹쳐 있는 토끼.,
+physics_box-lab_boss_planck,플랑크,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·플랑크.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Planck
+physics_box-lab_boss_debroglie,드브로이,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·드브로이.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,DeBroglie
+physics_box-lab_boss_heisenberg,하이젠베르크,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·하이젠베르크_양자.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,HeisenbergQuantum
+physics_box-lab_boss_schrodinger,슈뢰딩거,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·슈뢰딩거_양자.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,SchrodingerQuantum
+
 # ===== Chemistry (화학 — 알케미아 신성연합) =====
 # 국가: 교황청 인오르가니아 / 황제령 오르가니아 / 피지컬리아 공국 / 아날리티카 연맹 / 오비탈 혁명파
 # 랜드마크: 원소 주기율표 대성당, 벤젠의 육각 신전, 촉매의 영원한 화로, 분광 분석의 등대, 전자구름의 혼돈 지대
