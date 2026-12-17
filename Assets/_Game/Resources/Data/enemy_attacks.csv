@@ -207,12 +207,12 @@ earthsci_tectonic-mountain-temple_normal_fossil-trilobite,화석삼엽류,Normal
 earthsci_tectonic-mountain-temple_normal_fossil-pterosaur,화석익룡류,Normal,1,빛가루낙하,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
 earthsci_tectonic-mountain-temple_normal_baby-fossil-amphibian,새끼화석양서류,Normal,1,느린돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
 earthsci_tectonic-mountain-temple_normal_baby-tremor-fossil,애기진동화석룡,Normal,1,진동파,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,,
-earthsci_tectonic-mountain-temple_normal_fossil-sprout,화석새순,Normal,1,체감진동,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,Blind,
+earthsci_tectonic-mountain-temple_normal_fossil-sprout,화석새순,Normal,1,체감진동,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,,
 earthsci_tectonic-mountain-temple_miniboss_fossil-amphibian,화석양서류,MiniBoss,1,근접돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
 earthsci_tectonic-mountain-temple_miniboss_fossil-amphibian,화석양서류,MiniBoss,2,물웅덩이장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
 earthsci_tectonic-mountain-temple_miniboss_tremor-fossil-dragon,진동화석룡,MiniBoss,1,단계별진동파,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,3,Grow,약·중·강 순차 발동
 earthsci_tectonic-mountain-temple_miniboss_tremor-fossil-dragon,진동화석룡,MiniBoss,2,본진강타,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,추가(초안) · 가장 큰 지진인 본진. 크게 뛰어올라 내리찍음
-earthsci_tectonic-mountain-temple_miniboss_impact-fossil-plant,체감화석초,MiniBoss,1,체감디버프,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,Reverse;Blind,
+earthsci_tectonic-mountain-temple_miniboss_impact-fossil-plant,체감화석초,MiniBoss,1,떨어지는꼬투리,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,1,,진도 척도의 물건 낙하 묘사
 earthsci_tectonic-mountain-temple_miniboss_impact-fossil-plant,체감화석초,MiniBoss,2,여진,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Slow,추가(초안) · 본진 뒤에 이어지는 약한 지진. 주위를 흔들어 느려지게 함
 math_forest-algebra_normal_unknown-vine,미지수 덩굴,Normal,1,채찍질,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
 math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,1,무한도약,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,1,Teleport,
