@@ -328,3 +328,16 @@ math_euclid-cathedral_miniboss_grid-ruler,좌표 모눈자,MiniBoss,1,좌표선,
 math_euclid-cathedral_miniboss_grid-ruler,좌표 모눈자,MiniBoss,2,격자폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,칸이 순서대로 터짐(순서를 첫 타 전에 1.5s 표시)
 math_euclid-cathedral_miniboss_giant-compass,거대 컴퍼스,MiniBoss,1,바늘입점,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,1,Push,
 math_euclid-cathedral_miniboss_giant-compass,거대 컴퍼스,MiniBoss,2,원그리기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,바늘 자리(중심)는 안전한 고리 공격
+info_undernet-abyss_normal_virus-spore,바이러스 포자,Normal,1,포자장판,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
+info_undernet-abyss_normal_self-worm,스스로 번지는 웜,Normal,1,갉기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Split,
+info_undernet-abyss_normal_trojan-chest,트로이 상자,Normal,1,기습,Mob,Leap,80,Hit,0.8,3,1.2,,,,,,1,,
+info_undernet-abyss_normal_keylogger-eye,키로거 눈,Normal,1,기록조준,Mob,Projectile,80,Hit,0.8,3,,,10,,7,,1,Delayed,
+info_undernet-abyss_normal_bait-hook,미끼 낚싯바늘,Normal,1,갈고리,Mob,Line,50,Hit,0.8,3,,0.8,8,,,,1,Pull,
+info_undernet-abyss_normal_lock-bug,암호 자물쇠 벌레,Normal,1,잠금물기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Root,
+info_undernet-abyss_normal_zombie-machine,좀비 기계,Normal,1,물량돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
+info_undernet-abyss_miniboss_phishing,피싱,MiniBoss,1,낚아채기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,Pull,
+info_undernet-abyss_miniboss_phishing,피싱,MiniBoss,2,가짜 미끼,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,가짜 중계기·가짜 회복 아이템 기믹
+info_undernet-abyss_miniboss_ransomware,랜섬웨어,MiniBoss,1,암호화 타격,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
+info_undernet-abyss_miniboss_ransomware,랜섬웨어,MiniBoss,2,스킬 인질,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,맞으면 스킬 하나 잠금·백업 장치로 복구
+info_undernet-abyss_miniboss_ddos,디도스,MiniBoss,1,좀비 소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,조종 신호선을 끊으면 정지
+info_undernet-abyss_miniboss_ddos,디도스,MiniBoss,2,요청 폭주,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Slow,

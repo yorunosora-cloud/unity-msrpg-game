@@ -409,6 +409,19 @@ info_fork-plaza_miniboss_broken-link,끊어진 링크 두목,Info,오픈소스 �
 info_fork-plaza_boss_stallman,스톨먼,Info,오픈소스 연합,포크의 자유 광장,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·스톨먼.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Stallman
 info_fork-plaza_boss_torvalds,토르발스,Info,오픈소스 연합,포크의 자유 광장,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·토르발스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Torvalds
 info_fork-plaza_boss_bernerslee,버너스리,Info,오픈소스 연합,포크의 자유 광장,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·버너스리.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,BernersLee
+info_undernet-abyss_normal_virus-spore,바이러스 포자,Info,해커 길드,언더넷 심연,Landmark,Normal,악성코드,Swarm,전 층,Info,65,4,40,포자장판:장판,10,1,,,,버섯에서 퍼진 포자. 닿으면 지속 피해.,
+info_undernet-abyss_normal_self-worm,스스로 번지는 웜,Info,해커 길드,언더넷 심연,Landmark,Normal,악성코드,Swarm,전 층,Info,70,5,40,갉기:근접,10,1,,,,쓰러지면 작은 웜으로 갈라진다.,
+info_undernet-abyss_normal_trojan-chest,트로이 상자,Info,해커 길드,언더넷 심연,Landmark,Normal,악성코드,Solo,전 층,Info,70,5,40,기습:근접,10,1,,,,보물처럼 보이다가 덮쳐 온다.,
+info_undernet-abyss_normal_keylogger-eye,키로거 눈,Info,해커 길드,언더넷 심연,Landmark,Normal,악성코드,Solo,전 층,Info,65,4,40,기록조준:원거리,10,1,,,,움직임을 기록해 그 자리를 노린다.,
+info_undernet-abyss_normal_bait-hook,미끼 낚싯바늘,Info,해커 길드,언더넷 심연,Landmark,Normal,공격자하수인,Pack,지상·얕은 층,Info,75,5,45,갈고리:원거리,10,1,,,,끌어당기는 갈고리.,
+info_undernet-abyss_normal_lock-bug,암호 자물쇠 벌레,Info,해커 길드,언더넷 심연,Landmark,Normal,공격자하수인,Swarm,지상·중간 층,Info,85,6,46,잠금물기:근접,11,1,,,,붙으면 잠시 발을 묶는다.,
+info_undernet-abyss_normal_zombie-machine,좀비 기계,Info,해커 길드,언더넷 심연,Landmark,Normal,공격자하수인,Swarm,지상·최심층,Info,90,6,48,물량돌진:근접,11,1,,,,감염되어 한꺼번에 밀려오는 기계.,
+info_undernet-abyss_miniboss_phishing,피싱,Info,해커 길드,언더넷 심연,Landmark,MiniBoss,사이버공격자,Solo,지상·얕은 층,Info,110,7,70,낚아채기:원거리; 가짜 미끼:광역,17,2,,,,가짜 중계기와 가짜 회복 아이템으로 속이는 공격자.,
+info_undernet-abyss_miniboss_ransomware,랜섬웨어,Info,해커 길드,언더넷 심연,Landmark,MiniBoss,사이버공격자,Solo,지상·중간 층,Info,120,7,80,암호화 타격:근접; 스킬 인질:광역,19,2,,,,스킬을 잠그고 인질로 잡는 공격자.,
+info_undernet-abyss_miniboss_ddos,디도스,Info,해커 길드,언더넷 심연,Landmark,MiniBoss,사이버공격자,Solo,지상·최심층,Info,140,8,95,좀비 소환:광역; 요청 폭주:광역,21,2,,,,좀비 무리를 조종해 물량으로 밀어붙이는 공격자.,
+info_undernet-abyss_boss_zimmermann,짐머만,Info,해커 길드,언더넷 심연,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·짐머만.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Zimmermann
+info_undernet-abyss_boss_schneier,슈나이어,Info,해커 길드,언더넷 심연,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·슈나이어.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Schneier
+info_undernet-abyss_boss_satoshi,사토시 나카모토,Info,해커 길드,언더넷 심연,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·사토시.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Satoshi
 
 # ===== Mesoria (중앙대륙 — 메조리아) =====
 # 구역: 그랜드 하버 / 지식의 거래 시장 / 통합 학술원 / 실크로드 광장 / 중립 조약의 탑
