@@ -315,3 +315,16 @@ physics_box-lab_miniboss_blur-rabbit,흐릿 토끼,MiniBoss,1,번진돌진,Norma
 physics_box-lab_miniboss_blur-rabbit,흐릿 토끼,MiniBoss,2,흩뿌리기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,RandomPos,
 physics_box-lab_miniboss_superposed-rabbit,중첩 토끼,MiniBoss,1,두곳도약,Normal,Burst,160,Hit,1,2.5,2,,,,,,1,RandomPos,
 physics_box-lab_miniboss_superposed-rabbit,중첩 토끼,MiniBoss,2,하나로모임,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
+math_euclid-cathedral_normal_line-postulate,직선 공준 정령,Normal,1,직선찌르기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+math_euclid-cathedral_normal_extend-postulate,늘이기 공준 정령,Normal,1,늘이기돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+math_euclid-cathedral_normal_circle-postulate,원 공준 정령,Normal,1,반지름탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
+math_euclid-cathedral_normal_right-angle-postulate,직각 공준 정령,Normal,1,직각탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,Bend90,직각으로 한 번 꺾임
+math_euclid-cathedral_normal_small-set-square,작은 직각자,Normal,1,작은직각베기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+math_euclid-cathedral_normal_small-grid-ruler,작은 모눈자,Normal,1,작은좌표선,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,,
+math_euclid-cathedral_normal_small-compass,작은 컴퍼스,Normal,1,작은입점,Mob,Leap,80,Hit,0.8,3,1.2,,,,,,1,,
+math_euclid-cathedral_miniboss_set-square-giant,직각자 거인,MiniBoss,1,직각베기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,ㄱ자로 꺾인 두 선
+math_euclid-cathedral_miniboss_set-square-giant,직각자 거인,MiniBoss,2,제곱장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,두 변 위의 정사각형 장판
+math_euclid-cathedral_miniboss_grid-ruler,좌표 모눈자,MiniBoss,1,좌표선,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,가로·세로 십자
+math_euclid-cathedral_miniboss_grid-ruler,좌표 모눈자,MiniBoss,2,격자폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,칸이 순서대로 터짐(순서를 첫 타 전에 1.5s 표시)
+math_euclid-cathedral_miniboss_giant-compass,거대 컴퍼스,MiniBoss,1,바늘입점,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,1,Push,
+math_euclid-cathedral_miniboss_giant-compass,거대 컴퍼스,MiniBoss,2,원그리기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,바늘 자리(중심)는 안전한 고리 공격

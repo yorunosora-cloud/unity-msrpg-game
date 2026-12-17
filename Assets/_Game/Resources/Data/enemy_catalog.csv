@@ -341,6 +341,18 @@ earthsci_tectonic-mountain-temple_boss_mercalli,메르칼리,EarthSci,지질 부
 math_forest-algebra_normal_unknown-vine,미지수 덩굴,Math,대수의 숲,대수의 숲,MidZone,Normal,식물형,Swarm,지상·밀림,Math,70,5,40,채찍질:근접,10,1,,,,대수의 숲에서 스스로도 미지수처럼 형태가 불명확한 덩굴형 몬스터. 여러 마리가 함께 자란다.,
 math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,MiniBoss,용족,Solo,공중,Math,120,7,80,무한도약:이동형; 모순의숨결:원거리,19,3,증명조각:1,,,무한대를 오가는 드래곤형 생물. 논리·집합의 고원에서 목격된다.,
 math_euclid-plains_boss_euclid,유클리드,Math,유클리드 평원,유클리드 대성당,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Euclid
+math_euclid-cathedral_normal_line-postulate,직선 공준 정령,Math,유클리드 평원,유클리드 대성당,Landmark,Normal,공준정령,Solo,전 구역,Math,70,5,40,직선찌르기:근접,10,1,,,,두 점을 잇는 직선(공준 1)이 살아난 정령. 점과 점 사이를 곧게 찌른다.,
+math_euclid-cathedral_normal_extend-postulate,늘이기 공준 정령,Math,유클리드 평원,유클리드 대성당,Landmark,Normal,공준정령,Solo,전 구역,Math,70,5,40,늘이기돌진:근접,10,1,,,,선분은 끝없이 늘일 수 있다(공준 2). 몸을 길게 늘여 달려든다.,
+math_euclid-cathedral_normal_circle-postulate,원 공준 정령,Math,유클리드 평원,유클리드 대성당,Landmark,Normal,공준정령,Swarm,전 구역,Math,65,4,40,반지름탄:원거리,10,1,,,,중심과 반지름으로 원을 그린다(공준 3). 중심에서 반지름만큼 탄을 보낸다.,
+math_euclid-cathedral_normal_right-angle-postulate,직각 공준 정령,Math,유클리드 평원,유클리드 대성당,Landmark,Normal,공준정령,Swarm,전 구역,Math,65,4,40,직각탄:원거리,10,1,,,,모든 직각은 같다(공준 4). 탄이 직각으로 한 번 꺾인다.,
+math_euclid-cathedral_normal_small-set-square,작은 직각자,Math,유클리드 평원,유클리드 대성당,Landmark,Normal,작도도구,Solo,피타고라스 방,Math,75,5,45,작은직각베기:근접,10,1,,,,직각자 거인의 작은 버전.,
+math_euclid-cathedral_normal_small-grid-ruler,작은 모눈자,Math,유클리드 평원,유클리드 대성당,Landmark,Normal,작도도구,Solo,데카르트 방,Math,85,6,46,작은좌표선:선,11,1,,,,좌표 모눈자의 작은 버전.,
+math_euclid-cathedral_normal_small-compass,작은 컴퍼스,Math,유클리드 평원,유클리드 대성당,Landmark,Normal,작도도구,Solo,유클리드 방,Math,90,6,48,작은입점:이동형,11,1,,,,거대 컴퍼스의 작은 버전.,
+math_euclid-cathedral_miniboss_set-square-giant,직각자 거인,Math,유클리드 평원,유클리드 대성당,Landmark,MiniBoss,작도도구,Solo,피타고라스 방,Math,110,7,70,직각베기:선; 제곱장판:장판,17,2,,,,살아난 직각자. 직각으로 베고 두 변 위에 정사각형 장판을 만든다.,
+math_euclid-cathedral_miniboss_grid-ruler,좌표 모눈자,Math,유클리드 평원,유클리드 대성당,Landmark,MiniBoss,작도도구,Solo,데카르트 방,Math,120,7,80,좌표선:선; 격자폭발:광역,19,2,,,,살아난 모눈자. 가로세로 좌표선을 긋고 격자를 순서대로 터뜨린다.,
+math_euclid-cathedral_miniboss_giant-compass,거대 컴퍼스,Math,유클리드 평원,유클리드 대성당,Landmark,MiniBoss,작도도구,Solo,유클리드 방,Math,140,8,95,바늘입점:이동형; 원그리기:광역,21,3,,,,살아난 컴퍼스. 바늘로 뛰어 찍고 주위에 원을 그린다.,
+math_euclid-cathedral_boss_pythagoras,피타고라스,Math,유클리드 평원,유클리드 대성당,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·피타고라스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Pythagoras
+math_euclid-cathedral_boss_descartes,데카르트,Math,유클리드 평원,유클리드 대성당,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·데카르트.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Descartes
 
 # ===== Info (정보 — 사이버네시아) =====
 # 국가: 튜링 중앙집권국 / 오픈소스 연합 / 암호화 제국 / 데이터 마이닝 공화국 / 해커 길드
