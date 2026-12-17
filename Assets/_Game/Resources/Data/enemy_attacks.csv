@@ -328,6 +328,19 @@ math_euclid-cathedral_miniboss_grid-ruler,좌표 모눈자,MiniBoss,1,좌표선,
 math_euclid-cathedral_miniboss_grid-ruler,좌표 모눈자,MiniBoss,2,격자폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,칸이 순서대로 터짐(순서를 첫 타 전에 1.5s 표시)
 math_euclid-cathedral_miniboss_giant-compass,거대 컴퍼스,MiniBoss,1,바늘입점,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,1,Push,
 math_euclid-cathedral_miniboss_giant-compass,거대 컴퍼스,MiniBoss,2,원그리기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,바늘 자리(중심)는 안전한 고리 공격
+math_hilbert-hotel_normal_plus-guest,덧셈 손님,Normal,1,더하기연타,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,2,,
+math_hilbert-hotel_normal_minus-guest,뺄셈 손님,Normal,1,빼기밀치기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Push,
+math_hilbert-hotel_normal_times-guest,곱셈 손님,Normal,1,곱셈탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,2,,탄이 둘로 갈라짐
+math_hilbert-hotel_normal_divide-guest,나눗셈 손님,Normal,1,나눗셈탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,Split,쓰러지면 둘로 나뉨
+math_hilbert-hotel_normal_small-doorman,작은 문지기,Normal,1,작은소수열쇠,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,Delayed,
+math_hilbert-hotel_normal_small-porter,작은 짐꾼,Normal,1,작은짐던지기,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,2,,개수가 1씩 늘어남
+math_hilbert-hotel_normal_small-manager,작은 지배인,Normal,1,작은방옮기기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Push,
+math_hilbert-hotel_miniboss_doorman,문지기,MiniBoss,1,소수열쇠,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,4,Delayed,2·3·5·7 간격으로 터지는 열쇠
+math_hilbert-hotel_miniboss_doorman,문지기,MiniBoss,2,체거르기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,2의 배수·3의 배수 순(순서를 첫 타 전에 1.5s 표시)·소수 칸 안전
+math_hilbert-hotel_miniboss_porter,짐꾼,MiniBoss,1,짐던지기,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,6,,등차수열 1·2·3개씩
+math_hilbert-hotel_miniboss_porter,짐꾼,MiniBoss,2,짐더미붕괴,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,등비수열 1·2·4·8 순(순서를 첫 타 전에 1.5s 표시)
+math_hilbert-hotel_miniboss_manager,지배인,MiniBoss,1,손님한칸이동,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,n→n+1 · 1번 칸 안전
+math_hilbert-hotel_miniboss_manager,지배인,MiniBoss,2,손님두배이동,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,n→2n · 홀수 칸 안전
 info_undernet-abyss_normal_virus-spore,바이러스 포자,Normal,1,포자장판,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
 info_undernet-abyss_normal_self-worm,스스로 번지는 웜,Normal,1,갉기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Split,
 info_undernet-abyss_normal_trojan-chest,트로이 상자,Normal,1,기습,Mob,Leap,80,Hit,0.8,3,1.2,,,,,,1,,

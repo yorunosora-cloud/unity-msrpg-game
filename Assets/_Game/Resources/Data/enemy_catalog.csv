@@ -353,6 +353,19 @@ math_euclid-cathedral_miniboss_grid-ruler,좌표 모눈자,Math,유클리드 평
 math_euclid-cathedral_miniboss_giant-compass,거대 컴퍼스,Math,유클리드 평원,유클리드 대성당,Landmark,MiniBoss,작도도구,Solo,유클리드 방,Math,140,8,95,바늘입점:이동형; 원그리기:광역,21,3,,,,살아난 컴퍼스. 바늘로 뛰어 찍고 주위에 원을 그린다.,
 math_euclid-cathedral_boss_pythagoras,피타고라스,Math,유클리드 평원,유클리드 대성당,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·피타고라스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Pythagoras
 math_euclid-cathedral_boss_descartes,데카르트,Math,유클리드 평원,유클리드 대성당,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·데카르트.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Descartes
+math_hilbert-hotel_normal_plus-guest,덧셈 손님,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Normal,연산투숙객,Solo,전 구역,Math,70,5,40,더하기연타:근접,10,1,,,,한 번 때리고 한 번 더 때리는 덧셈의 투숙객.,
+math_hilbert-hotel_normal_minus-guest,뺄셈 손님,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Normal,연산투숙객,Solo,전 구역,Math,70,5,40,빼기밀치기:근접,10,1,,,,상대를 밀어내 거리를 빼앗는 뺄셈의 투숙객.,
+math_hilbert-hotel_normal_times-guest,곱셈 손님,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Normal,연산투숙객,Swarm,전 구역,Math,65,4,40,곱셈탄:원거리,10,1,,,,던진 탄이 갈라져 늘어나는 곱셈의 투숙객.,
+math_hilbert-hotel_normal_divide-guest,나눗셈 손님,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Normal,연산투숙객,Swarm,전 구역,Math,65,4,40,나눗셈탄:원거리,10,1,,,,쓰러지면 둘로 나뉘는 나눗셈의 투숙객.,
+math_hilbert-hotel_normal_small-doorman,작은 문지기,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Normal,호텔직원,Solo,소수 복도,Math,75,5,45,작은소수열쇠:광역,10,1,,,,문지기의 작은 버전.,
+math_hilbert-hotel_normal_small-porter,작은 짐꾼,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Normal,호텔직원,Solo,수열 복도,Math,85,6,46,작은짐던지기:원거리,11,1,,,,짐꾼의 작은 버전.,
+math_hilbert-hotel_normal_small-manager,작은 지배인,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Normal,호텔직원,Solo,무한 복도,Math,90,6,48,작은방옮기기:근접,11,1,,,,지배인의 작은 버전.,
+math_hilbert-hotel_miniboss_doorman,문지기,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,MiniBoss,호텔직원,Solo,소수 복도,Math,110,7,70,소수열쇠:원거리; 체거르기:광역,17,2,,,,소수 번호의 문만 열어 주는 문지기.,
+math_hilbert-hotel_miniboss_porter,짐꾼,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,MiniBoss,호텔직원,Solo,수열 복도,Math,120,7,80,짐던지기:원거리; 짐더미붕괴:광역,19,2,,,,짐을 등차수열로 던지고 등비수열로 무너뜨리는 짐꾼.,
+math_hilbert-hotel_miniboss_manager,지배인,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,MiniBoss,호텔직원,Solo,무한 복도,Math,140,8,95,손님한칸이동:선; 손님두배이동:광역,21,3,,,,손님을 옮겨 빈방을 만드는 지배인.,
+math_hilbert-hotel_boss_eratosthenes,에라토스테네스,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·에라토스테네스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Eratosthenes
+math_hilbert-hotel_boss_gauss,가우스,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·가우스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Gauss
+math_hilbert-hotel_boss_hilbert,힐베르트,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·힐베르트.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hilbert
 
 # ===== Info (정보 — 사이버네시아) =====
 # 국가: 튜링 중앙집권국 / 오픈소스 연합 / 암호화 제국 / 데이터 마이닝 공화국 / 해커 길드
