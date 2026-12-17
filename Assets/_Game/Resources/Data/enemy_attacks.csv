@@ -95,70 +95,70 @@ chemistry_electron-cloud_miniboss_d-vine,d 오비탈 덩굴,MiniBoss,1,네잎회
 chemistry_electron-cloud_miniboss_d-vine,d 오비탈 덩굴,MiniBoss,2,교차마디,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,두 마디면 틈만 안전
 biology_evolution-garden_normal_symbiotic-slime,공생슬라임,Normal,1,몸통박치기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
 biology_evolution-garden_normal_peach-blossom-moth,도화나비,Normal,1,꽃가루낙하,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
-biology_evolution-garden_normal_baby-hoard-beetle,아기저장갑충,Normal,1,열매튕기기,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
-biology_evolution-garden_normal_baby-surge-vine,애기덩굴수,Normal,1,덩굴채찍,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+biology_evolution-garden_normal_baby-hoard-beetle,아기 열매지기 갑충,Normal,1,열매튕기기,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+biology_evolution-garden_normal_baby-surge-vine,아기 덩굴나무,Normal,1,덩굴채찍,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
 biology_evolution-garden_normal_spore-sproutling,포자새끼,Normal,1,포자폭발,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,Explode,
-biology_evolution-garden_miniboss_hoard-fruit-beetle,저장열매갑충,MiniBoss,1,열매던지기,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
-biology_evolution-garden_miniboss_hoard-fruit-beetle,저장열매갑충,MiniBoss,2,저장방어,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,Heal;DefUp,
-biology_evolution-garden_miniboss_surge-vine-beast,폭생덩굴수,MiniBoss,1,덩굴돌진,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Grow,
-biology_evolution-garden_miniboss_surge-vine-beast,폭생덩굴수,MiniBoss,2,성장폭발,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Grow,
-biology_evolution-garden_miniboss_blossom-spore-mother,개화포자모체,MiniBoss,1,포자살포,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"포자새끼 소환 · 2마리, 최대 4마리"
-biology_evolution-garden_miniboss_blossom-spore-mother,개화포자모체,MiniBoss,2,개화폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
+biology_evolution-garden_miniboss_hoard-fruit-beetle,열매지기 갑충,MiniBoss,1,열매던지기,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
+biology_evolution-garden_miniboss_hoard-fruit-beetle,열매지기 갑충,MiniBoss,2,저장방어,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,Heal;DefUp,
+biology_evolution-garden_miniboss_surge-vine-beast,뻗어나는 덩굴나무,MiniBoss,1,덩굴돌진,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Grow,
+biology_evolution-garden_miniboss_surge-vine-beast,뻗어나는 덩굴나무,MiniBoss,2,성장폭발,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Grow,
+biology_evolution-garden_miniboss_blossom-spore-mother,꽃피는 포자 어미,MiniBoss,1,포자살포,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"포자새끼 소환 · 2마리, 최대 4마리"
+biology_evolution-garden_miniboss_blossom-spore-mother,꽃피는 포자 어미,MiniBoss,2,개화폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
 biology_ecosystem-arena_normal_grasshopper-swarm,메뚜기떼,Normal,1,떼돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
 biology_ecosystem-arena_normal_seed-bunting,씨앗멧새,Normal,1,씨앗낙하,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
-biology_ecosystem-arena_normal_baby-trap-vine,아기포식덩굴,Normal,1,덩굴채찍,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+biology_ecosystem-arena_normal_baby-trap-vine,아기 포식 덩굴,Normal,1,덩굴채찍,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
 biology_ecosystem-arena_normal_wolf-pup,새끼이리,Normal,1,물어뜯기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
 biology_ecosystem-arena_normal_mycelium-shard,균사조각,Normal,1,균사점착,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,Slow,
-biology_ecosystem-arena_miniboss_trap-vine,포식덩굴,MiniBoss,1,덩굴조임,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Slow,
-biology_ecosystem-arena_miniboss_trap-vine,포식덩굴,MiniBoss,2,소화통삼키기,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Pull,
-biology_ecosystem-arena_miniboss_pack-hunter-wolf,군집사냥이리,MiniBoss,1,추격돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,
-biology_ecosystem-arena_miniboss_pack-hunter-wolf,군집사냥이리,MiniBoss,2,포효소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"새끼이리 소환 · 2마리, 최대 4마리"
-biology_ecosystem-arena_miniboss_mycelium-decomposer,균사분해체,MiniBoss,1,균사점령,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
-biology_ecosystem-arena_miniboss_mycelium-decomposer,균사분해체,MiniBoss,2,부패확산,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Slow,분해 디버프: 장판을 벗어난 뒤에도 4초 지속 피해
+biology_ecosystem-arena_miniboss_trap-vine,포식 덩굴,MiniBoss,1,덩굴조임,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Slow,
+biology_ecosystem-arena_miniboss_trap-vine,포식 덩굴,MiniBoss,2,소화통삼키기,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Pull,
+biology_ecosystem-arena_miniboss_pack-hunter-wolf,군집 사냥 이리,MiniBoss,1,추격돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,
+biology_ecosystem-arena_miniboss_pack-hunter-wolf,군집 사냥 이리,MiniBoss,2,포효소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"새끼이리 소환 · 2마리, 최대 4마리"
+biology_ecosystem-arena_miniboss_mycelium-decomposer,균사 분해체,MiniBoss,1,균사점령,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
+biology_ecosystem-arena_miniboss_mycelium-decomposer,균사 분해체,MiniBoss,2,부패확산,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Slow,분해 디버프: 장판을 벗어난 뒤에도 4초 지속 피해
 biology_mendel-library_normal_pea-weevil,완두바구미,Normal,1,떼돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
 biology_mendel-library_normal_pollen-moth,꽃가루나방,Normal,1,꽃가루낙하,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
-biology_mendel-library_normal_baby-wrinkled-pea,아기주름완두,Normal,1,완두탄,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
-biology_mendel-library_normal_baby-white-eye-fly,새끼흰눈초파리,Normal,1,섬광박치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+biology_mendel-library_normal_baby-wrinkled-pea,아기 주름 완두,Normal,1,완두탄,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+biology_mendel-library_normal_baby-white-eye-fly,새끼 흰 눈 초파리,Normal,1,섬광박치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
 biology_mendel-library_normal_crumpled-kernel,쭈글낟알,Normal,1,낟알튕기기,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,,
-biology_mendel-library_miniboss_wrinkled-pea-giant,주름완두거수,MiniBoss,1,주름접기,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
-biology_mendel-library_miniboss_wrinkled-pea-giant,주름완두거수,MiniBoss,2,완두탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,3,,
-biology_mendel-library_miniboss_white-eye-fly,흰눈초파리,MiniBoss,1,흰눈섬광,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,1,Blind,
-biology_mendel-library_miniboss_white-eye-fly,흰눈초파리,MiniBoss,2,연관돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,두 개체가 연결되어 함께 돌진
-biology_mendel-library_miniboss_crumpled-green-mutant,쭈글초록변이체,MiniBoss,1,형질전이,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Teleport,
-biology_mendel-library_miniboss_crumpled-green-mutant,쭈글초록변이체,MiniBoss,2,변이증식,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"2마리, 최대 4마리"
+biology_mendel-library_miniboss_wrinkled-pea-giant,주름 완두 거수,MiniBoss,1,주름접기,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
+biology_mendel-library_miniboss_wrinkled-pea-giant,주름 완두 거수,MiniBoss,2,완두탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,3,,
+biology_mendel-library_miniboss_white-eye-fly,흰 눈 초파리,MiniBoss,1,흰눈섬광,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,1,Blind,
+biology_mendel-library_miniboss_white-eye-fly,흰 눈 초파리,MiniBoss,2,연관돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,두 개체가 연결되어 함께 돌진
+biology_mendel-library_miniboss_crumpled-green-mutant,주름 초록 완두괴물,MiniBoss,1,형질전이,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Teleport,
+biology_mendel-library_miniboss_crumpled-green-mutant,주름 초록 완두괴물,MiniBoss,2,변이증식,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"2마리, 최대 4마리"
 biology_anatomy-sanctum_normal_anatomy-doll,해부인형,Normal,1,달려들기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
 biology_anatomy-sanctum_normal_microscope-ghost,현미경유령,Normal,1,광선발사,Mob,Line,50,Hit,0.8,3,,0.8,8,,,,1,,
-biology_anatomy-sanctum_normal_baby-plant-model,아기식물모형,Normal,1,뿌리찌르기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
-biology_anatomy-sanctum_normal_baby-animal-model,아기동물모형,Normal,1,근육박치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
-biology_anatomy-sanctum_normal_tiny-dividing-cell,작은분열세포,Normal,1,세포분열,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,Split,
-biology_anatomy-sanctum_miniboss_plant-anatomy-model,식물해부모형,MiniBoss,1,뿌리뻗기,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
-biology_anatomy-sanctum_miniboss_plant-anatomy-model,식물해부모형,MiniBoss,2,잎부채질,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Push,
-biology_anatomy-sanctum_miniboss_animal-anatomy-model,동물해부모형,MiniBoss,1,근육수축돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
-biology_anatomy-sanctum_miniboss_animal-anatomy-model,동물해부모형,MiniBoss,2,신경충격,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,충격이 선을 따라 이동
-biology_anatomy-sanctum_miniboss_dividing-cell-model,분열세포모형,MiniBoss,1,세포분열,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,2,,둘로 갈라져 동시 공격
-biology_anatomy-sanctum_miniboss_dividing-cell-model,분열세포모형,MiniBoss,2,핵막붕괴,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Grow,
+biology_anatomy-sanctum_normal_baby-plant-model,작은 잎맥 거인,Normal,1,뿌리찌르기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+biology_anatomy-sanctum_normal_baby-animal-model,작은 근육 거인,Normal,1,근육박치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+biology_anatomy-sanctum_normal_tiny-dividing-cell,작은 세포 덩어리,Normal,1,세포분열,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,Split,
+biology_anatomy-sanctum_miniboss_plant-anatomy-model,잎맥 거인,MiniBoss,1,뿌리뻗기,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
+biology_anatomy-sanctum_miniboss_plant-anatomy-model,잎맥 거인,MiniBoss,2,잎부채질,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Push,
+biology_anatomy-sanctum_miniboss_animal-anatomy-model,근육 거인,MiniBoss,1,근육수축돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
+biology_anatomy-sanctum_miniboss_animal-anatomy-model,근육 거인,MiniBoss,2,신경충격,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,충격이 선을 따라 이동
+biology_anatomy-sanctum_miniboss_dividing-cell-model,분열하는 세포 덩어리,MiniBoss,1,세포분열,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,2,,둘로 갈라져 동시 공격
+biology_anatomy-sanctum_miniboss_dividing-cell-model,분열하는 세포 덩어리,MiniBoss,2,핵막붕괴,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Grow,
 biology_double-helix-palace_normal_transgenic-mouse,형질전환쥐,Normal,1,갉아물기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
 biology_double-helix-palace_normal_helix-bat,나선박쥐,Normal,1,초음파발사,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
-biology_double-helix-palace_normal_baby-helix-eagle,아기나선독수리,Normal,1,나선돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Spiral,
-biology_double-helix-palace_normal_tiny-transcriptor,작은전사체,Normal,1,전사탄,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+biology_double-helix-palace_normal_baby-helix-eagle,아기 나선 독수리,Normal,1,나선돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Spiral,
+biology_double-helix-palace_normal_tiny-transcriptor,작은 mRNA 파수꾼,Normal,1,전사탄,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
 biology_double-helix-palace_normal_twin-helix-fragment,쌍나선조각,Normal,1,나선회전,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,Spiral,
-biology_double-helix-palace_miniboss_helix-eagle-weapon,나선독수리병기,MiniBoss,1,나선급강하,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,Spiral,
-biology_double-helix-palace_miniboss_helix-eagle-weapon,나선독수리병기,MiniBoss,2,깃털나선탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,3,Spiral,
-biology_double-helix-palace_miniboss_transcription-weapon,전사번역병기,MiniBoss,1,전사빔,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,Delayed,
-biology_double-helix-palace_miniboss_transcription-weapon,전사번역병기,MiniBoss,2,단백질탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,3,,
-biology_double-helix-palace_miniboss_twin-helix-guardian,쌍나선수호병기,MiniBoss,1,쌍나선회전,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Spiral,
-biology_double-helix-palace_miniboss_twin-helix-guardian,쌍나선수호병기,MiniBoss,2,염기쌍폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,3,,염기쌍 연결선 폭발
+biology_double-helix-palace_miniboss_helix-eagle-weapon,나선 독수리,MiniBoss,1,나선급강하,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,Spiral,
+biology_double-helix-palace_miniboss_helix-eagle-weapon,나선 독수리,MiniBoss,2,깃털나선탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,3,Spiral,
+biology_double-helix-palace_miniboss_transcription-weapon,mRNA 파수꾼,MiniBoss,1,전사빔,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,Delayed,
+biology_double-helix-palace_miniboss_transcription-weapon,mRNA 파수꾼,MiniBoss,2,단백질탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,3,,
+biology_double-helix-palace_miniboss_twin-helix-guardian,이중나선 수호자,MiniBoss,1,쌍나선회전,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Spiral,
+biology_double-helix-palace_miniboss_twin-helix-guardian,이중나선 수호자,MiniBoss,2,염기쌍폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,3,,염기쌍 연결선 폭발
 biology_crispr-lab_normal_crispr-rose,CRISPR 장미,Normal,1,가시찌르기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
 biology_crispr-lab_normal_editing-drone,편집드론,Normal,1,편집빔,Mob,Line,50,Hit,0.8,3,,0.8,8,,,,1,,
-biology_crispr-lab_normal_tiny-cut-fragment,작은절단파편,Normal,1,파편박치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
-biology_crispr-lab_normal_tiny-misinsert-piece,작은오삽입조각,Normal,1,조각튕기기,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
-biology_crispr-lab_normal_tiny-mutant-editor,작은변이편집체,Normal,1,돌발폭발,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,RandomPos,
-biology_crispr-lab_miniboss_cut-fragment,절단파편체,MiniBoss,1,파편투척,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,3,,부채꼴
-biology_crispr-lab_miniboss_cut-fragment,절단파편체,MiniBoss,2,절단선,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,,
-biology_crispr-lab_miniboss_misinsert-composite,오삽입합성체,MiniBoss,1,불규칙융합,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,RandomPos,
-biology_crispr-lab_miniboss_misinsert-composite,오삽입합성체,MiniBoss,2,삽입돌출,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Delayed,바닥에서 조각이 솟음
-biology_crispr-lab_miniboss_multi-edit-mutant,다중편집변이체,MiniBoss,1,다점절단,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,3,,
-biology_crispr-lab_miniboss_multi-edit-mutant,다중편집변이체,MiniBoss,2,오프타겟폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,2,RandomPos,
+biology_crispr-lab_normal_tiny-cut-fragment,작은 잘린 가닥,Normal,1,파편박치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+biology_crispr-lab_normal_tiny-misinsert-piece,작은 오삽입 키메라,Normal,1,조각튕기기,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+biology_crispr-lab_normal_tiny-mutant-editor,작은 편집 괴수,Normal,1,돌발폭발,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,RandomPos,
+biology_crispr-lab_miniboss_cut-fragment,잘린 가닥 괴물,MiniBoss,1,파편투척,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,3,,부채꼴
+biology_crispr-lab_miniboss_cut-fragment,잘린 가닥 괴물,MiniBoss,2,절단선,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,,
+biology_crispr-lab_miniboss_misinsert-composite,오삽입 키메라,MiniBoss,1,불규칙융합,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,RandomPos,
+biology_crispr-lab_miniboss_misinsert-composite,오삽입 키메라,MiniBoss,2,삽입돌출,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Delayed,바닥에서 조각이 솟음
+biology_crispr-lab_miniboss_multi-edit-mutant,다중 편집 괴수,MiniBoss,1,다점절단,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,3,,
+biology_crispr-lab_miniboss_multi-edit-mutant,다중 편집 괴수,MiniBoss,2,오프타겟폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,2,RandomPos,
 earthsci_tornado-plains_normal_anemometer-tripod,풍속계 삼발이,Normal,1,회전베기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
 earthsci_tornado-plains_normal_radiosonde-balloon,라디오존데 풍선,Normal,1,바람구슬투척,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
 earthsci_tornado-plains_normal_gale-sprite,바람정령 새끼,Normal,1,상승돌풍,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,Push,
@@ -172,13 +172,13 @@ earthsci_tornado-plains_miniboss_rossby-wyrm,로스비의 이무기,MiniBoss,1,S
 earthsci_tornado-plains_miniboss_rossby-wyrm,로스비의 이무기,MiniBoss,2,무녀기소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"바람무녀기 소환 · 2마리, 최대 4마리"
 earthsci_pangea-ruins_normal_rock-shard,암석파편,Normal,1,암석돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
 earthsci_pangea-ruins_normal_salt-crystal,염분결정,Normal,1,결정파열,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
-earthsci_pangea-ruins_normal_rock-giant-cub,새끼암석거인,Normal,1,암석주먹,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
-earthsci_pangea-ruins_normal_mini-chimney-crystal,미니굴뚝결정,Normal,1,열수분사,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
+earthsci_pangea-ruins_normal_rock-giant-cub,새끼 암석 거인,Normal,1,암석주먹,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+earthsci_pangea-ruins_normal_mini-chimney-crystal,작은 굴뚝 괴물,Normal,1,열수분사,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
 earthsci_pangea-ruins_normal_lone-magnetite,홀자철석,Normal,1,자기충격,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
-earthsci_pangea-ruins_miniboss_rift-rock-giant,균열암석거인,MiniBoss,1,암석강타,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
-earthsci_pangea-ruins_miniboss_rift-rock-giant,균열암석거인,MiniBoss,2,균열장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
-earthsci_pangea-ruins_miniboss_vent-chimney,열수구굴뚝괴물,MiniBoss,1,광물분출,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,3,,
-earthsci_pangea-ruins_miniboss_vent-chimney,열수구굴뚝괴물,MiniBoss,2,압력파폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
+earthsci_pangea-ruins_miniboss_rift-rock-giant,균열 암석 거인,MiniBoss,1,암석강타,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
+earthsci_pangea-ruins_miniboss_rift-rock-giant,균열 암석 거인,MiniBoss,2,균열장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
+earthsci_pangea-ruins_miniboss_vent-chimney,열수구 굴뚝 괴물,MiniBoss,1,광물분출,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,3,,
+earthsci_pangea-ruins_miniboss_vent-chimney,열수구 굴뚝 괴물,MiniBoss,2,압력파폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
 earthsci_pangea-ruins_miniboss_twin-magnetite,쌍둥자철석,MiniBoss,1,대칭공격,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,2,,두 개체가 대칭 위치에서 동시 공격
 earthsci_pangea-ruins_miniboss_twin-magnetite,쌍둥자철석,MiniBoss,2,확장밀어내기,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Push,추가(초안) · 해령에서 양쪽으로 벌어지는 지각. 중심선에서 좌우 대칭으로 밀어냄
 earthsci_pyramid-observatory_normal_star-swarm-spirit,별무리정령,Normal,1,빛산탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,3,,
@@ -186,34 +186,34 @@ earthsci_pyramid-observatory_normal_relief-guardian,부조수호상,Normal,1,근
 earthsci_pyramid-observatory_normal_baby-sun,새끼태양,Normal,1,공전충돌,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Ellipse,
 earthsci_pyramid-observatory_normal_lone-moon,홀로위성,Normal,1,위성돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
 earthsci_pyramid-observatory_normal_short-tail-comet,짧은꼬리혜성,Normal,1,타원돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Ellipse,
-earthsci_pyramid-observatory_miniboss_drifting-sun,떠도는소형태양,MiniBoss,1,공전장판조임,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Spiral,공전 장판이 점점 조여듦
-earthsci_pyramid-observatory_miniboss_drifting-sun,떠도는소형태양,MiniBoss,2,플레어분출,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Push,추가(초안) · 태양 플레어. 자기 주위로 폭발해 바깥으로 밀어냄
-earthsci_pyramid-observatory_miniboss_jovian-moons,목성위성무리,MiniBoss,1,시차위성돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,4,,안쪽 위성부터 순차 돌진
-earthsci_pyramid-observatory_miniboss_jovian-moons,목성위성무리,MiniBoss,2,그림자통과,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,,추가(초안) · 목성 위성의 그림자가 표면을 지나가는 현상. 직선 타격
-earthsci_pyramid-observatory_miniboss_elliptical-comet,타원궤도혜성,MiniBoss,1,근일점돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,Ellipse;Accel,
-earthsci_pyramid-observatory_miniboss_elliptical-comet,타원궤도혜성,MiniBoss,2,꼬리분출,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Slow,추가(초안) · 태양에 가까워질 때 길어지는 혜성 꼬리. 느려지게 하는 잔해 장판
+earthsci_pyramid-observatory_miniboss_drifting-sun,떠도는 소형 태양,MiniBoss,1,공전장판조임,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Spiral,공전 장판이 점점 조여듦
+earthsci_pyramid-observatory_miniboss_drifting-sun,떠도는 소형 태양,MiniBoss,2,플레어분출,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Push,추가(초안) · 태양 플레어. 자기 주위로 폭발해 바깥으로 밀어냄
+earthsci_pyramid-observatory_miniboss_jovian-moons,목성 위성 무리,MiniBoss,1,시차위성돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,4,,안쪽 위성부터 순차 돌진
+earthsci_pyramid-observatory_miniboss_jovian-moons,목성 위성 무리,MiniBoss,2,그림자통과,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,,추가(초안) · 목성 위성의 그림자가 표면을 지나가는 현상. 직선 타격
+earthsci_pyramid-observatory_miniboss_elliptical-comet,타원 궤도 혜성,MiniBoss,1,근일점돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,Ellipse;Accel,
+earthsci_pyramid-observatory_miniboss_elliptical-comet,타원 궤도 혜성,MiniBoss,2,꼬리분출,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Slow,추가(초안) · 태양에 가까워질 때 길어지는 혜성 꼬리. 느려지게 하는 잔해 장판
 earthsci_ocean-current-temple_normal_current-anchovy-swarm,조류멸치떼,Normal,1,멸치돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
 earthsci_ocean-current-temple_normal_coral-crab,산호갑각류,Normal,1,집게치기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
-earthsci_ocean-current-temple_normal_baby-drift-turtle,새끼표류거북,Normal,1,얼음갑각돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
-earthsci_ocean-current-temple_normal_baby-spiral-eel,애기나선장어,Normal,1,나선돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Spiral,
-earthsci_ocean-current-temple_normal_baby-circulation-whale,새끼순환고래,Normal,1,순환파동,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,,
-earthsci_ocean-current-temple_miniboss_drift-ice-turtle,표류얼음거북,MiniBoss,1,직선돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
-earthsci_ocean-current-temple_miniboss_drift-ice-turtle,표류얼음거북,MiniBoss,2,얼음파편산탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,5,,
-earthsci_ocean-current-temple_miniboss_spiral-current-eel,나선조류장어,MiniBoss,1,나선투사,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,1,Spiral,
-earthsci_ocean-current-temple_miniboss_spiral-current-eel,나선조류장어,MiniBoss,2,에크만수송,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,Push,추가(초안) · 바람 방향의 직각으로 물이 옮겨지는 현상. 선의 오른쪽 직각 방향으로 밀어냄
-earthsci_ocean-current-temple_miniboss_deep-circulation-whale,심해순환고래,MiniBoss,1,다중순환장판,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,3,Spiral,
-earthsci_ocean-current-temple_miniboss_deep-circulation-whale,심해순환고래,MiniBoss,2,심층수침강,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,Pull,추가(초안) · 차고 짠 물이 가라앉는 현상. 솟았다 내리꽂고 착지점으로 끌어당김
+earthsci_ocean-current-temple_normal_baby-drift-turtle,새끼 표류 거북,Normal,1,얼음갑각돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+earthsci_ocean-current-temple_normal_baby-spiral-eel,아기 나선 장어,Normal,1,나선돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Spiral,
+earthsci_ocean-current-temple_normal_baby-circulation-whale,새끼 순환 고래,Normal,1,순환파동,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,,
+earthsci_ocean-current-temple_miniboss_drift-ice-turtle,표류 얼음 거북,MiniBoss,1,직선돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
+earthsci_ocean-current-temple_miniboss_drift-ice-turtle,표류 얼음 거북,MiniBoss,2,얼음파편산탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,5,,
+earthsci_ocean-current-temple_miniboss_spiral-current-eel,나선 조류 장어,MiniBoss,1,나선투사,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,1,Spiral,
+earthsci_ocean-current-temple_miniboss_spiral-current-eel,나선 조류 장어,MiniBoss,2,에크만수송,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,Push,추가(초안) · 바람 방향의 직각으로 물이 옮겨지는 현상. 선의 오른쪽 직각 방향으로 밀어냄
+earthsci_ocean-current-temple_miniboss_deep-circulation-whale,심해 순환 고래,MiniBoss,1,다중순환장판,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,3,Spiral,
+earthsci_ocean-current-temple_miniboss_deep-circulation-whale,심해 순환 고래,MiniBoss,2,심층수침강,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,Pull,추가(초안) · 차고 짠 물이 가라앉는 현상. 솟았다 내리꽂고 착지점으로 끌어당김
 earthsci_tectonic-mountain-temple_normal_fossil-trilobite,화석삼엽류,Normal,1,집게협공,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
 earthsci_tectonic-mountain-temple_normal_fossil-pterosaur,화석익룡류,Normal,1,빛가루낙하,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,
-earthsci_tectonic-mountain-temple_normal_baby-fossil-amphibian,새끼화석양서류,Normal,1,느린돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
-earthsci_tectonic-mountain-temple_normal_baby-tremor-fossil,애기진동화석룡,Normal,1,진동파,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,,
+earthsci_tectonic-mountain-temple_normal_baby-fossil-amphibian,새끼 화석 양서류,Normal,1,느린돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
+earthsci_tectonic-mountain-temple_normal_baby-tremor-fossil,아기 진동 화석룡,Normal,1,진동파,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,,
 earthsci_tectonic-mountain-temple_normal_fossil-sprout,화석새순,Normal,1,체감진동,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,,
-earthsci_tectonic-mountain-temple_miniboss_fossil-amphibian,화석양서류,MiniBoss,1,근접돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
-earthsci_tectonic-mountain-temple_miniboss_fossil-amphibian,화석양서류,MiniBoss,2,물웅덩이장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
-earthsci_tectonic-mountain-temple_miniboss_tremor-fossil-dragon,진동화석룡,MiniBoss,1,단계별진동파,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,3,Grow,약·중·강 순차 발동
-earthsci_tectonic-mountain-temple_miniboss_tremor-fossil-dragon,진동화석룡,MiniBoss,2,본진강타,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,추가(초안) · 가장 큰 지진인 본진. 크게 뛰어올라 내리찍음
-earthsci_tectonic-mountain-temple_miniboss_impact-fossil-plant,체감화석초,MiniBoss,1,떨어지는꼬투리,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,1,,진도 척도의 물건 낙하 묘사
-earthsci_tectonic-mountain-temple_miniboss_impact-fossil-plant,체감화석초,MiniBoss,2,여진,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Slow,추가(초안) · 본진 뒤에 이어지는 약한 지진. 주위를 흔들어 느려지게 함
+earthsci_tectonic-mountain-temple_miniboss_fossil-amphibian,화석 양서류,MiniBoss,1,근접돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
+earthsci_tectonic-mountain-temple_miniboss_fossil-amphibian,화석 양서류,MiniBoss,2,물웅덩이장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
+earthsci_tectonic-mountain-temple_miniboss_tremor-fossil-dragon,진동 화석룡,MiniBoss,1,단계별진동파,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,3,Grow,약·중·강 순차 발동
+earthsci_tectonic-mountain-temple_miniboss_tremor-fossil-dragon,진동 화석룡,MiniBoss,2,본진강타,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,추가(초안) · 가장 큰 지진인 본진. 크게 뛰어올라 내리찍음
+earthsci_tectonic-mountain-temple_miniboss_impact-fossil-plant,체감 화석초,MiniBoss,1,떨어지는꼬투리,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,1,,진도 척도의 물건 낙하 묘사
+earthsci_tectonic-mountain-temple_miniboss_impact-fossil-plant,체감 화석초,MiniBoss,2,여진,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Slow,추가(초안) · 본진 뒤에 이어지는 약한 지진. 주위를 흔들어 느려지게 함
 math_forest-algebra_normal_unknown-vine,미지수 덩굴,Normal,1,채찍질,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
 math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,1,무한도약,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,1,Teleport,
 math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,2,모순의숨결,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,,
@@ -335,9 +335,9 @@ info_undernet-abyss_normal_keylogger-eye,키로거 눈,Normal,1,기록조준,Mob
 info_undernet-abyss_normal_bait-hook,미끼 낚싯바늘,Normal,1,갈고리,Mob,Line,50,Hit,0.8,3,,0.8,8,,,,1,Pull,
 info_undernet-abyss_normal_lock-bug,암호 자물쇠 벌레,Normal,1,잠금물기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Root,
 info_undernet-abyss_normal_zombie-machine,좀비 기계,Normal,1,물량돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
-info_undernet-abyss_miniboss_phishing,피싱,MiniBoss,1,낚아채기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,Pull,
-info_undernet-abyss_miniboss_phishing,피싱,MiniBoss,2,가짜 미끼,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,가짜 중계기·가짜 회복 아이템 기믹
-info_undernet-abyss_miniboss_ransomware,랜섬웨어,MiniBoss,1,암호화 타격,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
-info_undernet-abyss_miniboss_ransomware,랜섬웨어,MiniBoss,2,스킬 인질,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,맞으면 스킬 하나 잠금·백업 장치로 복구
-info_undernet-abyss_miniboss_ddos,디도스,MiniBoss,1,좀비 소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,조종 신호선을 끊으면 정지
-info_undernet-abyss_miniboss_ddos,디도스,MiniBoss,2,요청 폭주,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Slow,
+info_undernet-abyss_miniboss_phishing,피셔,MiniBoss,1,낚아채기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,Pull,
+info_undernet-abyss_miniboss_phishing,피셔,MiniBoss,2,가짜 미끼,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,가짜 중계기·가짜 회복 아이템 기믹
+info_undernet-abyss_miniboss_ransomware,자물쇠지기,MiniBoss,1,암호화 타격,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
+info_undernet-abyss_miniboss_ransomware,자물쇠지기,MiniBoss,2,스킬 인질,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,맞으면 스킬 하나 잠금·백업 장치로 복구
+info_undernet-abyss_miniboss_ddos,디도스 떼,MiniBoss,1,좀비 소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,조종 신호선을 끊으면 정지
+info_undernet-abyss_miniboss_ddos,디도스 떼,MiniBoss,2,요청 폭주,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Slow,
