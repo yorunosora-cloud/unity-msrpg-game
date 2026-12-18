@@ -1119,6 +1119,19 @@ math_hilbert-hotel_miniboss_porter,짐꾼,MiniBoss,1,짐던지기,Normal,Project
 math_hilbert-hotel_miniboss_porter,짐꾼,MiniBoss,2,짐더미붕괴,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,등비수열 1·2·4·8 순(순서를 첫 타 전에 1.5s 표시)
 math_hilbert-hotel_miniboss_manager,지배인,MiniBoss,1,손님한칸이동,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,n→n+1 · 1번 칸 안전
 math_hilbert-hotel_miniboss_manager,지배인,MiniBoss,2,손님두배이동,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,n→2n · 홀수 칸 안전
+math_fermat-library_normal_constant-fruit,상수 열매,Normal,1,굴러박치기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+math_fermat-library_normal_coefficient-vine,계수 덩굴,Normal,1,늘어나는채찍,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,맞은 뒤 길어짐
+math_fermat-library_normal_exponent-flower,지수 꽃,Normal,1,거듭제곱탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,4,,탄 2→4개로 늘어남
+math_fermat-library_normal_equal-dragonfly,등호 잠자리,Normal,1,양변공격,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,2,,양쪽에서 같은 거리로 두 번
+math_fermat-library_normal_small-unknown-vine,작은 미지수 덩굴,Normal,1,작은x채찍,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+math_fermat-library_normal_small-symmetry-flower,작은 대칭 거미꽃,Normal,1,작은거울실,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,2,,좌우 대칭 두 줄
+math_fermat-library_normal_small-margin-worm,작은 여백 책벌레,Normal,1,작은갉아먹기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+math_fermat-library_miniboss_unknown-vine-lord,미지수 덩굴수,MiniBoss,1,x채찍,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,적힌 x값만큼 뻗음
+math_fermat-library_miniboss_unknown-vine-lord,미지수 덩굴수,MiniBoss,2,해의뿌리,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,방정식의 해 위치에서 솟음(순서를 첫 타 전에 1.5s 표시)
+math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,MiniBoss,1,거울실,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,좌우 대칭 두 줄
+math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,MiniBoss,2,자리바꿈거미줄,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Teleport,장판 위치가 서로 바뀜
+math_fermat-library_miniboss_margin-bookworm,여백 책벌레,MiniBoss,1,갉아먹기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,바닥이 앞에서부터 사라짐
+math_fermat-library_miniboss_margin-bookworm,여백 책벌레,MiniBoss,2,미완의증명,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,연쇄 폭발·끊긴 한 칸 안전(순서를 첫 타 전에 1.5s 표시)
 info_undernet-abyss_normal_virus-spore,바이러스 포자,Normal,1,포자장판,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
 info_undernet-abyss_normal_self-worm,스스로 번지는 웜,Normal,1,갉기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Split,
 info_undernet-abyss_normal_trojan-chest,트로이 상자,Normal,1,기습,Mob,Leap,80,Hit,0.8,3,1.2,,,,,,1,,

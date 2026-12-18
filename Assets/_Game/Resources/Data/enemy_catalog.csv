@@ -875,6 +875,19 @@ math_hilbert-hotel_miniboss_manager,지배인,Math,산술의 탑,힐베르트의
 math_hilbert-hotel_boss_eratosthenes,에라토스테네스,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·에라토스테네스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Eratosthenes
 math_hilbert-hotel_boss_gauss,가우스,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·가우스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Gauss
 math_hilbert-hotel_boss_hilbert,힐베르트,Math,산술의 탑,힐베르트의 무한 호텔,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·힐베르트.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hilbert
+math_fermat-library_normal_constant-fruit,상수 열매,Math,대수의 숲,페르마의 마지막 서재,Landmark,Normal,방정식요소,Solo,전 구역,Math,70,5,40,굴러박치기:근접,10,1,,,,값이 변하지 않는 상수의 열매. 같은 힘으로 굴러 부딪친다.,
+math_fermat-library_normal_coefficient-vine,계수 덩굴,Math,대수의 숲,페르마의 마지막 서재,Landmark,Normal,방정식요소,Solo,전 구역,Math,70,5,40,늘어나는채찍:근접,10,1,,,,앞의 계수가 커질수록 길어지는 덩굴.,
+math_fermat-library_normal_exponent-flower,지수 꽃,Math,대수의 숲,페르마의 마지막 서재,Landmark,Normal,방정식요소,Swarm,전 구역,Math,65,4,40,거듭제곱탄:원거리,10,1,,,,탄이 2개에서 4개로 거듭제곱으로 늘어나는 꽃.,
+math_fermat-library_normal_equal-dragonfly,등호 잠자리,Math,대수의 숲,페르마의 마지막 서재,Landmark,Normal,방정식요소,Swarm,전 구역,Math,65,4,40,양변공격:원거리,10,1,,,,양쪽에서 같은 거리로 두 번 공격하는 등호 모양 잠자리.,
+math_fermat-library_normal_small-unknown-vine,작은 미지수 덩굴,Math,대수의 숲,페르마의 마지막 서재,Landmark,Normal,방정식생물,Solo,1층 서가,Math,75,5,45,작은x채찍:근접,10,1,,,,미지수 덩굴수의 작은 버전.,
+math_fermat-library_normal_small-symmetry-flower,작은 대칭 거미꽃,Math,대수의 숲,페르마의 마지막 서재,Landmark,Normal,방정식생물,Solo,2층 서가,Math,85,6,46,작은거울실:선,11,1,,,,대칭 거미꽃의 작은 버전.,
+math_fermat-library_normal_small-margin-worm,작은 여백 책벌레,Math,대수의 숲,페르마의 마지막 서재,Landmark,Normal,방정식생물,Solo,최상층 서가,Math,90,6,48,작은갉아먹기:근접,11,1,,,,여백 책벌레의 작은 버전.,
+math_fermat-library_miniboss_unknown-vine-lord,미지수 덩굴수,Math,대수의 숲,페르마의 마지막 서재,Landmark,MiniBoss,방정식생물,Solo,1층 서가,Math,110,7,70,x채찍:선; 해의뿌리:광역,17,2,,,,x가 적힌 거대 덩굴수. 적힌 값만큼 덩굴을 뻗고 방정식의 해에서 뿌리를 솟게 한다.,
+math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,Math,대수의 숲,페르마의 마지막 서재,Landmark,MiniBoss,방정식생물,Solo,2층 서가,Math,120,7,80,거울실:선; 자리바꿈거미줄:광역,19,2,,,,거울처럼 대칭인 꽃. 좌우 대칭 실을 치고 자리를 바꾼다.,
+math_fermat-library_miniboss_margin-bookworm,여백 책벌레,Math,대수의 숲,페르마의 마지막 서재,Landmark,MiniBoss,방정식생물,Solo,최상층 서가,Math,140,8,95,갉아먹기:선; 미완의증명:광역,21,3,,,,증명을 갉아먹는 책벌레. 연쇄로 터지는 미완의 증명을 토해 낸다.,
+math_fermat-library_boss_alkhwarizmi,알콰리즈미,Math,대수의 숲,페르마의 마지막 서재,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·알콰리즈미.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,AlKhwarizmi
+math_fermat-library_boss_galois,갈루아,Math,대수의 숲,페르마의 마지막 서재,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·갈루아.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Galois
+math_fermat-library_boss_fermat,페르마,Math,대수의 숲,페르마의 마지막 서재,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·페르마.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Fermat
 
 # ===== Info (정보 — 사이버네시아) =====
 # 국가: 튜링 중앙집권국 / 오픈소스 연합 / 암호화 제국 / 데이터 마이닝 공화국 / 해커 길드
