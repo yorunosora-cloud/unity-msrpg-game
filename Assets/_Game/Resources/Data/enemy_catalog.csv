@@ -2,7 +2,7 @@
 # continent, weakness 열: Physics(물리) / Chemistry(화학) / Biology(생명과학) / EarthSci(지구과학) / Math(수학) / Info(정보) / Mesoria(메조리아)
 #   → weakness는 보통 continent와 동일(그 과목 스킬로 약점 공략). 혼종 몬스터만 다르게.
 # regionKind 열: Landmark(랜드마크) / MidZone(중간구역)
-# tier 열: Normal(잡몹) / MiniBoss(중간보스) / Boss(보스) — Boss는 07_보스전.md의 BossDef가 전투를 담당하므로 스탯 칸은 비워두고 bossDefId만 채움
+# tier 열: Normal(잡몹) / MiniBoss(중간보스) / Boss(보스) / Hidden(히든 보스, 설계도 25번) — Boss는 07_보스전.md의 BossDef가 전투를 담당하므로 스탯 칸은 비워두고 bossDefId만 채움. Hidden은 스탯·공격을 이 CSV와 enemy_attacks.csv가 소유
 # grouping 열: Swarm(군집) / Solo(단일)
 # skills 열: "이름:타입" 쌍을 세미콜론(;)으로 구분. 타입은 자유 서술(근접/원거리/이동형/장판 등)
 # nation, region, family, habitat 열은 전부 한글 자유 서술 — 코드값 아님
@@ -28,6 +28,24 @@ physics_newton-palace_boss_galileo,갈릴레이,Physics,뉴턴 제국,만유인�
 physics_newton-palace_boss_hooke,훅,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·훅.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hooke
 physics_newton-palace_boss_newton,뉴턴,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·뉴턴.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Newton
 
+# 만유인력의 왕궁 — 히든 보스 16명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+physics_newton-palace_hidden_seutebin,스테빈,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,관성 구역,Physics,300,9,150,빗면 — 기울기에 따라 굴러오는 힘이 달라지는 장판:패턴; 힘의 합성 — 두 화살표 장판이 평행사변형의 대각선 방향으로 발동:패턴,40,5,,,,관성 구역 길에 숨은 히든 보스. 업적: ① 빗면 — 기울기에 따라 굴러오는 힘이 달라지는 장판 ② 힘의 합성 — 두 화살표 장판이 평행사변형의 대각선 방향으로 발동,
+physics_newton-palace_hidden_kulrong,쿨롱,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,관성 구역,Physics,300,9,150,누르는 힘에 비례하는 마찰 — 무거운 장판일수록 늦게 미끄러짐:패턴; 운동 마찰은 속력에 거의 무관 — 빠른 것과 느린 것이 같은 비율로 멈춤:패턴,40,5,,,,관성 구역 길에 숨은 히든 보스. 업적: ① 누르는 힘에 비례하는 마찰 — 무거운 장판일수록 늦게 미끄러짐 ② 운동 마찰은 속력에 거의 무관 — 빠른 것과 느린 것이 같은 비율로 멈춤,
+physics_newton-palace_hidden_hawiheonseu,하위헌스,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,관성 구역,Physics,450,9,150,원심력 — 도는 장판이 빠를수록 바깥으로 벌어짐:패턴; 진자시계 — 정확한 박자 공격:패턴; 충돌과 운동량 — 구슬이 부딪히며 속도를 주고받음:패턴,40,5,,,,관성 구역 길에 숨은 히든 보스. 업적: ① 원심력 — 도는 장판이 빠를수록 바깥으로 벌어짐 ② 진자시계 — 정확한 박자 공격 ③ 충돌과 운동량 — 구슬이 부딪히며 속도를 주고받음,
+physics_newton-palace_hidden_oilreo,오일러,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,관성 구역,Physics,300,9,150,회전 운동 — 무게가 멀수록 돌리기 힘든 회전 장판:패턴; 강체 — 여러 점이 거리를 유지한 채 함께 돌며 이동:패턴,40,5,,,,관성 구역 길에 숨은 히든 보스. 업적: ① 회전 운동 — 무게가 멀수록 돌리기 힘든 회전 장판 ② 강체 — 여러 점이 거리를 유지한 채 함께 돌며 이동,
+physics_newton-palace_hidden_dekareuteu,데카르트,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,관성 구역,Physics,300,9,150,방해가 없으면 곧게 — 꺾이지 않는 직선 탄:패턴; 운동의 양 보존 — 부딪힌 장판이 속도를 나눠 가짐:패턴,40,5,,,,관성 구역 길에 숨은 히든 보스. 업적: ① 방해가 없으면 곧게 — 꺾이지 않는 직선 탄 ② 운동의 양 보존 — 부딪힌 장판이 속도를 나눠 가짐,
+physics_newton-palace_hidden_amongtong,아몽통,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,관성 구역,Physics,300,9,150,마찰은 닿는 넓이와 무관 — 넓은 장판과 좁은 장판이 같은 거리에서 멈춤:패턴; 누르는 힘에 비례 — 겹쳐 쌓인 장판일수록 끌리는 시간이 김:패턴,40,5,,,,관성 구역 길에 숨은 히든 보스. 업적: ① 마찰은 닿는 넓이와 무관 — 넓은 장판과 좁은 장판이 같은 거리에서 멈춤 ② 누르는 힘에 비례 — 겹쳐 쌓인 장판일수록 끌리는 시간이 김,
+physics_newton-palace_hidden_koriolri,코리올리,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,관성 구역,Physics,300,9,150,회전하는 바닥에서 휘는 탄:패턴; '일' — 힘과 움직인 거리만큼 커지는 충격:패턴,40,5,,,,관성 구역 길에 숨은 히든 보스. 업적: ① 회전하는 바닥에서 휘는 탄 ② '일' — 힘과 움직인 거리만큼 커지는 충격,
+physics_newton-palace_hidden_areukimedeseu,아르키메데스,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,탄성 구역,Physics,450,9,150,지레 — 받침점에서 먼 쪽이 작은 힘으로 큰 일격:패턴; 부력 — 잠긴 부피만큼 떠오르는 장판:패턴; 무게중심 — 중심을 벗어난 판이 기울며 쓰러짐:패턴,40,5,,,,탄성 구역 길에 숨은 히든 보스. 업적: ① 지레 — 받침점에서 먼 쪽이 작은 힘으로 큰 일격 ② 부력 — 잠긴 부피만큼 떠오르는 장판 ③ 무게중심 — 중심을 벗어난 판이 기울며 쓰러짐,
+physics_newton-palace_hidden_torichelri,토리첼리,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,탄성 구역,Physics,300,9,150,대기압과 수은 기둥 — 높이가 일정한 기둥 장판:패턴; 구멍에서 나오는 물 — 깊은 구멍일수록 멀리 뿜는 물줄기:패턴,40,5,,,,탄성 구역 길에 숨은 히든 보스. 업적: ① 대기압과 수은 기둥 — 높이가 일정한 기둥 장판 ② 구멍에서 나오는 물 — 깊은 구멍일수록 멀리 뿜는 물줄기,
+physics_newton-palace_hidden_paseukal,파스칼,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,탄성 구역,Physics,300,9,150,압력 전달 — 한 곳을 누르면 모든 방향으로 같은 압력의 충격:패턴; 높이에 따른 대기압 — 높은 발판일수록 약한 장판:패턴,40,5,,,,탄성 구역 길에 숨은 히든 보스. 업적: ① 압력 전달 — 한 곳을 누르면 모든 방향으로 같은 압력의 충격 ② 높이에 따른 대기압 — 높은 발판일수록 약한 장판,
+physics_newton-palace_hidden_bereunui,베르누이,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,탄성 구역,Physics,300,9,150,빠른 흐름은 압력이 낮음 — 빠른 바람 띠 쪽으로 끌려감:패턴; 입자의 충돌이 만드는 압력 — 좁아질수록 거세지는 입자탄:패턴,40,5,,,,탄성 구역 길에 숨은 히든 보스. 업적: ① 빠른 흐름은 압력이 낮음 — 빠른 바람 띠 쪽으로 끌려감 ② 입자의 충돌이 만드는 압력 — 좁아질수록 거세지는 입자탄,
+physics_newton-palace_hidden_raipeunicheu,라이프니츠,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,탄성 구역,Physics,300,9,150,살아 있는 힘(질량×속력²) — 빠를수록 급격히 커지는 구슬:패턴; 탄성 충돌에서의 보존 — 튕길 때마다 합이 유지되는 연쇄:패턴,40,5,,,,탄성 구역 길에 숨은 히든 보스. 업적: ① 살아 있는 힘(질량×속력²) — 빠를수록 급격히 커지는 구슬 ② 탄성 충돌에서의 보존 — 튕길 때마다 합이 유지되는 연쇄,
+physics_newton-palace_hidden_kepeulreo,케플러,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,만유인력 구역,Physics,450,9,150,타원 궤도:패턴; 면적 속도 — 가까울 때 빠르게 도는 장판:패턴; 주기 법칙 — 먼 궤도일수록 훨씬 느린 주기:패턴,40,5,,,,만유인력 구역 길에 숨은 히든 보스. 업적: ① 타원 궤도 ② 면적 속도 — 가까울 때 빠르게 도는 장판 ③ 주기 법칙 — 먼 궤도일수록 훨씬 느린 주기,
+physics_newton-palace_hidden_syateulre,샤틀레,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,만유인력 구역,Physics,300,9,150,'살아 있는 힘'은 속력의 제곱(라이프니츠의 주장을 옹호·정리) — 두 배 빠른 구슬이 네 배 센 충격:패턴; 에너지의 보존 — 사라진 듯한 충격이 다른 자리에서 되살아남:패턴,40,5,,,,만유인력 구역 길에 숨은 히든 보스. 업적: ① '살아 있는 힘'은 속력의 제곱(라이프니츠의 주장을 옹호·정리) — 두 배 빠른 구슬이 네 배 센 충격 ② 에너지의 보존 — 사라진 듯한 충격이 다른 자리에서 되살아남,
+physics_newton-palace_hidden_kaebeondisi,캐번디시,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,만유인력 구역,Physics,300,9,150,실험실에서 확인한 물체 사이의 인력 — 납공 두 개가 서로·플레이어를 아주 천천히 끌어당김:패턴; 지구의 밀도 — 거대한 구가 내려앉으며 중심으로 당기는 장판:패턴,40,5,,,,만유인력 구역 길에 숨은 히든 보스. 업적: ① 실험실에서 확인한 물체 사이의 인력 — 납공 두 개가 서로·플레이어를 아주 천천히 끌어당김 ② 지구의 밀도 — 거대한 구가 내려앉으며 중심으로 당기는 장판,
+physics_newton-palace_hidden_rageurangju,라그랑주,Physics,뉴턴 제국,만유인력의 왕궁,Landmark,Hidden,히든 인물,Solo,만유인력 구역,Physics,300,9,150,"라그랑주 점 — 두 거대 장판 주위 다섯 곳만 안전(직선 위 세 곳은 오일러가 먼저, 삼각형 두 곳은 라그랑주):패턴; 해석역학 — 가능한 경로 여러 개 중 실제 경로 하나만 진해짐:패턴",40,5,,,,"만유인력 구역 길에 숨은 히든 보스. 업적: ① 라그랑주 점 — 두 거대 장판 주위 다섯 곳만 안전(직선 위 세 곳은 오일러가 먼저, 삼각형 두 곳은 라그랑주) ② 해석역학 — 가능한 경로 여러 개 중 실제 경로 하나만 진해짐",
+
 # 맥스웰 공국 — 빛의 속도 기차역(뉴토니아 두 번째 던전): HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 4종(자라난 생명체·전기 부품, 전 구역) + 구역 전용 3종. 발전 구역(선행)은 ① 값, 선로·신호 구역(순서 자유)은 ② 값
 physics_light-station_normal_rusty-photon-flock,녹슨 광자새 떼,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Normal,변종생물,Swarm,전 구역,Physics,65,4,40,무리쪼기:근접,10,1,,,,빛 알갱이를 흘리며 무리 지어 쪼아 대는 새 떼.,
@@ -43,6 +61,19 @@ physics_light-station_miniboss_relay-symbiote,송수신 공생체,Physics,맥스
 physics_light-station_boss_faraday,패러데이,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·패러데이.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Faraday
 physics_light-station_boss_maxwell,맥스웰,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·맥스웰.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Maxwell
 physics_light-station_boss_hertz,헤르츠,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·헤르츠.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hertz
+
+# 빛의 속도 기차역 — 히든 보스 11명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+physics_light-station_hidden_kulrong,쿨롱,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Hidden,히든 인물,Solo,발전 구역,Physics,450,9,150,같은 전하는 밀어내고 다른 전하는 당기는 장판:패턴; 가까울수록 급격히 세지는 거리 제곱 반비례:패턴; 비틀림 — 장판이 비틀렸다가 되감기며 회전:패턴,40,5,,,,발전 구역 길에 숨은 히든 보스. 업적: ① 같은 전하는 밀어내고 다른 전하는 당기는 장판 ② 가까울수록 급격히 세지는 거리 제곱 반비례 ③ 비틀림 — 장판이 비틀렸다가 되감기며 회전,
+physics_light-station_hidden_bolta,볼타,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Hidden,히든 인물,Solo,발전 구역,Physics,450,9,150,전퇴 — 원판 층이 쌓일 때마다 장판이 강해짐:패턴; 전압 — 높은 곳에서 낮은 곳으로 흐르는 공격:패턴; 전기 쟁반(빌케의 장치를 개량해 널리 알림) — 건드리지 않고 반대 전하를 띠게 하는 표시 장판:패턴,40,5,,,,발전 구역 길에 숨은 히든 보스. 업적: ① 전퇴 — 원판 층이 쌓일 때마다 장판이 강해짐 ② 전압 — 높은 곳에서 낮은 곳으로 흐르는 공격 ③ 전기 쟁반(빌케의 장치를 개량해 널리 알림) — 건드리지 않고 반대 전하를 띠게 하는 표시 장판,
+physics_light-station_hidden_om,옴,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Hidden,히든 인물,Solo,발전 구역,Physics,300,9,150,"전류는 전압에 비례, 저항에 반비례(넓은 길은 세게, 좁은 길은 약하게):패턴; 도선이 길수록·가늘수록 저항 증가 — 장판 길이·폭으로 읽기:패턴",40,5,,,,"발전 구역 길에 숨은 히든 보스. 업적: ① 전류는 전압에 비례, 저항에 반비례(넓은 길은 세게, 좁은 길은 약하게) ② 도선이 길수록·가늘수록 저항 증가 — 장판 길이·폭으로 읽기",
+physics_light-station_hidden_rencheu,렌츠,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Hidden,히든 인물,Solo,발전 구역,Physics,300,9,150,유도 전류는 변화를 방해 — 다가가면 밀고 멀어지면 당김:패턴; 전류의 열(줄-렌츠 법칙) — 오래 흐른 곳일수록 뜨거워지는 장판:패턴,40,5,,,,발전 구역 길에 숨은 히든 보스. 업적: ① 유도 전류는 변화를 방해 — 다가가면 밀고 멀어지면 당김 ② 전류의 열(줄-렌츠 법칙) — 오래 흐른 곳일수록 뜨거워지는 장판,
+physics_light-station_hidden_oereuseutedeu,외르스테드,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Hidden,히든 인물,Solo,선로 구역,Physics,300,9,150,전류가 흐르면 바늘이 돌아감 — 회전 직선 공격:패턴; 전선 둘레의 원형 자기 작용 — 동심원 장판:패턴,40,5,,,,선로 구역 길에 숨은 히든 보스. 업적: ① 전류가 흐르면 바늘이 돌아감 — 회전 직선 공격 ② 전선 둘레의 원형 자기 작용 — 동심원 장판,
+physics_light-station_hidden_angpereu,앙페르,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Hidden,히든 인물,Solo,선로 구역,Physics,600,9,150,같은 방향 전류는 당기고 반대 방향은 밂:패턴; 오른나사 방향으로 도는 장판:패턴; 솔레노이드 — 감긴 코일이 막대자석처럼 양 끝에서 공격:패턴; 분자 전류 — 작은 고리들이 정렬해 큰 흐름이 됨:패턴,40,5,,,,선로 구역 길에 숨은 히든 보스. 업적: ① 같은 방향 전류는 당기고 반대 방향은 밂 ② 오른나사 방향으로 도는 장판 ③ 솔레노이드 — 감긴 코일이 막대자석처럼 양 끝에서 공격 ④ 분자 전류 — 작은 고리들이 정렬해 큰 흐름이 됨,
+physics_light-station_hidden_roreoncheu,로런츠,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Hidden,히든 인물,Solo,선로 구역,Physics,300,9,150,"자기장 속에서 움직이는 전하는 옆으로 휨:패턴; 속도가 클수록 큰 힘, 원을 그리며 도는 전하:패턴",40,5,,,,"선로 구역 길에 숨은 히든 보스. 업적: ① 자기장 속에서 움직이는 전하는 옆으로 휨 ② 속도가 클수록 큰 힘, 원을 그리며 도는 전하",
+physics_light-station_hidden_kireuhihopeu,키르히호프,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Hidden,히든 인물,Solo,선로 구역,Physics,300,9,150,"전류 법칙 — 갈라진 장판의 합이 원래와 같음(굵기로 읽기):패턴; 전압 법칙 — 고리를 한 바퀴 돌며 오르내림이 상쇄, 0이 되는 자리가 안전:패턴",40,5,,,,"선로 구역 길에 숨은 히든 보스. 업적: ① 전류 법칙 — 갈라진 장판의 합이 원래와 같음(굵기로 읽기) ② 전압 법칙 — 고리를 한 바퀴 돌며 오르내림이 상쇄, 0이 되는 자리가 안전",
+physics_light-station_hidden_yeong,영,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Hidden,히든 인물,Solo,신호 구역,Physics,450,9,150,두 파원의 간섭 — 보강(위험)·상쇄(안전) 줄:패턴; 파장이 다른 색마다 다른 무늬 간격:패턴; 세 가지 색 감각 — 세 색 장판이 겹치면 흰 폭발:패턴,40,5,,,,신호 구역 길에 숨은 히든 보스. 업적: ① 두 파원의 간섭 — 보강(위험)·상쇄(안전) 줄 ② 파장이 다른 색마다 다른 무늬 간격 ③ 세 가지 색 감각 — 세 색 장판이 겹치면 흰 폭발,
+physics_light-station_hidden_pijo,피조,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Hidden,히든 인물,Solo,신호 구역,Physics,450,9,150,톱니바퀴 — 틈으로만 지나가는 회전 장판:패턴; 먼 거울에서 되돌아오는 빛 — 갔다가 돌아오는 직선:패턴; 흐르는 물속의 빛 — 흐름 방향에 따라 빨라지거나 느려지는 띠:패턴,40,5,,,,신호 구역 길에 숨은 히든 보스. 업적: ① 톱니바퀴 — 틈으로만 지나가는 회전 장판 ② 먼 거울에서 되돌아오는 빛 — 갔다가 돌아오는 직선 ③ 흐르는 물속의 빛 — 흐름 방향에 따라 빨라지거나 느려지는 띠,
+physics_light-station_hidden_dopeulreo,도플러,Physics,맥스웰 공국,빛의 속도 기차역,Landmark,Hidden,히든 인물,Solo,신호 구역,Physics,300,9,150,"다가올 때 촘촘하고 멀어질 때 성긴 동심원:패턴; 별빛의 색 변화 — 접근하면 푸른 장판, 후퇴하면 붉은 장판:패턴",40,5,,,,"신호 구역 길에 숨은 히든 보스. 업적: ① 다가올 때 촘촘하고 멀어질 때 성긴 동심원 ② 별빛의 색 변화 — 접근하면 푸른 장판, 후퇴하면 붉은 장판",
 
 # 볼츠만 열공화국 — 엔트로피의 대로(뉴토니아 세 번째 던전): HP·DEF·EXP·골드는 Lv1 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 4종(거리 사물, 전 구역) + 구역 전용 3종. 구역 순서 고정: 정연한 거리 ① · 섞여 가는 거리 ② · 흩어진 거리 ③
@@ -60,6 +91,34 @@ physics_entropy-avenue_boss_carnot,카르노,Physics,볼츠만 열공화국,엔�
 physics_entropy-avenue_boss_clausius,클라우지우스,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·클라우지우스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Clausius
 physics_entropy-avenue_boss_boltzmann,볼츠만,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·볼츠만.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Boltzmann
 
+# 엔트로피의 대로 — 히든 보스 26명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+physics_entropy-avenue_hidden_parenhaiteu,파렌하이트,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,정연한 거리 — 온도·기체·열기관,Physics,300,9,150,수은이 늘어나는 기둥:패턴; 기준점 사이를 나눈 눈금 띠:패턴,40,5,,,,정연한 거리 — 온도·기체·열기관 길에 숨은 히든 보스. 업적: ① 수은이 늘어나는 기둥 ② 기준점 사이를 나눈 눈금 띠,
+physics_entropy-avenue_hidden_selsiuseu,셀시우스,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,정연한 거리 — 온도·기체·열기관,Physics,300,9,150,"백 칸 눈금(처음엔 거꾸로  끓는점 0, 어는점 100):패턴; 기압에 따라 달라지는 끓는점:패턴",40,5,,,,"정연한 거리 — 온도·기체·열기관 길에 숨은 히든 보스. 업적: ① 백 칸 눈금(처음엔 거꾸로: 끓는점 0, 어는점 100) ② 기압에 따라 달라지는 끓는점",
+physics_entropy-avenue_hidden_boil,보일,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,정연한 거리 — 온도·기체·열기관,Physics,300,9,150,누르면 부피가 줄어드는 장판(압력×부피 일정):패턴; 진공 펌프로 빨아들이기:패턴,40,5,,,,정연한 거리 — 온도·기체·열기관 길에 숨은 히든 보스. 업적: ① 누르면 부피가 줄어드는 장판(압력×부피 일정) ② 진공 펌프로 빨아들이기,
+physics_entropy-avenue_hidden_syareul,샤를,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,정연한 거리 — 온도·기체·열기관,Physics,300,9,150,뜨거워지면 커지는 장판:패턴; 수소 기구의 낙하 공격:패턴,40,5,,,,정연한 거리 — 온도·기체·열기관 길에 숨은 히든 보스. 업적: ① 뜨거워지면 커지는 장판 ② 수소 기구의 낙하 공격,
+physics_entropy-avenue_hidden_geirwisak,게이뤼삭,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,정연한 거리 — 온도·기체·열기관,Physics,300,9,150,종류가 달라도 온도에 따라 같은 비율로 팽창하는 기체:패턴; 정수비로 합쳐지는 기체 장판:패턴,40,5,,,,정연한 거리 — 온도·기체·열기관 길에 숨은 히든 보스. 업적: ① 종류가 달라도 온도에 따라 같은 비율로 팽창하는 기체 ② 정수비로 합쳐지는 기체 장판,
+physics_entropy-avenue_hidden_abogadeuro,아보가드로,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,정연한 거리 — 온도·기체·열기관,Physics,300,9,150,같은 부피 속 같은 개수의 입자탄:패턴; 원자 둘이 묶인 분자:패턴,40,5,,,,정연한 거리 — 온도·기체·열기관 길에 숨은 히든 보스. 업적: ① 같은 부피 속 같은 개수의 입자탄 ② 원자 둘이 묶인 분자,
+physics_entropy-avenue_hidden_nyukeomeon,뉴커먼,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,정연한 거리 — 온도·기체·열기관,Physics,300,9,150,증기를 식혀 생긴 빈자리로 대기압이 내려누름:패턴; 긴 시소 들보의 왕복:패턴,40,5,,,,정연한 거리 — 온도·기체·열기관 길에 숨은 히든 보스. 업적: ① 증기를 식혀 생긴 빈자리로 대기압이 내려누름 ② 긴 시소 들보의 왕복,
+physics_entropy-avenue_hidden_wateu,와트,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,정연한 거리 — 온도·기체·열기관,Physics,450,9,150,분리 응축기  뜨거운 곳과 찬 곳이 따로:패턴; 원심 조속기를 증기기관에 적용  빨라지면 벌어지는 추:패턴; 마력  정해진 시간 안의 일:패턴,40,5,,,,정연한 거리 — 온도·기체·열기관 길에 숨은 히든 보스. 업적: ① 분리 응축기: 뜨거운 곳과 찬 곳이 따로 ② 원심 조속기를 증기기관에 적용: 빨라지면 벌어지는 추 ③ 마력: 정해진 시간 안의 일,
+physics_entropy-avenue_hidden_keulraperong,클라페롱,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,정연한 거리 — 온도·기체·열기관,Physics,450,9,150,압력-부피 고리의 넓이 장판:패턴; 기체 상태 방정식:패턴; 상이 바뀌는 경계선:패턴,40,5,,,,정연한 거리 — 온도·기체·열기관 길에 숨은 히든 보스. 업적: ① 압력-부피 고리의 넓이 장판 ② 기체 상태 방정식 ③ 상이 바뀌는 경계선,
+physics_entropy-avenue_hidden_beulraek,블랙,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,섞여 가는 거리 — 열과 에너지,Physics,300,9,150,비열  데워지는 속도가 다른 장판:패턴; 잠열  온도는 그대로인데 얼음이 녹는 시간:패턴,40,5,,,,섞여 가는 거리 — 열과 에너지 길에 숨은 히든 보스. 업적: ① 비열: 데워지는 속도가 다른 장판 ② 잠열: 온도는 그대로인데 얼음이 녹는 시간,
+physics_entropy-avenue_hidden_reompeodeu,럼퍼드,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,섞여 가는 거리 — 열과 에너지,Physics,300,9,150,마찰로 끝없이 생기는 열:패턴; 대류  올라가고 내려오는 흐름:패턴,40,5,,,,섞여 가는 거리 — 열과 에너지 길에 숨은 히든 보스. 업적: ① 마찰로 끝없이 생기는 열 ② 대류: 올라가고 내려오는 흐름,
+physics_entropy-avenue_hidden_maieo,마이어,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,섞여 가는 거리 — 열과 에너지,Physics,300,9,150,기체의 두 비열 차이에서 나온 일:패턴; 몸이 먹은 것으로 내는 열:패턴,40,5,,,,섞여 가는 거리 — 열과 에너지 길에 숨은 히든 보스. 업적: ① 기체의 두 비열 차이에서 나온 일 ② 몸이 먹은 것으로 내는 열,
+physics_entropy-avenue_hidden_jul,줄,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,섞여 가는 거리 — 열과 에너지,Physics,450,9,150,떨어지는 추가 돌리는 젓개:패턴; 전류의 열:패턴; 팽창하며 식는 기체:패턴,40,5,,,,섞여 가는 거리 — 열과 에너지 길에 숨은 히든 보스. 업적: ① 떨어지는 추가 돌리는 젓개 ② 전류의 열 ③ 팽창하며 식는 기체,
+physics_entropy-avenue_hidden_helreumholcheu,헬름홀츠,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,섞여 가는 거리 — 열과 에너지,Physics,300,9,150,에너지 보존  사라진 장판이 다른 꼴로 되돌아옴:패턴; 쓸 수 있는 에너지만 남는 장판:패턴,40,5,,,,섞여 가는 거리 — 열과 에너지 길에 숨은 히든 보스. 업적: ① 에너지 보존: 사라진 장판이 다른 꼴로 되돌아옴 ② 쓸 수 있는 에너지만 남는 장판,
+physics_entropy-avenue_hidden_kelbin,켈빈,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,섞여 가는 거리 — 열과 에너지,Physics,450,9,150,절대 온도  가장 낮은 곳에서 멈춤:패턴; 한 곳의 열만으로는 일이 안 됨:패턴; 좁은 곳을 지나 식는 흐름:패턴,40,5,,,,섞여 가는 거리 — 열과 에너지 길에 숨은 히든 보스. 업적: ① 절대 온도: 가장 낮은 곳에서 멈춤 ② 한 곳의 열만으로는 일이 안 됨 ③ 좁은 곳을 지나 식는 흐름,
+physics_entropy-avenue_hidden_purie,푸리에,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,섞여 가는 거리 — 열과 에너지,Physics,450,9,150,온도 차가 클수록 빠른 열 전달:패턴; 여러 물결의 합:패턴; 빛은 들이고 열은 가두는 지붕:패턴,40,5,,,,섞여 가는 거리 — 열과 에너지 길에 숨은 히든 보스. 업적: ① 온도 차가 클수록 빠른 열 전달 ② 여러 물결의 합 ③ 빛은 들이고 열은 가두는 지붕,
+physics_entropy-avenue_hidden_aendeuruseu,앤드루스,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,섞여 가는 거리 — 열과 에너지,Physics,300,9,150,임계점  액체와 기체의 경계가 사라짐:패턴; 눌러도 액체가 되지 않는 온도:패턴,40,5,,,,섞여 가는 거리 — 열과 에너지 길에 숨은 히든 보스. 업적: ① 임계점: 액체와 기체의 경계가 사라짐 ② 눌러도 액체가 되지 않는 온도,
+physics_entropy-avenue_hidden_pandereubalseu,판데르발스,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,섞여 가는 거리 — 열과 에너지,Physics,300,9,150,분자 크기만큼 좁아진 공간:패턴; 분자끼리 당기는 힘:패턴,40,5,,,,섞여 가는 거리 — 열과 에너지 길에 숨은 히든 보스. 업적: ① 분자 크기만큼 좁아진 공간 ② 분자끼리 당기는 힘,
+physics_entropy-avenue_hidden_beuraun,브라운,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,흩어진 거리 — 분자·통계,Physics,300,9,150,이리저리 튀는 알갱이:패턴; 죽은 가루도 움직이는 장판:패턴,40,5,,,,흩어진 거리 — 분자·통계 길에 숨은 히든 보스. 업적: ① 이리저리 튀는 알갱이 ② 죽은 가루도 움직이는 장판,
+physics_entropy-avenue_hidden_ainsyutain,아인슈타인,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,흩어진 거리 — 분자·통계,Physics,300,9,150,시간의 제곱근만큼 퍼지는 걸음:패턴; 낮은 온도에서 줄어드는 비열:패턴,40,5,,,,흩어진 거리 — 분자·통계 길에 숨은 히든 보스. 업적: ① 시간의 제곱근만큼 퍼지는 걸음 ② 낮은 온도에서 줄어드는 비열,
+physics_entropy-avenue_hidden_peraeng,페랭,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,흩어진 거리 — 분자·통계,Physics,300,9,150,높이에 따라 옅어지는 알갱이 층:패턴; 분자 수 세기:패턴,40,5,,,,흩어진 거리 — 분자·통계 길에 숨은 히든 보스. 업적: ① 높이에 따라 옅어지는 알갱이 층 ② 분자 수 세기,
+physics_entropy-avenue_hidden_maekseuwel,맥스웰,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,흩어진 거리 — 분자·통계,Physics,300,9,150,속력이 제각각인 입자 분포:패턴; 빠른 것과 느린 것을 가르는 문:패턴,40,5,,,,흩어진 거리 — 분자·통계 길에 숨은 히든 보스. 업적: ① 속력이 제각각인 입자 분포 ② 빠른 것과 느린 것을 가르는 문,
+physics_entropy-avenue_hidden_gipseu,깁스,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,흩어진 거리 — 분자·통계,Physics,450,9,150,저절로 가는 방향(자유 에너지):패턴; 상의 수와 조건의 법칙:패턴; 같은 상자를 수없이 늘어놓은 평균:패턴,40,5,,,,흩어진 거리 — 분자·통계 길에 숨은 히든 보스. 업적: ① 저절로 가는 방향(자유 에너지) ② 상의 수와 조건의 법칙 ③ 같은 상자를 수없이 늘어놓은 평균,
+physics_entropy-avenue_hidden_nereunseuteu,네른스트,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,흩어진 거리 — 분자·통계,Physics,300,9,150,0도에 가까울수록 변화가 사라짐:패턴; 낮은 온도에서 작아지는 열용량:패턴,40,5,,,,흩어진 거리 — 분자·통계 길에 숨은 히든 보스. 업적: ① 0도에 가까울수록 변화가 사라짐 ② 낮은 온도에서 작아지는 열용량,
+physics_entropy-avenue_hidden_syutepan,슈테판,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,흩어진 거리 — 분자·통계,Physics,300,9,150,온도의 네제곱으로 커지는 복사:패턴; 태양의 온도 어림:패턴,40,5,,,,흩어진 거리 — 분자·통계 길에 숨은 히든 보스. 업적: ① 온도의 네제곱으로 커지는 복사 ② 태양의 온도 어림,
+physics_entropy-avenue_hidden_bin,빈,Physics,볼츠만 열공화국,엔트로피의 대로,Landmark,Hidden,히든 인물,Solo,흩어진 거리 — 분자·통계,Physics,300,9,150,뜨거울수록 짧은 파장 쪽으로 옮기는 색:패턴; 짧은 파장에서 맞는 복사식:패턴,40,5,,,,흩어진 거리 — 분자·통계 길에 숨은 히든 보스. 업적: ① 뜨거울수록 짧은 파장 쪽으로 옮기는 색 ② 짧은 파장에서 맞는 복사식,
+
 # 아인슈타인 연방 — 엔트로피의 대로(뉴토니아 네 번째 던전): HP·DEF·EXP·골드는 Lv1 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 4종(변종생물 2·관측도구 2) + 층 전용 3종. 층 순서 고정: 1층 ① · 2층 ② · 꼭대기 ③
 physics_spacetime-observatory_normal_willow-sapling,시공간 왜곡 버드나무 묘목,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Normal,변종생물,Solo,전 구역,Physics,70,5,40,가지휘두르기:근접,10,1,,,,가지가 휘어진 버드나무 묘목.,
@@ -75,6 +134,30 @@ physics_spacetime-observatory_miniboss_bending-lens,빛굴절 렌즈,Physics,아
 physics_spacetime-observatory_boss_lorentz,로런츠,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·로런츠.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Lorentz
 physics_spacetime-observatory_boss_einstein,아인슈타인,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·아인슈타인.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Einstein
 physics_spacetime-observatory_boss_eddington,에딩턴,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·에딩턴.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Eddington
+
+# 시공간 왜곡 관측소 — 히든 보스 22명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+physics_spacetime-observatory_hidden_galrilrei,갈릴레이,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,1층 — 빛과 운동,Physics,300,9,150,일정하게 움직이는 배 안에서는 모든 것이 똑같이 떨어짐:패턴; 등불로 빛의 속력 재기 시도:패턴,40,5,,,,1층 — 빛과 운동 길에 숨은 히든 보스. 업적: ① 일정하게 움직이는 배 안에서는 모든 것이 똑같이 떨어짐 ② 등불로 빛의 속력 재기 시도,
+physics_spacetime-observatory_hidden_roemeo,뢰머,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,1층 — 빛과 운동,Physics,300,9,150,목성 위성의 식이 일찍·늦게 옴:패턴; 빛이 오는 데 걸리는 시간:패턴,40,5,,,,1층 — 빛과 운동 길에 숨은 히든 보스. 업적: ① 목성 위성의 식이 일찍·늦게 옴 ② 빛이 오는 데 걸리는 시간,
+physics_spacetime-observatory_hidden_beuraedeulri,브래들리,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,1층 — 빛과 운동,Physics,300,9,150,움직이는 관측자에게 별빛이 기울어 보임(광행차):패턴; 지축의 작은 흔들림:패턴,40,5,,,,1층 — 빛과 운동 길에 숨은 히든 보스. 업적: ① 움직이는 관측자에게 별빛이 기울어 보임(광행차) ② 지축의 작은 흔들림,
+physics_spacetime-observatory_hidden_maheu,마흐,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,1층 — 빛과 운동,Physics,300,9,150,절대 공간 없이 도는 물통:패턴; 먼 천체가 만드는 관성:패턴,40,5,,,,1층 — 빛과 운동 길에 숨은 히든 보스. 업적: ① 절대 공간 없이 도는 물통 ② 먼 천체가 만드는 관성,
+physics_spacetime-observatory_hidden_maikeolseun,마이컬슨,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,1층 — 빛과 운동,Physics,450,9,150,빛을 둘로 나눠 다시 합치는 간섭:패턴; 회전 거울의 빛 속력:패턴; 별의 크기 재기:패턴,40,5,,,,1층 — 빛과 운동 길에 숨은 히든 보스. 업적: ① 빛을 둘로 나눠 다시 합치는 간섭 ② 회전 거울의 빛 속력 ③ 별의 크기 재기,
+physics_spacetime-observatory_hidden_molri,몰리,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,1층 — 빛과 운동,Physics,300,9,150,어느 방향으로 돌려도 변하지 않는 줄무늬:패턴; 수은 위에 띄운 돌판의 회전:패턴,40,5,,,,1층 — 빛과 운동 길에 숨은 히든 보스. 업적: ① 어느 방향으로 돌려도 변하지 않는 줄무늬 ② 수은 위에 띄운 돌판의 회전,
+physics_spacetime-observatory_hidden_picheujereoldeu,피츠제럴드,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,1층 — 빛과 운동,Physics,300,9,150,운동 방향으로 줄어드는 길이:패턴; 흔들리는 전류에서 퍼지는 파동:패턴,40,5,,,,1층 — 빛과 운동 길에 숨은 히든 보스. 업적: ① 운동 방향으로 줄어드는 길이 ② 흔들리는 전류에서 퍼지는 파동,
+physics_spacetime-observatory_hidden_puaengkare,푸앵카레,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,1층 — 빛과 운동,Physics,450,9,150,상대성 원리  모든 관성계에서 같은 규칙:패턴; 빛 신호로 시계 맞추기:패턴; 중력의 파동 제안:패턴,40,5,,,,1층 — 빛과 운동 길에 숨은 히든 보스. 업적: ① 상대성 원리: 모든 관성계에서 같은 규칙 ② 빛 신호로 시계 맞추기 ③ 중력의 파동 제안,
+physics_spacetime-observatory_hidden_riman,리만,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,2층 — 시공간과 중력,Physics,300,9,150,휜 면에서 각의 합이 180도를 벗어남:패턴; 자리마다 다른 곡률:패턴,40,5,,,,2층 — 시공간과 중력 길에 숨은 히든 보스. 업적: ① 휜 면에서 각의 합이 180도를 벗어남 ② 자리마다 다른 곡률,
+physics_spacetime-observatory_hidden_oeteuboesi,외트뵈시,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,2층 — 시공간과 중력,Physics,300,9,150,무게와 관성의 질량이 같음(비틀림 저울):패턴; 동서로 움직이면 달라지는 무게:패턴,40,5,,,,2층 — 시공간과 중력 길에 숨은 히든 보스. 업적: ① 무게와 관성의 질량이 같음(비틀림 저울) ② 동서로 움직이면 달라지는 무게,
+physics_spacetime-observatory_hidden_minkopeuseuki,민코프스키,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,2층 — 시공간과 중력,Physics,300,9,150,시간과 공간이 한데 묶인 4차원:패턴; 빛원뿔 안팎:패턴,40,5,,,,2층 — 시공간과 중력 길에 숨은 히든 보스. 업적: ① 시간과 공간이 한데 묶인 4차원 ② 빛원뿔 안팎,
+physics_spacetime-observatory_hidden_noeteo,뇌터,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,2층 — 시공간과 중력,Physics,300,9,150,대칭이 있으면 보존되는 것이 있음:패턴; 시간 대칭과 에너지 보존:패턴,40,5,,,,2층 — 시공간과 중력 길에 숨은 히든 보스. 업적: ① 대칭이 있으면 보존되는 것이 있음 ② 시간 대칭과 에너지 보존,
+physics_spacetime-observatory_hidden_syubareucheusilteu,슈바르츠실트,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,2층 — 시공간과 중력,Physics,300,9,150,둥근 질량 주위의 휜 시공간:패턴; 훗날 그의 이름이 붙은 특별한 반지름(안에서는 빛도 못 나옴이 뒤에 밝혀짐):패턴,40,5,,,,2층 — 시공간과 중력 길에 숨은 히든 보스. 업적: ① 둥근 질량 주위의 휜 시공간 ② 훗날 그의 이름이 붙은 특별한 반지름(안에서는 빛도 못 나옴이 뒤에 밝혀짐),
+physics_spacetime-observatory_hidden_peurideuman,프리드만,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,2층 — 시공간과 중력,Physics,300,9,150,팽창하는 우주:패턴; 다시 수축하는 우주:패턴,40,5,,,,2층 — 시공간과 중력 길에 숨은 히든 보스. 업적: ① 팽창하는 우주 ② 다시 수축하는 우주,
+physics_spacetime-observatory_hidden_reumeteureu,르메트르,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,2층 — 시공간과 중력,Physics,300,9,150,멀수록 빠르게 멀어짐:패턴; 원시 원자에서 시작:패턴,40,5,,,,2층 — 시공간과 중력 길에 숨은 히든 보스. 업적: ① 멀수록 빠르게 멀어짐 ② 원시 원자에서 시작,
+physics_spacetime-observatory_hidden_reuberie,르베리에,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,꼭대기 — 관측과 우주,Physics,300,9,150,수성 궤도가 조금씩 도는 어긋남:패턴; 계산으로 해왕성 찾기:패턴,40,5,,,,꼭대기 — 관측과 우주 길에 숨은 히든 보스. 업적: ① 수성 궤도가 조금씩 도는 어긋남 ② 계산으로 해왕성 찾기,
+physics_spacetime-observatory_hidden_peuraengkeudaiseun,프랭크 다이슨,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,꼭대기 — 관측과 우주,Physics,300,9,150,일식 원정의 때와 자리:패턴; 사진의 별 위치 비교:패턴,40,5,,,,꼭대기 — 관측과 우주 길에 숨은 히든 보스. 업적: ① 일식 원정의 때와 자리 ② 사진의 별 위치 비교,
+physics_spacetime-observatory_hidden_heobeul,허블,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,꼭대기 — 관측과 우주,Physics,300,9,150,우리 은하 밖의 은하:패턴; 거리에 비례해 붉어지는 빛:패턴,40,5,,,,꼭대기 — 관측과 우주 길에 숨은 히든 보스. 업적: ① 우리 은하 밖의 은하 ② 거리에 비례해 붉어지는 빛,
+physics_spacetime-observatory_hidden_cheubiki,츠비키,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,꼭대기 — 관측과 우주,Physics,300,9,150,은하가 렌즈처럼 빛을 모음:패턴; 보이지 않는 질량:패턴,40,5,,,,꼭대기 — 관측과 우주 길에 숨은 히든 보스. 업적: ① 은하가 렌즈처럼 빛을 모음 ② 보이지 않는 질량,
+physics_spacetime-observatory_hidden_chandeurasekareu,찬드라세카르,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,꼭대기 — 관측과 우주,Physics,300,9,150,백색왜성이 버틸 수 있는 질량의 한계:패턴; 한계를 넘으면 무너짐:패턴,40,5,,,,꼭대기 — 관측과 우주 길에 숨은 히든 보스. 업적: ① 백색왜성이 버틸 수 있는 질량의 한계 ② 한계를 넘으면 무너짐,
+physics_spacetime-observatory_hidden_openhaimeo,오펜하이머,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,꼭대기 — 관측과 우주,Physics,300,9,150,무거운 별의 중력 붕괴:패턴; 중성자별의 질량 한계:패턴,40,5,,,,꼭대기 — 관측과 우주 길에 숨은 히든 보스. 업적: ① 무거운 별의 중력 붕괴 ② 중성자별의 질량 한계,
+physics_spacetime-observatory_hidden_hwilreo,휠러,Physics,아인슈타인 연방,시공간 왜곡 관측소,Landmark,Hidden,히든 인물,Solo,꼭대기 — 관측과 우주,Physics,300,9,150,"'블랙홀'이라는 이름을 널리 퍼뜨린 검은 구덩이:패턴; 시공간이 물질에게, 물질이 시공간에게:패턴",40,5,,,,"꼭대기 — 관측과 우주 길에 숨은 히든 보스. 업적: ① '블랙홀'이라는 이름을 널리 퍼뜨린 검은 구덩이 ② 시공간이 물질에게, 물질이 시공간에게",
 
 # 양자혁명군 — 슈뢰딩거의 상자 연구소(뉴토니아 다섯 번째 던전): HP·DEF·EXP·골드는 Lv1 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 4종(확률현상 2·연구도구 2) + 상자 전용 4종. 상자 순서 고정: 1번째 ① · 2·3번째 ② · 4번째 ③
@@ -95,6 +178,42 @@ physics_box-lab_boss_debroglie,드브로이,Physics,양자혁명군,슈뢰딩거
 physics_box-lab_boss_heisenberg,하이젠베르크,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·하이젠베르크_양자.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,HeisenbergQuantum
 physics_box-lab_boss_schrodinger,슈뢰딩거,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Boss,,Solo,,Physics,,,,,,,,,,BossDef(07_보스전.md·슈뢰딩거_양자.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,SchrodingerQuantum
 
+# 슈뢰딩거의 상자 연구소 — 히든 보스 34명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+physics_box-lab_hidden_balmeo,발머,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,1번째 상자(플랑크의 길) — 양자의 시작,Physics,300,9,150,수소 빛 선들의 간격 규칙:패턴; 정수를 넣어 다음 선 예측:패턴,40,5,,,,1번째 상자(플랑크의 길) — 양자의 시작 길에 숨은 히든 보스. 업적: ① 수소 빛 선들의 간격 규칙 ② 정수를 넣어 다음 선 예측,
+physics_box-lab_hidden_kireuhihopeu,키르히호프,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,1번째 상자(플랑크의 길) — 양자의 시작,Physics,300,9,150,모든 빛을 삼키는 흑체:패턴; 잘 흡수하는 것이 잘 내뿜음:패턴,40,5,,,,1번째 상자(플랑크의 길) — 양자의 시작 길에 숨은 히든 보스. 업적: ① 모든 빛을 삼키는 흑체 ② 잘 흡수하는 것이 잘 내뿜음,
+physics_box-lab_hidden_bin,빈,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,1번째 상자(플랑크의 길) — 양자의 시작,Physics,300,9,150,온도가 오르면 옮겨 가는 가장 센 색:패턴; 짧은 파장의 복사식:패턴,40,5,,,,1번째 상자(플랑크의 길) — 양자의 시작 길에 숨은 히든 보스. 업적: ① 온도가 오르면 옮겨 가는 가장 센 색 ② 짧은 파장의 복사식,
+physics_box-lab_hidden_reilri,레일리,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,1번째 상자(플랑크의 길) — 양자의 시작,Physics,300,9,150,긴 파장에서 맞는 복사식:패턴; 하늘이 파란 산란:패턴,40,5,,,,1번째 상자(플랑크의 길) — 양자의 시작 길에 숨은 히든 보스. 업적: ① 긴 파장에서 맞는 복사식 ② 하늘이 파란 산란,
+physics_box-lab_hidden_ainsyutain,아인슈타인,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,1번째 상자(플랑크의 길) — 양자의 시작,Physics,300,9,150,빛 알갱이 E=hν:패턴; 문턱 진동수를 넘어야 튀는 전자:패턴,40,5,,,,1번째 상자(플랑크의 길) — 양자의 시작 길에 숨은 히든 보스. 업적: ① 빛 알갱이 E=hν ② 문턱 진동수를 넘어야 튀는 전자,
+physics_box-lab_hidden_milrikeon,밀리컨,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,1번째 상자(플랑크의 길) — 양자의 시작,Physics,300,9,150,기름방울로 잰 기본 전하:패턴; 광전 효과의 정밀 검증:패턴,40,5,,,,1번째 상자(플랑크의 길) — 양자의 시작 길에 숨은 히든 보스. 업적: ① 기름방울로 잰 기본 전하 ② 광전 효과의 정밀 검증,
+physics_box-lab_hidden_kompeuteon,콤프턴,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,1번째 상자(플랑크의 길) — 양자의 시작,Physics,300,9,150,부딪혀 파장이 길어지는 빛:패턴; 되튀는 전자:패턴,40,5,,,,1번째 상자(플랑크의 길) — 양자의 시작 길에 숨은 히든 보스. 업적: ① 부딪혀 파장이 길어지는 빛 ② 되튀는 전자,
+physics_box-lab_hidden_boseu,보스,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,1번째 상자(플랑크의 길) — 양자의 시작,Physics,300,9,150,구별할 수 없는 빛 알갱이 세기:패턴; 같은 상태에 여럿이 들어갈 수 있는 셈(보스-아인슈타인 통계):패턴,40,5,,,,1번째 상자(플랑크의 길) — 양자의 시작 길에 숨은 히든 보스. 업적: ① 구별할 수 없는 빛 알갱이 세기 ② 같은 상태에 여럿이 들어갈 수 있는 셈(보스-아인슈타인 통계),
+physics_box-lab_hidden_jjtomseun,J.J. 톰슨,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,2번째 상자(드브로이의 길) — 원자와 물질파,Physics,300,9,150,음극선이 전자임을 밝힘:패턴; 건포도 빵 원자 모형:패턴,40,5,,,,2번째 상자(드브로이의 길) — 원자와 물질파 길에 숨은 히든 보스. 업적: ① 음극선이 전자임을 밝힘 ② 건포도 빵 원자 모형,
+physics_box-lab_hidden_kwiri,퀴리,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,2번째 상자(드브로이의 길) — 원자와 물질파,Physics,300,9,150,방사능 원소 폴로늄·라듐 발견:패턴; 저절로 나오는 방사선:패턴,40,5,,,,2번째 상자(드브로이의 길) — 원자와 물질파 길에 숨은 히든 보스. 업적: ① 방사능 원소 폴로늄·라듐 발견 ② 저절로 나오는 방사선,
+physics_box-lab_hidden_reodeopeodeu,러더퍼드,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,2번째 상자(드브로이의 길) — 원자와 물질파,Physics,300,9,150,원자핵의 발견:패턴; 알파·베타선의 구분:패턴,40,5,,,,2번째 상자(드브로이의 길) — 원자와 물질파 길에 숨은 히든 보스. 업적: ① 원자핵의 발견 ② 알파·베타선의 구분,
+physics_box-lab_hidden_boeo,보어,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,2번째 상자(드브로이의 길) — 원자와 물질파,Physics,450,9,150,정해진 궤도의 원자 모형:패턴; 궤도 사이를 옮길 때 나오는 빛:패턴; 상보성:패턴,40,5,,,,2번째 상자(드브로이의 길) — 원자와 물질파 길에 숨은 히든 보스. 업적: ① 정해진 궤도의 원자 모형 ② 궤도 사이를 옮길 때 나오는 빛 ③ 상보성,
+physics_box-lab_hidden_jomeopelteu,조머펠트,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,2번째 상자(드브로이의 길) — 원자와 물질파,Physics,300,9,150,타원 궤도로 넓힌 모형:패턴; 미세 구조를 정하는 상수:패턴,40,5,,,,2번째 상자(드브로이의 길) — 원자와 물질파 길에 숨은 히든 보스. 업적: ① 타원 궤도로 넓힌 모형 ② 미세 구조를 정하는 상수,
+physics_box-lab_hidden_peurangkeu,프랑크,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,2번째 상자(드브로이의 길) — 원자와 물질파,Physics,300,9,150,전자가 정해진 에너지만 건네줌:패턴; 원자의 에너지 계단:패턴,40,5,,,,2번째 상자(드브로이의 길) — 원자와 물질파 길에 숨은 히든 보스. 업적: ① 전자가 정해진 에너지만 건네줌 ② 원자의 에너지 계단,
+physics_box-lab_hidden_guseutapeuhereucheu,구스타프 헤르츠,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,2번째 상자(드브로이의 길) — 원자와 물질파,Physics,300,9,150,전자 충돌 실험:패턴; 동위 원소 분리:패턴,40,5,,,,2번째 상자(드브로이의 길) — 원자와 물질파 길에 숨은 히든 보스. 업적: ① 전자 충돌 실험 ② 동위 원소 분리,
+physics_box-lab_hidden_deibiseun,데이비슨,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,2번째 상자(드브로이의 길) — 원자와 물질파,Physics,300,9,150,니켈 결정에서의 전자 회절:패턴; 결정면이 만드는 강한 방향:패턴,40,5,,,,2번째 상자(드브로이의 길) — 원자와 물질파 길에 숨은 히든 보스. 업적: ① 니켈 결정에서의 전자 회절 ② 결정면이 만드는 강한 방향,
+physics_box-lab_hidden_geomeo,거머,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,2번째 상자(드브로이의 길) — 원자와 물질파,Physics,300,9,150,전자 회절 무늬 측정:패턴; 전압에 따라 바뀌는 파장:패턴,40,5,,,,2번째 상자(드브로이의 길) — 원자와 물질파 길에 숨은 히든 보스. 업적: ① 전자 회절 무늬 측정 ② 전압에 따라 바뀌는 파장,
+physics_box-lab_hidden_gptomseun,G.P. 톰슨,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,2번째 상자(드브로이의 길) — 원자와 물질파,Physics,300,9,150,얇은 막을 지난 전자의 고리 무늬:패턴; 전자의 파동성 확인:패턴,40,5,,,,2번째 상자(드브로이의 길) — 원자와 물질파 길에 숨은 히든 보스. 업적: ① 얇은 막을 지난 전자의 고리 무늬 ② 전자의 파동성 확인,
+physics_box-lab_hidden_boreun,보른,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵",Physics,300,9,150,파동함수의 제곱은 확률:패턴; 행렬역학의 정리:패턴,40,5,,,,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵 길에 숨은 히든 보스. 업적: ① 파동함수의 제곱은 확률 ② 행렬역학의 정리",
+physics_box-lab_hidden_yoreudan,요르단,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵",Physics,300,9,150,행렬역학의 수학 다듬기:패턴; 장의 양자화 시작:패턴,40,5,,,,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵 길에 숨은 히든 보스. 업적: ① 행렬역학의 수학 다듬기 ② 장의 양자화 시작",
+physics_box-lab_hidden_paulri,파울리,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵",Physics,300,9,150,같은 상태에 둘이 못 들어가는 배타 원리:패턴; 중성미자 예측:패턴,40,5,,,,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵 길에 숨은 히든 보스. 업적: ① 같은 상태에 둘이 못 들어가는 배타 원리 ② 중성미자 예측",
+physics_box-lab_hidden_syutereun,슈테른,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵",Physics,300,9,150,자석 사이에서 두 갈래로 갈리는 원자빔:패턴; 원자빔 실험법:패턴,40,5,,,,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵 길에 숨은 히든 보스. 업적: ① 자석 사이에서 두 갈래로 갈리는 원자빔 ② 원자빔 실험법",
+physics_box-lab_hidden_gereulraheu,게를라흐,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵",Physics,300,9,150,공간 양자화의 확인:패턴; 은 원자 자국:패턴,40,5,,,,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵 길에 숨은 히든 보스. 업적: ① 공간 양자화의 확인 ② 은 원자 자국",
+physics_box-lab_hidden_chaedeuwik,채드윅,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵",Physics,300,9,150,중성자 발견:패턴; 전기를 띠지 않는 충돌:패턴,40,5,,,,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵 길에 숨은 히든 보스. 업적: ① 중성자 발견 ② 전기를 띠지 않는 충돌",
+physics_box-lab_hidden_pereumi,페르미,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵",Physics,300,9,150,베타 붕괴 이론:패턴; 첫 원자로의 연쇄 반응:패턴,40,5,,,,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵 길에 숨은 히든 보스. 업적: ① 베타 붕괴 이론 ② 첫 원자로의 연쇄 반응",
+physics_box-lab_hidden_yukawa,유카와,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵",Physics,300,9,150,핵을 묶는 힘과 중간자 예측:패턴; 가까이서만 센 힘:패턴,40,5,,,,"3번째 상자(하이젠베르크의 길) — 행렬, 스핀, 핵 길에 숨은 히든 보스. 업적: ① 핵을 묶는 힘과 중간자 예측 ② 가까이서만 센 힘",
+physics_box-lab_hidden_diraek,디랙,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후,Physics,300,9,150,전자의 상대론적 방정식:패턴; 반입자 예측:패턴,40,5,,,,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후 길에 숨은 히든 보스. 업적: ① 전자의 상대론적 방정식 ② 반입자 예측,
+physics_box-lab_hidden_ponnoiman,폰노이만,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후,Physics,300,9,150,관측의 수학 이론:패턴; 연산자로 정리한 양자역학:패턴,40,5,,,,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후 길에 숨은 히든 보스. 업적: ① 관측의 수학 이론 ② 연산자로 정리한 양자역학,
+physics_box-lab_hidden_bom,봄,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후,Physics,300,9,150,숨은 변수 해석:패턴; 자기장이 닿지 않는 길에서도 위상이 바뀜(아하로노프와 함께):패턴,40,5,,,,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후 길에 숨은 히든 보스. 업적: ① 숨은 변수 해석 ② 자기장이 닿지 않는 길에서도 위상이 바뀜(아하로노프와 함께),
+physics_box-lab_hidden_ebeoret,에버렛,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후,Physics,150,9,150,모든 결과가 갈라져 있다는 해석:패턴,40,5,,,,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후 길에 숨은 히든 보스. 업적: ① 모든 결과가 갈라져 있다는 해석,
+physics_box-lab_hidden_bel,벨,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후,Physics,150,9,150,숨은 변수를 시험하는 부등식:패턴,40,5,,,,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후 길에 숨은 히든 보스. 업적: ① 숨은 변수를 시험하는 부등식,
+physics_box-lab_hidden_painman,파인만,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후,Physics,300,9,150,모든 경로를 더하는 방법:패턴; 입자 그림표:패턴,40,5,,,,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후 길에 숨은 히든 보스. 업적: ① 모든 경로를 더하는 방법 ② 입자 그림표,
+physics_box-lab_hidden_ujensyung,우젠슝,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후,Physics,300,9,150,거울 대칭이 깨짐을 보인 실험:패턴; 베타 붕괴의 정밀 측정:패턴,40,5,,,,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후 길에 숨은 히든 보스. 업적: ① 거울 대칭이 깨짐을 보인 실험 ② 베타 붕괴의 정밀 측정,
+physics_box-lab_hidden_gelman,겔만,Physics,양자혁명군,슈뢰딩거의 상자 연구소,Landmark,Hidden,히든 인물,Solo,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후,Physics,300,9,150,쿼크 제안:패턴; 입자의 여덟 갈래 분류:패턴,40,5,,,,4번째 상자(슈뢰딩거의 길) — 해석과 그 이후 길에 숨은 히든 보스. 업적: ① 쿼크 제안 ② 입자의 여덟 갈래 분류,
+
 # ===== Chemistry (화학 — 알케미아 신성연합) =====
 # 국가: 교황청 인오르가니아 / 황제령 오르가니아 / 피지컬리아 공국 / 아날리티카 연맹 / 오비탈 혁명파
 # 랜드마크: 원소 주기율표 대성당, 벤젠의 육각 신전, 촉매의 영원한 화로, 분광 분석의 등대, 전자구름의 혼돈 지대
@@ -114,6 +233,32 @@ chemistry_periodic-cathedral_boss_lavoisier,라부아지에,Chemistry,교황청 
 chemistry_periodic-cathedral_boss_newlands,뉴랜즈,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·뉴랜즈.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Newlands
 chemistry_periodic-cathedral_boss_mendeleev,멘델레예프,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·멘델레예프.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Mendeleev
 
+# 원소 주기율표 대성당 — 히든 보스 24명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+chemistry_periodic-cathedral_hidden_boil,보일,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,라부아지에의 길 — 원소와 기체,Chemistry,300,9,150,원소를 실험으로 정의:패턴; 압력과 부피의 반비례:패턴,40,5,,,,라부아지에의 길 — 원소와 기체 길에 숨은 히든 보스. 업적: ① 원소를 실험으로 정의 ② 압력과 부피의 반비례,
+chemistry_periodic-cathedral_hidden_beulraek,블랙,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,라부아지에의 길 — 원소와 기체,Chemistry,300,9,150,이산화 탄소(고정 공기) 발견:패턴; 석회석의 무게 변화:패턴,40,5,,,,라부아지에의 길 — 원소와 기체 길에 숨은 히든 보스. 업적: ① 이산화 탄소(고정 공기) 발견 ② 석회석의 무게 변화,
+chemistry_periodic-cathedral_hidden_kaebeondisi,캐번디시,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,라부아지에의 길 — 원소와 기체,Chemistry,300,9,150,수소의 발견:패턴; 수소를 태워 만든 물:패턴,40,5,,,,라부아지에의 길 — 원소와 기체 길에 숨은 히든 보스. 업적: ① 수소의 발견 ② 수소를 태워 만든 물,
+chemistry_periodic-cathedral_hidden_peuriseuteulri,프리스틀리,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,라부아지에의 길 — 원소와 기체,Chemistry,300,9,150,산소를 얻은 실험:패턴; 식물이 공기를 되살림:패턴,40,5,,,,라부아지에의 길 — 원소와 기체 길에 숨은 히든 보스. 업적: ① 산소를 얻은 실험 ② 식물이 공기를 되살림,
+chemistry_periodic-cathedral_hidden_syelre,셸레,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,라부아지에의 길 — 원소와 기체,Chemistry,300,9,150,산소의 독립적 발견:패턴; 염소 발견:패턴,40,5,,,,라부아지에의 길 — 원소와 기체 길에 숨은 히든 보스. 업적: ① 산소의 독립적 발견 ② 염소 발견,
+chemistry_periodic-cathedral_hidden_peuruseuteu,프루스트,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,라부아지에의 길 — 원소와 기체,Chemistry,150,9,150,일정 성분비 법칙:패턴,40,5,,,,라부아지에의 길 — 원소와 기체 길에 숨은 히든 보스. 업적: ① 일정 성분비 법칙,
+chemistry_periodic-cathedral_hidden_dolteon,돌턴,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,라부아지에의 길 — 원소와 기체,Chemistry,450,9,150,원자설:패턴; 배수 비례:패턴; 부분 압력:패턴,40,5,,,,라부아지에의 길 — 원소와 기체 길에 숨은 히든 보스. 업적: ① 원자설 ② 배수 비례 ③ 부분 압력,
+chemistry_periodic-cathedral_hidden_abogadeuro,아보가드로,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,라부아지에의 길 — 원소와 기체,Chemistry,300,9,150,분자 개념:패턴; 같은 부피 같은 수:패턴,40,5,,,,라부아지에의 길 — 원소와 기체 길에 숨은 히든 보스. 업적: ① 분자 개념 ② 같은 부피 같은 수,
+chemistry_periodic-cathedral_hidden_bereuselriuseu,베르셀리우스,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,뉴랜즈의 길 — 원자량과 분류,Chemistry,300,9,150,원소 기호:패턴; 정밀한 원자량 표:패턴,40,5,,,,뉴랜즈의 길 — 원자량과 분류 길에 숨은 히든 보스. 업적: ① 원소 기호 ② 정밀한 원자량 표,
+chemistry_periodic-cathedral_hidden_geirwisak,게이뤼삭,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,뉴랜즈의 길 — 원자량과 분류,Chemistry,300,9,150,기체 반응의 부피비:패턴; 아이오딘 연구:패턴,40,5,,,,뉴랜즈의 길 — 원자량과 분류 길에 숨은 히든 보스. 업적: ① 기체 반응의 부피비 ② 아이오딘 연구,
+chemistry_periodic-cathedral_hidden_kannicharo,칸니차로,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,뉴랜즈의 길 — 원자량과 분류,Chemistry,150,9,150,아보가드로 가설로 원자량 정리:패턴,40,5,,,,뉴랜즈의 길 — 원자량과 분류 길에 숨은 히든 보스. 업적: ① 아보가드로 가설로 원자량 정리,
+chemistry_periodic-cathedral_hidden_doeberaineo,되베라이너,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,뉴랜즈의 길 — 원자량과 분류,Chemistry,150,9,150,세쌍원소:패턴,40,5,,,,뉴랜즈의 길 — 원자량과 분류 길에 숨은 히든 보스. 업적: ① 세쌍원소,
+chemistry_periodic-cathedral_hidden_syangkureutua,샹쿠르투아,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,뉴랜즈의 길 — 원자량과 분류,Chemistry,150,9,150,원통에 감은 원소 나선:패턴,40,5,,,,뉴랜즈의 길 — 원자량과 분류 길에 숨은 히든 보스. 업적: ① 원통에 감은 원소 나선,
+chemistry_periodic-cathedral_hidden_rotareumaieo,로타르 마이어,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,뉴랜즈의 길 — 원자량과 분류,Chemistry,150,9,150,원자 부피의 주기성 그래프:패턴,40,5,,,,뉴랜즈의 길 — 원자량과 분류 길에 숨은 히든 보스. 업적: ① 원자 부피의 주기성 그래프,
+chemistry_periodic-cathedral_hidden_buabodeurang,부아보드랑,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,멘델레예프의 길 — 새 원소와 원자 구조,Chemistry,300,9,150,갈륨 발견:패턴; 분광법으로 찾기:패턴,40,5,,,,멘델레예프의 길 — 새 원소와 원자 구조 길에 숨은 히든 보스. 업적: ① 갈륨 발견 ② 분광법으로 찾기,
+chemistry_periodic-cathedral_hidden_nilson,닐손,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,멘델레예프의 길 — 새 원소와 원자 구조,Chemistry,150,9,150,스칸듐 발견:패턴,40,5,,,,멘델레예프의 길 — 새 원소와 원자 구조 길에 숨은 히든 보스. 업적: ① 스칸듐 발견,
+chemistry_periodic-cathedral_hidden_bingkeulreo,빙클러,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,멘델레예프의 길 — 새 원소와 원자 구조,Chemistry,150,9,150,저마늄 발견:패턴,40,5,,,,멘델레예프의 길 — 새 원소와 원자 구조 길에 숨은 히든 보스. 업적: ① 저마늄 발견,
+chemistry_periodic-cathedral_hidden_raemji,램지,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,멘델레예프의 길 — 새 원소와 원자 구조,Chemistry,150,9,150,비활성 기체 아르곤·네온 등 발견:패턴,40,5,,,,멘델레예프의 길 — 새 원소와 원자 구조 길에 숨은 히든 보스. 업적: ① 비활성 기체 아르곤·네온 등 발견,
+chemistry_periodic-cathedral_hidden_reilri,레일리,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,멘델레예프의 길 — 새 원소와 원자 구조,Chemistry,150,9,150,공기 질소의 밀도 어긋남:패턴,40,5,,,,멘델레예프의 길 — 새 원소와 원자 구조 길에 숨은 히든 보스. 업적: ① 공기 질소의 밀도 어긋남,
+chemistry_periodic-cathedral_hidden_muasang,무아상,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,멘델레예프의 길 — 새 원소와 원자 구조,Chemistry,150,9,150,플루오린 분리:패턴,40,5,,,,멘델레예프의 길 — 새 원소와 원자 구조 길에 숨은 히든 보스. 업적: ① 플루오린 분리,
+chemistry_periodic-cathedral_hidden_kwiri,퀴리,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,멘델레예프의 길 — 새 원소와 원자 구조,Chemistry,150,9,150,폴로늄·라듐 발견:패턴,40,5,,,,멘델레예프의 길 — 새 원소와 원자 구조 길에 숨은 히든 보스. 업적: ① 폴로늄·라듐 발견,
+chemistry_periodic-cathedral_hidden_mojeulri,모즐리,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,멘델레예프의 길 — 새 원소와 원자 구조,Chemistry,150,9,150,원자번호의 법칙:패턴,40,5,,,,멘델레예프의 길 — 새 원소와 원자 구조 길에 숨은 히든 보스. 업적: ① 원자번호의 법칙,
+chemistry_periodic-cathedral_hidden_sodi,소디,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,멘델레예프의 길 — 새 원소와 원자 구조,Chemistry,150,9,150,동위 원소:패턴,40,5,,,,멘델레예프의 길 — 새 원소와 원자 구조 길에 숨은 히든 보스. 업적: ① 동위 원소,
+chemistry_periodic-cathedral_hidden_sibogeu,시보그,Chemistry,교황청 인오르가니아,원소 주기율표 대성당,Landmark,Hidden,히든 인물,Solo,멘델레예프의 길 — 새 원소와 원자 구조,Chemistry,150,9,150,초우라늄 원소와 악티늄족 배치:패턴,40,5,,,,멘델레예프의 길 — 새 원소와 원자 구조 길에 숨은 히든 보스. 업적: ① 초우라늄 원소와 악티늄족 배치,
+
 # 황제령 오르가니아 — 벤젠의 육각 신전(알케미아 두 번째 던전): HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 4종(탄화수소 4종, 전 구역) + 구역 전용 3종(중간보스 작은 버전, 합성→구조→결합 구역 고정 진행)
 chemistry_benzene-temple_normal_alkane,알케인,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Normal,탄화수소,Swarm,전 구역,Chemistry,70,5,40,연소박치기:근접,10,1,,,,단일 결합의 안정한 탄화수소. 몸에 불을 붙여 부딪힌다.,
@@ -129,6 +274,29 @@ chemistry_benzene-temple_miniboss_diamond-golem,다이아몬드 골렘,Chemistry
 chemistry_benzene-temple_boss_wohler,뵐러,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·뵐러.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Wohler
 chemistry_benzene-temple_boss_kekule,케쿨레,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·케쿨레.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Kekule
 chemistry_benzene-temple_boss_pauling,폴링,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·폴링.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Pauling
+
+# 벤젠의 육각 신전 — 히든 보스 21명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+chemistry_benzene-temple_hidden_ribihi,리비히,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,뵐러의 길 — 유기 화합물의 시작,Chemistry,300,9,150,원소 분석 장치:패턴; 식물의 무기 영양:패턴,40,5,,,,뵐러의 길 — 유기 화합물의 시작 길에 숨은 히든 보스. 업적: ① 원소 분석 장치 ② 식물의 무기 영양,
+chemistry_benzene-temple_hidden_bereuteulro,베르틀로,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,뵐러의 길 — 유기 화합물의 시작,Chemistry,150,9,150,원소에서 유기물 합성:패턴,40,5,,,,뵐러의 길 — 유기 화합물의 시작 길에 숨은 히든 보스. 업적: ① 원소에서 유기물 합성,
+chemistry_benzene-temple_hidden_kolbe,콜베,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,뵐러의 길 — 유기 화합물의 시작,Chemistry,300,9,150,아세트산의 전합성:패턴; 전기 분해 결합:패턴,40,5,,,,뵐러의 길 — 유기 화합물의 시작 길에 숨은 히든 보스. 업적: ① 아세트산의 전합성 ② 전기 분해 결합,
+chemistry_benzene-temple_hidden_paereodei,패러데이,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,뵐러의 길 — 유기 화합물의 시작,Chemistry,150,9,150,벤젠의 발견:패턴,40,5,,,,뵐러의 길 — 유기 화합물의 시작 길에 숨은 히든 보스. 업적: ① 벤젠의 발견,
+chemistry_benzene-temple_hidden_micheorihi,미처리히,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,뵐러의 길 — 유기 화합물의 시작,Chemistry,300,9,150,벤젠의 이름과 조성:패턴; 결정의 동형:패턴,40,5,,,,뵐러의 길 — 유기 화합물의 시작 길에 숨은 히든 보스. 업적: ① 벤젠의 이름과 조성 ② 결정의 동형,
+chemistry_benzene-temple_hidden_kupeo,쿠퍼,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,케쿨레의 길 — 구조와 입체,Chemistry,150,9,150,원자를 선으로 잇는 구조식:패턴,40,5,,,,케쿨레의 길 — 구조와 입체 길에 숨은 히든 보스. 업적: ① 원자를 선으로 잇는 구조식,
+chemistry_benzene-temple_hidden_buteulreropeu,부틀레로프,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,케쿨레의 길 — 구조와 입체,Chemistry,300,9,150,화학 구조 이론:패턴; 이성질체 설명:패턴,40,5,,,,케쿨레의 길 — 구조와 입체 길에 숨은 히든 보스. 업적: ① 화학 구조 이론 ② 이성질체 설명,
+chemistry_benzene-temple_hidden_paseutoereu,파스퇴르,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,케쿨레의 길 — 구조와 입체,Chemistry,300,9,150,거울상 결정 분리:패턴; 편광 회전과 분자 비대칭의 연결:패턴,40,5,,,,케쿨레의 길 — 구조와 입체 길에 숨은 히든 보스. 업적: ① 거울상 결정 분리 ② 편광 회전과 분자 비대칭의 연결,
+chemistry_benzene-temple_hidden_banteuhopeu,반트호프,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,케쿨레의 길 — 구조와 입체,Chemistry,150,9,150,탄소의 정사면체 구조:패턴,40,5,,,,케쿨레의 길 — 구조와 입체 길에 숨은 히든 보스. 업적: ① 탄소의 정사면체 구조,
+chemistry_benzene-temple_hidden_reubel,르벨,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,케쿨레의 길 — 구조와 입체,Chemistry,150,9,150,입체 이성질체 설명:패턴,40,5,,,,케쿨레의 길 — 구조와 입체 길에 숨은 히든 보스. 업적: ① 입체 이성질체 설명,
+chemistry_benzene-temple_hidden_rosyumiteu,로슈미트,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,케쿨레의 길 — 구조와 입체,Chemistry,150,9,150,원과 선으로 그린 분자 그림:패턴,40,5,,,,케쿨레의 길 — 구조와 입체 길에 숨은 히든 보스. 업적: ① 원과 선으로 그린 분자 그림,
+chemistry_benzene-temple_hidden_baieo,바이어,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,케쿨레의 길 — 구조와 입체,Chemistry,300,9,150,인디고 합성:패턴; 고리의 변형 장력:패턴,40,5,,,,케쿨레의 길 — 구조와 입체 길에 숨은 히든 보스. 업적: ① 인디고 합성 ② 고리의 변형 장력,
+chemistry_benzene-temple_hidden_ruiseu,루이스,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,폴링의 길 — 결합과 큰 분자,Chemistry,300,9,150,전자쌍 공유 결합:패턴; 점 구조식:패턴,40,5,,,,폴링의 길 — 결합과 큰 분자 길에 숨은 히든 보스. 업적: ① 전자쌍 공유 결합 ② 점 구조식,
+chemistry_benzene-temple_hidden_raengmyueo,랭뮤어,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,폴링의 길 — 결합과 큰 분자,Chemistry,150,9,150,팔전자 규칙 정리:패턴,40,5,,,,폴링의 길 — 결합과 큰 분자 길에 숨은 히든 보스. 업적: ① 팔전자 규칙 정리,
+chemistry_benzene-temple_hidden_hwikel,휘켈,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,폴링의 길 — 결합과 큰 분자,Chemistry,150,9,150,고리의 전자 수 규칙:패턴,40,5,,,,폴링의 길 — 결합과 큰 분자 길에 숨은 히든 보스. 업적: ① 고리의 전자 수 규칙,
+chemistry_benzene-temple_hidden_robinseun,로빈슨,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,폴링의 길 — 결합과 큰 분자,Chemistry,300,9,150,전자 이동 화살표:패턴; 천연물 합성:패턴,40,5,,,,폴링의 길 — 결합과 큰 분자 길에 숨은 히든 보스. 업적: ① 전자 이동 화살표 ② 천연물 합성,
+chemistry_benzene-temple_hidden_emilpisyeo,에밀 피셔,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,폴링의 길 — 결합과 큰 분자,Chemistry,300,9,150,당의 구조:패턴; 효소의 자물쇠와 열쇠:패턴,40,5,,,,폴링의 길 — 결합과 큰 분자 길에 숨은 히든 보스. 업적: ① 당의 구조 ② 효소의 자물쇠와 열쇠,
+chemistry_benzene-temple_hidden_syutaudinggeo,슈타우딩거,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,폴링의 길 — 결합과 큰 분자,Chemistry,150,9,150,고분자의 존재:패턴,40,5,,,,폴링의 길 — 결합과 큰 분자 길에 숨은 히든 보스. 업적: ① 고분자의 존재,
+chemistry_benzene-temple_hidden_kaereodeoseu,캐러더스,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,폴링의 길 — 결합과 큰 분자,Chemistry,300,9,150,나일론 합성:패턴; 축합 중합:패턴,40,5,,,,폴링의 길 — 결합과 큰 분자 길에 숨은 히든 보스. 업적: ① 나일론 합성 ② 축합 중합,
+chemistry_benzene-temple_hidden_udeuwodeu,우드워드,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,폴링의 길 — 결합과 큰 분자,Chemistry,300,9,150,복잡한 천연물 합성:패턴; 고리 반응의 규칙:패턴,40,5,,,,폴링의 길 — 결합과 큰 분자 길에 숨은 히든 보스. 업적: ① 복잡한 천연물 합성 ② 고리 반응의 규칙,
+chemistry_benzene-temple_hidden_rojeolrindeupeuraengkeulrin,로절린드 프랭클린,Chemistry,황제령 오르가니아,벤젠의 육각 신전,Landmark,Hidden,히든 인물,Solo,폴링의 길 — 결합과 큰 분자,Chemistry,150,9,150,탄소의 흑연화 구조 연구:패턴,40,5,,,,폴링의 길 — 결합과 큰 분자 길에 숨은 히든 보스. 업적: ① 탄소의 흑연화 구조 연구,
 
 # 피지컬리아 공국 — 촉매의 영원한 화로(알케미아 세 번째 던전): HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 4종(반응 유형, 전 구역) + 구역 전용 3종(중간보스 작은 버전, 속도→활성화→표면 구역 고정 진행)
@@ -146,6 +314,31 @@ chemistry_catalyst-furnace_boss_vant-hoff,반트호프,Chemistry,피지컬리아
 chemistry_catalyst-furnace_boss_arrhenius,아레니우스,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·아레니우스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Arrhenius
 chemistry_catalyst-furnace_boss_langmuir,랭뮤어,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·랭뮤어.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Langmuir
 
+# 촉매의 영원한 화로 — 히든 보스 23명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+chemistry_catalyst-furnace_hidden_bilhelmi,빌헬미,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,반트호프의 길 — 속도와 평형,Chemistry,150,9,150,설탕 분해의 속도를 처음 식으로 나타냄:패턴,40,5,,,,반트호프의 길 — 속도와 평형 길에 숨은 히든 보스. 업적: ① 설탕 분해의 속도를 처음 식으로 나타냄,
+chemistry_catalyst-furnace_hidden_guldeubereugeu,굴드베르그,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,반트호프의 길 — 속도와 평형,Chemistry,150,9,150,질량 작용 법칙:패턴,40,5,,,,반트호프의 길 — 속도와 평형 길에 숨은 히든 보스. 업적: ① 질량 작용 법칙,
+chemistry_catalyst-furnace_hidden_boge,보게,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,반트호프의 길 — 속도와 평형,Chemistry,150,9,150,반응 속도와 농도의 관계:패턴,40,5,,,,반트호프의 길 — 속도와 평형 길에 숨은 히든 보스. 업적: ① 반응 속도와 농도의 관계,
+chemistry_catalyst-furnace_hidden_reusyateulrie,르샤틀리에,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,반트호프의 길 — 속도와 평형,Chemistry,150,9,150,평형 이동 원리:패턴,40,5,,,,반트호프의 길 — 속도와 평형 길에 숨은 히든 보스. 업적: ① 평형 이동 원리,
+chemistry_catalyst-furnace_hidden_oseuteubalteu,오스트발트,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,반트호프의 길 — 속도와 평형,Chemistry,450,9,150,촉매의 정의:패턴; 묽힘 법칙:패턴; 질산 제조:패턴,40,5,,,,반트호프의 길 — 속도와 평형 길에 숨은 히든 보스. 업적: ① 촉매의 정의 ② 묽힘 법칙 ③ 질산 제조,
+chemistry_catalyst-furnace_hidden_heseu,헤스,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,아레니우스의 길 — 용액과 열,Chemistry,150,9,150,총열량 일정 법칙:패턴,40,5,,,,아레니우스의 길 — 용액과 열 길에 숨은 히든 보스. 업적: ① 총열량 일정 법칙,
+chemistry_catalyst-furnace_hidden_raul,라울,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,아레니우스의 길 — 용액과 열,Chemistry,300,9,150,용액의 증기압 내림:패턴; 어는점 내림:패턴,40,5,,,,아레니우스의 길 — 용액과 열 길에 숨은 히든 보스. 업적: ① 용액의 증기압 내림 ② 어는점 내림,
+chemistry_catalyst-furnace_hidden_nereunseuteu,네른스트,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,아레니우스의 길 — 용액과 열,Chemistry,300,9,150,전지 전압과 농도의 식:패턴; 열 정리:패턴,40,5,,,,아레니우스의 길 — 용액과 열 길에 숨은 히든 보스. 업적: ① 전지 전압과 농도의 식 ② 열 정리,
+chemistry_catalyst-furnace_hidden_gipseu,깁스,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,아레니우스의 길 — 용액과 열,Chemistry,300,9,150,자유 에너지:패턴; 상률:패턴,40,5,,,,아레니우스의 길 — 용액과 열 길에 숨은 히든 보스. 업적: ① 자유 에너지 ② 상률,
+chemistry_catalyst-furnace_hidden_beuroenseutedeu,브뢴스테드,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,아레니우스의 길 — 용액과 열,Chemistry,150,9,150,산은 양성자를 주는 것:패턴,40,5,,,,아레니우스의 길 — 용액과 열 길에 숨은 히든 보스. 업적: ① 산은 양성자를 주는 것,
+chemistry_catalyst-furnace_hidden_rauri,라우리,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,아레니우스의 길 — 용액과 열,Chemistry,150,9,150,양성자 이동의 산·염기:패턴,40,5,,,,아레니우스의 길 — 용액과 열 길에 숨은 히든 보스. 업적: ① 양성자 이동의 산·염기,
+chemistry_catalyst-furnace_hidden_eiring,에이링,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,아레니우스의 길 — 용액과 열,Chemistry,150,9,150,전이 상태 이론:패턴,40,5,,,,아레니우스의 길 — 용액과 열 길에 숨은 히든 보스. 업적: ① 전이 상태 이론,
+chemistry_catalyst-furnace_hidden_polrani,폴라니,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,아레니우스의 길 — 용액과 열,Chemistry,150,9,150,반응 경로의 에너지 지형:패턴,40,5,,,,아레니우스의 길 — 용액과 열 길에 숨은 히든 보스. 업적: ① 반응 경로의 에너지 지형,
+chemistry_catalyst-furnace_hidden_bereuselriuseu,베르셀리우스,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,랭뮤어의 길 — 표면과 촉매,Chemistry,150,9,150,촉매라는 이름:패턴,40,5,,,,랭뮤어의 길 — 표면과 촉매 길에 숨은 히든 보스. 업적: ① 촉매라는 이름,
+chemistry_catalyst-furnace_hidden_doeberaineo,되베라이너,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,랭뮤어의 길 — 표면과 촉매,Chemistry,150,9,150,백금 촉매 점화기:패턴,40,5,,,,랭뮤어의 길 — 표면과 촉매 길에 숨은 히든 보스. 업적: ① 백금 촉매 점화기,
+chemistry_catalyst-furnace_hidden_sabatie,사바티에,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,랭뮤어의 길 — 표면과 촉매,Chemistry,300,9,150,니켈 촉매의 수소 첨가:패턴; 너무 세지도 약하지도 않은 흡착:패턴,40,5,,,,랭뮤어의 길 — 표면과 촉매 길에 숨은 히든 보스. 업적: ① 니켈 촉매의 수소 첨가 ② 너무 세지도 약하지도 않은 흡착,
+chemistry_catalyst-furnace_hidden_habeo,하버,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,랭뮤어의 길 — 표면과 촉매,Chemistry,150,9,150,암모니아 합성의 평형 조건:패턴,40,5,,,,랭뮤어의 길 — 표면과 촉매 길에 숨은 히든 보스. 업적: ① 암모니아 합성의 평형 조건,
+chemistry_catalyst-furnace_hidden_bosyu,보슈,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,랭뮤어의 길 — 표면과 촉매,Chemistry,150,9,150,고압 합성의 공업화:패턴,40,5,,,,랭뮤어의 길 — 표면과 촉매 길에 숨은 히든 보스. 업적: ① 고압 합성의 공업화,
+chemistry_catalyst-furnace_hidden_mitasyu,미타슈,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,랭뮤어의 길 — 표면과 촉매,Chemistry,150,9,150,촉매 탐색 수천 실험:패턴,40,5,,,,랭뮤어의 길 — 표면과 촉매 길에 숨은 히든 보스. 업적: ① 촉매 탐색 수천 실험,
+chemistry_catalyst-furnace_hidden_ageuneseupokelseu,아그네스 포켈스,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,랭뮤어의 길 — 표면과 촉매,Chemistry,150,9,150,부엌에서 시작한 표면 장력 측정:패턴,40,5,,,,랭뮤어의 길 — 표면과 촉매 길에 숨은 히든 보스. 업적: ① 부엌에서 시작한 표면 장력 측정,
+chemistry_catalyst-furnace_hidden_emit,에밋,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,랭뮤어의 길 — 표면과 촉매,Chemistry,150,9,150,표면적을 재는 흡착법:패턴,40,5,,,,랭뮤어의 길 — 표면과 촉매 길에 숨은 히든 보스. 업적: ① 표면적을 재는 흡착법,
+chemistry_catalyst-furnace_hidden_chigeulreo,치글러,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,랭뮤어의 길 — 표면과 촉매,Chemistry,150,9,150,에틸렌 중합 촉매:패턴,40,5,,,,랭뮤어의 길 — 표면과 촉매 길에 숨은 히든 보스. 업적: ① 에틸렌 중합 촉매,
+chemistry_catalyst-furnace_hidden_nata,나타,Chemistry,피지컬리아 공국,촉매의 영원한 화로,Landmark,Hidden,히든 인물,Solo,랭뮤어의 길 — 표면과 촉매,Chemistry,150,9,150,규칙적으로 배열된 고분자:패턴,40,5,,,,랭뮤어의 길 — 표면과 촉매 길에 숨은 히든 보스. 업적: ① 규칙적으로 배열된 고분자,
+
 # 아날리티카 연맹 — 분광 분석의 등대(알케미아 네 번째 던전): HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 4종(불꽃반응색, 전 구역) + 구역 전용 3종. 불꽃 구역·선 구역은 순서 자유라 같은 수치(①), X선 구역은 ③
 chemistry_spectrum-lighthouse_normal_lithium-flame,리튬 불꽃정령,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Normal,불꽃정령,Swarm,전 구역,Chemistry,65,4,40,붉은불씨:원거리,10,1,,,,빨간 불꽃의 정령. 붉은 불씨를 던진다.,
@@ -162,6 +355,32 @@ chemistry_spectrum-lighthouse_boss_bunsen,분젠,Chemistry,아날리티카 연�
 chemistry_spectrum-lighthouse_boss_kirchhoff,키르히호프,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·키르히호프.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Kirchhoff
 chemistry_spectrum-lighthouse_boss_moseley,모즐리,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·모즐리.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Moseley
 
+# 분광 분석의 등대 — 히든 보스 24명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+chemistry_spectrum-lighthouse_hidden_nyuteon,뉴턴,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,분젠의 길 — 불꽃과 빛,Chemistry,300,9,150,프리즘의 빛 분해:패턴; 다시 합친 흰빛:패턴,40,5,,,,분젠의 길 — 불꽃과 빛 길에 숨은 히든 보스. 업적: ① 프리즘의 빛 분해 ② 다시 합친 흰빛,
+chemistry_spectrum-lighthouse_hidden_heosyeol,허셜,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,분젠의 길 — 불꽃과 빛,Chemistry,150,9,150,적외선 발견:패턴,40,5,,,,분젠의 길 — 불꽃과 빛 길에 숨은 히든 보스. 업적: ① 적외선 발견,
+chemistry_spectrum-lighthouse_hidden_riteo,리터,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,분젠의 길 — 불꽃과 빛,Chemistry,150,9,150,자외선 발견:패턴,40,5,,,,분젠의 길 — 불꽃과 빛 길에 숨은 히든 보스. 업적: ① 자외선 발견,
+chemistry_spectrum-lighthouse_hidden_ulreoseuteon,울러스턴,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,분젠의 길 — 불꽃과 빛,Chemistry,150,9,150,태양 스펙트럼의 검은 선 관찰:패턴,40,5,,,,분젠의 길 — 불꽃과 빛 길에 숨은 히든 보스. 업적: ① 태양 스펙트럼의 검은 선 관찰,
+chemistry_spectrum-lighthouse_hidden_peuraunhopeo,프라운호퍼,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,분젠의 길 — 불꽃과 빛,Chemistry,300,9,150,수백 개 흡수선의 지도:패턴; 회절 격자:패턴,40,5,,,,분젠의 길 — 불꽃과 빛 길에 숨은 히든 보스. 업적: ① 수백 개 흡수선의 지도 ② 회절 격자,
+chemistry_spectrum-lighthouse_hidden_buge,부게,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,분젠의 길 — 불꽃과 빛,Chemistry,150,9,150,빛이 지나며 약해지는 법칙:패턴,40,5,,,,분젠의 길 — 불꽃과 빛 길에 숨은 히든 보스. 업적: ① 빛이 지나며 약해지는 법칙,
+chemistry_spectrum-lighthouse_hidden_beeo,베어,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,분젠의 길 — 불꽃과 빛,Chemistry,150,9,150,농도에 비례하는 흡광:패턴,40,5,,,,분젠의 길 — 불꽃과 빛 길에 숨은 히든 보스. 업적: ① 농도에 비례하는 흡광,
+chemistry_spectrum-lighthouse_hidden_ongseuteuroem,옹스트룀,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,키르히호프의 길 — 분광과 천체,Chemistry,300,9,150,파장의 정밀 측정:패턴; 수소 선:패턴,40,5,,,,키르히호프의 길 — 분광과 천체 길에 숨은 히든 보스. 업적: ① 파장의 정밀 측정 ② 수소 선,
+chemistry_spectrum-lighthouse_hidden_keurukseu,크룩스,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,키르히호프의 길 — 분광과 천체,Chemistry,300,9,150,탈륨 발견:패턴; 진공 방전관:패턴,40,5,,,,키르히호프의 길 — 분광과 천체 길에 숨은 히든 보스. 업적: ① 탈륨 발견 ② 진공 방전관,
+chemistry_spectrum-lighthouse_hidden_raihi,라이히,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,키르히호프의 길 — 분광과 천체,Chemistry,150,9,150,인듐 발견:패턴,40,5,,,,키르히호프의 길 — 분광과 천체 길에 숨은 히든 보스. 업적: ① 인듐 발견,
+chemistry_spectrum-lighthouse_hidden_yansen,얀센,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,키르히호프의 길 — 분광과 천체,Chemistry,150,9,150,태양의 헬륨 선 관측:패턴,40,5,,,,키르히호프의 길 — 분광과 천체 길에 숨은 히든 보스. 업적: ① 태양의 헬륨 선 관측,
+chemistry_spectrum-lighthouse_hidden_rokieo,로키어,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,키르히호프의 길 — 분광과 천체,Chemistry,150,9,150,헬륨 명명:패턴,40,5,,,,키르히호프의 길 — 분광과 천체 길에 숨은 히든 보스. 업적: ① 헬륨 명명,
+chemistry_spectrum-lighthouse_hidden_heoginseu,허긴스,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,키르히호프의 길 — 분광과 천체,Chemistry,150,9,150,별빛으로 본 별의 성분:패턴,40,5,,,,키르히호프의 길 — 분광과 천체 길에 숨은 히든 보스. 업적: ① 별빛으로 본 별의 성분,
+chemistry_spectrum-lighthouse_hidden_aenikaeneon,애니 캐넌,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,키르히호프의 길 — 분광과 천체,Chemistry,150,9,150,별의 분광형 분류:패턴,40,5,,,,키르히호프의 길 — 분광과 천체 길에 숨은 히든 보스. 업적: ① 별의 분광형 분류,
+chemistry_spectrum-lighthouse_hidden_sesilriapein,세실리아 페인,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,키르히호프의 길 — 분광과 천체,Chemistry,150,9,150,별은 주로 수소와 헬륨:패턴,40,5,,,,키르히호프의 길 — 분광과 천체 길에 숨은 히든 보스. 업적: ① 별은 주로 수소와 헬륨,
+chemistry_spectrum-lighthouse_hidden_roenteugen,뢴트겐,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,모즐리의 길 — X선과 분석 장치,Chemistry,150,9,150,X선 발견:패턴,40,5,,,,모즐리의 길 — X선과 분석 장치 길에 숨은 히든 보스. 업적: ① X선 발견,
+chemistry_spectrum-lighthouse_hidden_raue,라우에,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,모즐리의 길 — X선과 분석 장치,Chemistry,150,9,150,결정의 X선 회절:패턴,40,5,,,,모즐리의 길 — X선과 분석 장치 길에 숨은 히든 보스. 업적: ① 결정의 X선 회절,
+chemistry_spectrum-lighthouse_hidden_whbeuraegeu,W.H. 브래그,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,모즐리의 길 — X선과 분석 장치,Chemistry,150,9,150,X선 분광기:패턴,40,5,,,,모즐리의 길 — X선과 분석 장치 길에 숨은 히든 보스. 업적: ① X선 분광기,
+chemistry_spectrum-lighthouse_hidden_wlbeuraegeu,W.L. 브래그,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,모즐리의 길 — X선과 분석 장치,Chemistry,150,9,150,반사 조건 식:패턴,40,5,,,,모즐리의 길 — X선과 분석 장치 길에 숨은 히든 보스. 업적: ① 반사 조건 식,
+chemistry_spectrum-lighthouse_hidden_bakeulra,바클라,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,모즐리의 길 — X선과 분석 장치,Chemistry,150,9,150,원소마다 다른 특성 X선:패턴,40,5,,,,모즐리의 길 — X선과 분석 장치 길에 숨은 히든 보스. 업적: ① 원소마다 다른 특성 X선,
+chemistry_spectrum-lighthouse_hidden_sigeuban,시그반,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,모즐리의 길 — X선과 분석 장치,Chemistry,150,9,150,X선 분광의 정밀화:패턴,40,5,,,,모즐리의 길 — X선과 분석 장치 길에 숨은 히든 보스. 업적: ① X선 분광의 정밀화,
+chemistry_spectrum-lighthouse_hidden_aeseuteon,애스턴,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,모즐리의 길 — X선과 분석 장치,Chemistry,300,9,150,질량 분석기:패턴; 동위 원소 확인:패턴,40,5,,,,모즐리의 길 — X선과 분석 장치 길에 숨은 히든 보스. 업적: ① 질량 분석기 ② 동위 원소 확인,
+chemistry_spectrum-lighthouse_hidden_cheubeteu,츠베트,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,모즐리의 길 — X선과 분석 장치,Chemistry,150,9,150,크로마토그래피:패턴,40,5,,,,모즐리의 길 — X선과 분석 장치 길에 숨은 히든 보스. 업적: ① 크로마토그래피,
+chemistry_spectrum-lighthouse_hidden_matin,마틴,Chemistry,아날리티카 연맹,분광 분석의 등대,Landmark,Hidden,히든 인물,Solo,모즐리의 길 — X선과 분석 장치,Chemistry,150,9,150,분배 크로마토그래피:패턴,40,5,,,,모즐리의 길 — X선과 분석 장치 길에 숨은 히든 보스. 업적: ① 분배 크로마토그래피,
+
 # 오비탈 혁명파 — 전자구름의 혼돈 지대(알케미아 다섯 번째·마지막 던전): HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 4종(양자수 정령, 전 구역) + 구역 전용 3종(중간보스 작은 버전, 불확정→파동→상대론 구역 고정 진행)
 chemistry_electron-cloud_normal_principal-spirit,주양자수 정령,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Normal,양자수정령,Swarm,전 구역,Chemistry,70,5,40,크기변화박치기:근접,10,1,,,,크기와 에너지(n)를 나타내는 정령. n이 클수록 크고 느리게 부딪힌다.,
@@ -177,6 +396,29 @@ chemistry_electron-cloud_miniboss_d-vine,d 오비탈 덩굴,Chemistry,오비탈 
 chemistry_electron-cloud_boss_heisenberg,하이젠베르크,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·하이젠베르크.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Heisenberg
 chemistry_electron-cloud_boss_schrodinger,슈뢰딩거,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·슈뢰딩거.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Schrodinger
 chemistry_electron-cloud_boss_dirac,디랙,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Boss,,Solo,,Chemistry,,,,,,,,,,BossDef(07_보스전.md·디랙.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Dirac
+
+# 전자구름의 혼돈 지대 — 히든 보스 21명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+chemistry_electron-cloud_hidden_tomseun,톰슨,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,하이젠베르크의 길 — 원자 모형,Chemistry,300,9,150,전자 발견:패턴; 박힌 전자 모형:패턴,40,5,,,,하이젠베르크의 길 — 원자 모형 길에 숨은 히든 보스. 업적: ① 전자 발견 ② 박힌 전자 모형,
+chemistry_electron-cloud_hidden_reodeopeodeu,러더퍼드,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,하이젠베르크의 길 — 원자 모형,Chemistry,150,9,150,핵 원자 모형:패턴,40,5,,,,하이젠베르크의 길 — 원자 모형 길에 숨은 히든 보스. 업적: ① 핵 원자 모형,
+chemistry_electron-cloud_hidden_boeo,보어,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,하이젠베르크의 길 — 원자 모형,Chemistry,300,9,150,껍질 모형:패턴; 쌓음 원리:패턴,40,5,,,,하이젠베르크의 길 — 원자 모형 길에 숨은 히든 보스. 업적: ① 껍질 모형 ② 쌓음 원리,
+chemistry_electron-cloud_hidden_jomeopelteu,조머펠트,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,하이젠베르크의 길 — 원자 모형,Chemistry,150,9,150,부양자수와 타원 궤도:패턴,40,5,,,,하이젠베르크의 길 — 원자 모형 길에 숨은 히든 보스. 업적: ① 부양자수와 타원 궤도,
+chemistry_electron-cloud_hidden_balmeo,발머,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,하이젠베르크의 길 — 원자 모형,Chemistry,150,9,150,수소 선 계열:패턴,40,5,,,,하이젠베르크의 길 — 원자 모형 길에 숨은 히든 보스. 업적: ① 수소 선 계열,
+chemistry_electron-cloud_hidden_rwideuberi,뤼드베리,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,하이젠베르크의 길 — 원자 모형,Chemistry,150,9,150,모든 수소 선을 묶는 식:패턴,40,5,,,,하이젠베르크의 길 — 원자 모형 길에 숨은 히든 보스. 업적: ① 모든 수소 선을 묶는 식,
+chemistry_electron-cloud_hidden_paulri,파울리,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,슈뢰딩거의 길 — 양자수와 배치,Chemistry,300,9,150,배타 원리:패턴; 네 번째 양자수:패턴,40,5,,,,슈뢰딩거의 길 — 양자수와 배치 길에 숨은 히든 보스. 업적: ① 배타 원리 ② 네 번째 양자수,
+chemistry_electron-cloud_hidden_hunteu,훈트,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,슈뢰딩거의 길 — 양자수와 배치,Chemistry,150,9,150,홀전자를 먼저 채우는 규칙:패턴,40,5,,,,슈뢰딩거의 길 — 양자수와 배치 길에 숨은 히든 보스. 업적: ① 홀전자를 먼저 채우는 규칙,
+chemistry_electron-cloud_hidden_haudeuseumit,하우드스밋,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,슈뢰딩거의 길 — 양자수와 배치,Chemistry,150,9,150,전자 스핀 제안:패턴,40,5,,,,슈뢰딩거의 길 — 양자수와 배치 길에 숨은 히든 보스. 업적: ① 전자 스핀 제안,
+chemistry_electron-cloud_hidden_wilrenbek,윌렌벡,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,슈뢰딩거의 길 — 양자수와 배치,Chemistry,150,9,150,스핀의 각운동량:패턴,40,5,,,,슈뢰딩거의 길 — 양자수와 배치 길에 숨은 히든 보스. 업적: ① 스핀의 각운동량,
+chemistry_electron-cloud_hidden_keulreheukopeuseuki,클레흐코프스키,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,슈뢰딩거의 길 — 양자수와 배치,Chemistry,150,9,150,오비탈 채움 순서(n+l 규칙)의 이론적 설명:패턴,40,5,,,,슈뢰딩거의 길 — 양자수와 배치 길에 숨은 히든 보스. 업적: ① 오비탈 채움 순서(n+l 규칙)의 이론적 설명,
+chemistry_electron-cloud_hidden_seulreiteo,슬레이터,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,슈뢰딩거의 길 — 양자수와 배치,Chemistry,300,9,150,전자 배치의 행렬식:패턴; 가려막음 규칙:패턴,40,5,,,,슈뢰딩거의 길 — 양자수와 배치 길에 숨은 히든 보스. 업적: ① 전자 배치의 행렬식 ② 가려막음 규칙,
+chemistry_electron-cloud_hidden_hateuri,하트리,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,슈뢰딩거의 길 — 양자수와 배치,Chemistry,150,9,150,스스로 맞춰 가는 계산법:패턴,40,5,,,,슈뢰딩거의 길 — 양자수와 배치 길에 숨은 히든 보스. 업적: ① 스스로 맞춰 가는 계산법,
+chemistry_electron-cloud_hidden_ruiseu,루이스,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,디랙의 길 — 화학 결합,Chemistry,150,9,150,전자쌍과 점 구조:패턴,40,5,,,,디랙의 길 — 화학 결합 길에 숨은 히든 보스. 업적: ① 전자쌍과 점 구조,
+chemistry_electron-cloud_hidden_kosel,코셀,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,디랙의 길 — 화학 결합,Chemistry,150,9,150,이온 결합:패턴,40,5,,,,디랙의 길 — 화학 결합 길에 숨은 히든 보스. 업적: ① 이온 결합,
+chemistry_electron-cloud_hidden_haiteulreo,하이틀러,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,디랙의 길 — 화학 결합,Chemistry,150,9,150,수소 분자의 양자 설명:패턴,40,5,,,,디랙의 길 — 화학 결합 길에 숨은 히든 보스. 업적: ① 수소 분자의 양자 설명,
+chemistry_electron-cloud_hidden_reondeon,런던,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,디랙의 길 — 화학 결합,Chemistry,300,9,150,원자가 결합 이론:패턴; 분산력:패턴,40,5,,,,디랙의 길 — 화학 결합 길에 숨은 히든 보스. 업적: ① 원자가 결합 이론 ② 분산력,
+chemistry_electron-cloud_hidden_meolrikeon,멀리컨,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,디랙의 길 — 화학 결합,Chemistry,300,9,150,분자 오비탈:패턴; 전기음성도 척도:패턴,40,5,,,,디랙의 길 — 화학 결합 길에 숨은 히든 보스. 업적: ① 분자 오비탈 ② 전기음성도 척도,
+chemistry_electron-cloud_hidden_polring,폴링,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,디랙의 길 — 화학 결합,Chemistry,300,9,150,혼성 오비탈:패턴; 공명:패턴,40,5,,,,디랙의 길 — 화학 결합 길에 숨은 히든 보스. 업적: ① 혼성 오비탈 ② 공명,
+chemistry_electron-cloud_hidden_jilreseupi,질레스피,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,디랙의 길 — 화학 결합,Chemistry,150,9,150,전자쌍 반발로 모양 예측:패턴,40,5,,,,디랙의 길 — 화학 결합 길에 숨은 히든 보스. 업적: ① 전자쌍 반발로 모양 예측,
+chemistry_electron-cloud_hidden_hukui,후쿠이,Chemistry,오비탈 혁명파,전자구름의 혼돈 지대,Landmark,Hidden,히든 인물,Solo,디랙의 길 — 화학 결합,Chemistry,150,9,150,가장 바깥 오비탈이 반응을 정함:패턴,40,5,,,,디랙의 길 — 화학 결합 길에 숨은 히든 보스. 업적: ① 가장 바깥 오비탈이 반응을 정함,
 
 # ===== Biology (생명과학 — 바이오스) =====
 # 국가: 헬릭스 제국 / 제네시스 왕국 / 에코스 연맹
@@ -195,6 +437,32 @@ biology_evolution-garden_boss_linnaeus,린네,Biology,에코스 연맹,진화의
 biology_evolution-garden_boss_wallace,월리스,Biology,에코스 연맹,진화의 도원,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·월리스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Wallace
 biology_evolution-garden_boss_darwin,다윈,Biology,에코스 연맹,진화의 도원,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·다윈.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Darwin
 
+# 진화의 도원 — 히든 보스 24명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+biology_evolution-garden_hidden_ariseutotelreseu,아리스토텔레스,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,린네의 길 — 분류,Biology,300,9,150,동물을 특징으로 나눔:패턴; 해부 관찰:패턴,40,5,,,,린네의 길 — 분류 길에 숨은 히든 보스. 업적: ① 동물을 특징으로 나눔 ② 해부 관찰,
+biology_evolution-garden_hidden_teopeuraseutoseu,테오프라스토스,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,린네의 길 — 분류,Biology,300,9,150,식물의 분류:패턴; 씨앗과 싹 관찰:패턴,40,5,,,,린네의 길 — 분류 길에 숨은 히든 보스. 업적: ① 식물의 분류 ② 씨앗과 싹 관찰,
+biology_evolution-garden_hidden_jonrei,존 레이,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,린네의 길 — 분류,Biology,150,9,150,종의 개념:패턴,40,5,,,,린네의 길 — 분류 길에 숨은 히든 보스. 업적: ① 종의 개념,
+biology_evolution-garden_hidden_hekel,헤켈,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,린네의 길 — 분류,Biology,300,9,150,계통수:패턴; 원생생물 계:패턴,40,5,,,,린네의 길 — 분류 길에 숨은 히든 보스. 업적: ① 계통수 ② 원생생물 계,
+biology_evolution-garden_hidden_hwitaekeo,휘태커,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,린네의 길 — 분류,Biology,150,9,150,5계 분류:패턴,40,5,,,,린네의 길 — 분류 길에 숨은 히든 보스. 업적: ① 5계 분류,
+biology_evolution-garden_hidden_ujeu,우즈,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,린네의 길 — 분류,Biology,300,9,150,3역 분류:패턴; 고세균:패턴,40,5,,,,린네의 길 — 분류 길에 숨은 히든 보스. 업적: ① 3역 분류 ② 고세균,
+biology_evolution-garden_hidden_bwipong,뷔퐁,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,월리스의 길 — 진화의 증거,Biology,150,9,150,종이 변할 수 있다는 생각:패턴,40,5,,,,월리스의 길 — 진화의 증거 길에 숨은 히든 보스. 업적: ① 종이 변할 수 있다는 생각,
+biology_evolution-garden_hidden_eraseumuseudawin,에라스무스 다윈,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,월리스의 길 — 진화의 증거,Biology,150,9,150,생명의 공통 기원 생각:패턴,40,5,,,,월리스의 길 — 진화의 증거 길에 숨은 히든 보스. 업적: ① 생명의 공통 기원 생각,
+biology_evolution-garden_hidden_ramareukeu,라마르크,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,월리스의 길 — 진화의 증거,Biology,300,9,150,용불용설:패턴; 무척추동물 분류:패턴,40,5,,,,월리스의 길 — 진화의 증거 길에 숨은 히든 보스. 업적: ① 용불용설 ② 무척추동물 분류,
+biology_evolution-garden_hidden_kwibie,퀴비에,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,월리스의 길 — 진화의 증거,Biology,300,9,150,비교 해부:패턴; 멸종의 확립:패턴,40,5,,,,월리스의 길 — 진화의 증거 길에 숨은 히든 보스. 업적: ① 비교 해부 ② 멸종의 확립,
+biology_evolution-garden_hidden_meriaening,메리 애닝,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,월리스의 길 — 진화의 증거,Biology,150,9,150,어룡·수장룡 화석 발굴:패턴,40,5,,,,월리스의 길 — 진화의 증거 길에 숨은 히든 보스. 업적: ① 어룡·수장룡 화석 발굴,
+biology_evolution-garden_hidden_oeon,오언,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,월리스의 길 — 진화의 증거,Biology,300,9,150,상동 기관:패턴; 공룡이라는 이름:패턴,40,5,,,,월리스의 길 — 진화의 증거 길에 숨은 히든 보스. 업적: ① 상동 기관 ② 공룡이라는 이름,
+biology_evolution-garden_hidden_maelseoseu,맬서스,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,월리스의 길 — 진화의 증거,Biology,150,9,150,인구와 식량의 불균형:패턴,40,5,,,,월리스의 길 — 진화의 증거 길에 숨은 히든 보스. 업적: ① 인구와 식량의 불균형,
+biology_evolution-garden_hidden_heokseulri,헉슬리,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,월리스의 길 — 진화의 증거,Biology,300,9,150,진화론 옹호:패턴; 조류와 공룡의 연결:패턴,40,5,,,,월리스의 길 — 진화의 증거 길에 숨은 히든 보스. 업적: ① 진화론 옹호 ② 조류와 공룡의 연결,
+biology_evolution-garden_hidden_beicheu,베이츠,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,다윈의 길 — 자연선택 이후,Biology,150,9,150,베이츠 의태:패턴,40,5,,,,다윈의 길 — 자연선택 이후 길에 숨은 히든 보스. 업적: ① 베이츠 의태,
+biology_evolution-garden_hidden_mwilreo,뮐러,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,다윈의 길 — 자연선택 이후,Biology,150,9,150,뮐러 의태:패턴,40,5,,,,다윈의 길 — 자연선택 이후 길에 숨은 히든 보스. 업적: ① 뮐러 의태,
+biology_evolution-garden_hidden_baiseuman,바이스만,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,다윈의 길 — 자연선택 이후,Biology,300,9,150,생식세포만 유전:패턴; 획득 형질 부정:패턴,40,5,,,,다윈의 길 — 자연선택 이후 길에 숨은 히든 보스. 업적: ① 생식세포만 유전 ② 획득 형질 부정,
+biology_evolution-garden_hidden_deopeuriseu,더프리스,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,다윈의 길 — 자연선택 이후,Biology,150,9,150,돌연변이설:패턴,40,5,,,,다윈의 길 — 자연선택 이후 길에 숨은 히든 보스. 업적: ① 돌연변이설,
+biology_evolution-garden_hidden_pisyeo,피셔,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,다윈의 길 — 자연선택 이후,Biology,150,9,150,자연선택의 수학:패턴,40,5,,,,다윈의 길 — 자연선택 이후 길에 숨은 히든 보스. 업적: ① 자연선택의 수학,
+biology_evolution-garden_hidden_holdein,홀데인,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,다윈의 길 — 자연선택 이후,Biology,300,9,150,선택 계수:패턴; 생명 기원 가설:패턴,40,5,,,,다윈의 길 — 자연선택 이후 길에 숨은 히든 보스. 업적: ① 선택 계수 ② 생명 기원 가설,
+biology_evolution-garden_hidden_raiteu,라이트,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,다윈의 길 — 자연선택 이후,Biology,150,9,150,유전적 부동:패턴,40,5,,,,다윈의 길 — 자연선택 이후 길에 숨은 히든 보스. 업적: ① 유전적 부동,
+biology_evolution-garden_hidden_dobeujanseuki,도브잔스키,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,다윈의 길 — 자연선택 이후,Biology,150,9,150,진화의 현대 종합:패턴,40,5,,,,다윈의 길 — 자연선택 이후 길에 숨은 히든 보스. 업적: ① 진화의 현대 종합,
+biology_evolution-garden_hidden_maieo,마이어,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,다윈의 길 — 자연선택 이후,Biology,300,9,150,생물학적 종:패턴; 지리적 격리:패턴,40,5,,,,다윈의 길 — 자연선택 이후 길에 숨은 히든 보스. 업적: ① 생물학적 종 ② 지리적 격리,
+biology_evolution-garden_hidden_gimura,기무라,Biology,에코스 연맹,진화의 도원,Landmark,Hidden,히든 인물,Solo,다윈의 길 — 자연선택 이후,Biology,150,9,150,중립 진화:패턴,40,5,,,,다윈의 길 — 자연선택 이후 길에 숨은 히든 보스. 업적: ① 중립 진화,
+
 # 에코스 연맹 — 생태계 순환 대원(바이오스 두 번째 던전): 던전은 플레이어 레벨에 완전 스케일링 → 아래 HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 2종(전 링) + 링 전용 3종(중간보스 미니어 버전, 생산자→소비자→분해자 고정 진행)
 biology_ecosystem-arena_normal_grasshopper-swarm,메뚜기떼,Biology,에코스 연맹,생태계 순환 대원,Landmark,Normal,곤충,Swarm,지상,Biology,70,5,40,떼돌진:근접,10,1,,,,작은 메뚜기가 무리로 몰려다니는 먹이사슬 중간 단계 생물. 전 링 바닥을 휩쓸며 달려든다.,
@@ -208,6 +476,32 @@ biology_ecosystem-arena_miniboss_mycelium-decomposer,균사 분해체,Biology,�
 biology_ecosystem-arena_boss_humboldt,훔볼트,Biology,에코스 연맹,생태계 순환 대원,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·훔볼트.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Humboldt
 biology_ecosystem-arena_boss_haeckel,헤켈,Biology,에코스 연맹,생태계 순환 대원,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·헤켈.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Haeckel
 biology_ecosystem-arena_boss_odum,오덤,Biology,에코스 연맹,생태계 순환 대원,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·오덤.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Odum
+
+# 생태계 순환 대원 — 히든 보스 24명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+biology_ecosystem-arena_hidden_raunkiereu,라운키에르,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,훔볼트의 길 — 분포와 환경,Biology,150,9,150,겨울눈 위치로 본 식물 생활형:패턴,40,5,,,,훔볼트의 길 — 분포와 환경 길에 숨은 히든 보스. 업적: ① 겨울눈 위치로 본 식물 생활형,
+biology_ecosystem-arena_hidden_merieom,메리엄,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,훔볼트의 길 — 분포와 환경,Biology,150,9,150,고도에 따른 생물대:패턴,40,5,,,,훔볼트의 길 — 분포와 환경 길에 숨은 히든 보스. 업적: ① 고도에 따른 생물대,
+biology_ecosystem-arena_hidden_koepen,쾨펜,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,훔볼트의 길 — 분포와 환경,Biology,150,9,150,식생을 바탕으로 한 기후 구분:패턴,40,5,,,,훔볼트의 길 — 분포와 환경 길에 숨은 히든 보스. 업적: ① 식생을 바탕으로 한 기후 구분,
+biology_ecosystem-arena_hidden_holdeuriji,홀드리지,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,훔볼트의 길 — 분포와 환경,Biology,150,9,150,기온·강수 생물대 도표:패턴,40,5,,,,훔볼트의 길 — 분포와 환경 길에 숨은 히든 보스. 업적: ① 기온·강수 생물대 도표,
+biology_ecosystem-arena_hidden_ribihi,리비히,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,훔볼트의 길 — 분포와 환경,Biology,150,9,150,최소량의 법칙 보급(슈프렝겔의 원리를 발전):패턴,40,5,,,,훔볼트의 길 — 분포와 환경 길에 숨은 히든 보스. 업적: ① 최소량의 법칙 보급(슈프렝겔의 원리를 발전),
+biology_ecosystem-arena_hidden_syelpeodeu,셸퍼드,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,훔볼트의 길 — 분포와 환경,Biology,150,9,150,내성 범위의 법칙:패턴,40,5,,,,훔볼트의 길 — 분포와 환경 길에 숨은 히든 보스. 업적: ① 내성 범위의 법칙,
+biology_ecosystem-arena_hidden_bereuheolseuteu,베르헐스트,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,헤켈의 길 — 개체군과 군집,Biology,150,9,150,로지스틱 성장:패턴,40,5,,,,헤켈의 길 — 개체군과 군집 길에 숨은 히든 보스. 업적: ① 로지스틱 성장,
+biology_ecosystem-arena_hidden_roteuka,로트카,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,헤켈의 길 — 개체군과 군집,Biology,150,9,150,포식자·피식자 진동 식:패턴,40,5,,,,헤켈의 길 — 개체군과 군집 길에 숨은 히든 보스. 업적: ① 포식자·피식자 진동 식,
+biology_ecosystem-arena_hidden_boltera,볼테라,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,헤켈의 길 — 개체군과 군집,Biology,150,9,150,어획과 개체수의 변동:패턴,40,5,,,,헤켈의 길 — 개체군과 군집 길에 숨은 히든 보스. 업적: ① 어획과 개체수의 변동,
+biology_ecosystem-arena_hidden_gauje,가우제,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,헤켈의 길 — 개체군과 군집,Biology,150,9,150,경쟁 배타 원리:패턴,40,5,,,,헤켈의 길 — 개체군과 군집 길에 숨은 히든 보스. 업적: ① 경쟁 배타 원리,
+biology_ecosystem-arena_hidden_elteon,엘턴,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,헤켈의 길 — 개체군과 군집,Biology,300,9,150,먹이 사슬:패턴; 생태적 지위:패턴,40,5,,,,헤켈의 길 — 개체군과 군집 길에 숨은 히든 보스. 업적: ① 먹이 사슬 ② 생태적 지위,
+biology_ecosystem-arena_hidden_geurinel,그리넬,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,헤켈의 길 — 개체군과 군집,Biology,150,9,150,서식 자리로서의 지위:패턴,40,5,,,,헤켈의 길 — 개체군과 군집 길에 숨은 히든 보스. 업적: ① 서식 자리로서의 지위,
+biology_ecosystem-arena_hidden_keulremeoncheu,클레먼츠,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,헤켈의 길 — 개체군과 군집,Biology,150,9,150,천이와 극상:패턴,40,5,,,,헤켈의 길 — 개체군과 군집 길에 숨은 히든 보스. 업적: ① 천이와 극상,
+biology_ecosystem-arena_hidden_geulriseun,글리슨,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,헤켈의 길 — 개체군과 군집,Biology,150,9,150,군집은 종마다 따로 모인 것:패턴,40,5,,,,헤켈의 길 — 개체군과 군집 길에 숨은 히든 보스. 업적: ① 군집은 종마다 따로 모인 것,
+biology_ecosystem-arena_hidden_maekaseo,맥아서,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,헤켈의 길 — 개체군과 군집,Biology,150,9,150,섬 생물지리 이론:패턴,40,5,,,,헤켈의 길 — 개체군과 군집 길에 숨은 히든 보스. 업적: ① 섬 생물지리 이론,
+biology_ecosystem-arena_hidden_pein,페인,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,헤켈의 길 — 개체군과 군집,Biology,150,9,150,핵심종 실험:패턴,40,5,,,,헤켈의 길 — 개체군과 군집 길에 숨은 히든 보스. 업적: ① 핵심종 실험,
+biology_ecosystem-arena_hidden_rindeman,린데만,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,오덤의 길 — 물질 순환과 보전,Biology,150,9,150,영양 단계의 에너지 효율:패턴,40,5,,,,오덤의 길 — 물질 순환과 보전 길에 숨은 히든 보스. 업적: ① 영양 단계의 에너지 효율,
+biology_ecosystem-arena_hidden_taenjeulri,탠즐리,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,오덤의 길 — 물질 순환과 보전,Biology,150,9,150,생태계라는 말:패턴,40,5,,,,오덤의 길 — 물질 순환과 보전 길에 숨은 히든 보스. 업적: ① 생태계라는 말,
+biology_ecosystem-arena_hidden_bereunacheuki,베르나츠키,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,오덤의 길 — 물질 순환과 보전,Biology,150,9,150,생물권과 순환:패턴,40,5,,,,오덤의 길 — 물질 순환과 보전 길에 숨은 히든 보스. 업적: ① 생물권과 순환,
+biology_ecosystem-arena_hidden_binogeuradeuseuki,비노그라드스키,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,오덤의 길 — 물질 순환과 보전,Biology,300,9,150,화학 합성 세균:패턴; 질소 순환:패턴,40,5,,,,오덤의 길 — 물질 순환과 보전 길에 숨은 히든 보스. 업적: ① 화학 합성 세균 ② 질소 순환,
+biology_ecosystem-arena_hidden_beierinkeu,베이에린크,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,오덤의 길 — 물질 순환과 보전,Biology,150,9,150,질소 고정 세균:패턴,40,5,,,,오덤의 길 — 물질 순환과 보전 길에 숨은 히든 보스. 업적: ① 질소 고정 세균,
+biology_ecosystem-arena_hidden_heochinseun,허친슨,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,오덤의 길 — 물질 순환과 보전,Biology,300,9,150,다차원 지위:패턴; 호수 생태:패턴,40,5,,,,오덤의 길 — 물질 순환과 보전 길에 숨은 히든 보스. 업적: ① 다차원 지위 ② 호수 생태,
+biology_ecosystem-arena_hidden_kaseun,카슨,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,오덤의 길 — 물질 순환과 보전,Biology,150,9,150,살충제의 생물 농축 경고:패턴,40,5,,,,오덤의 길 — 물질 순환과 보전 길에 숨은 히든 보스. 업적: ① 살충제의 생물 농축 경고,
+biology_ecosystem-arena_hidden_reopoldeu,레오폴드,Biology,에코스 연맹,생태계 순환 대원,Landmark,Hidden,히든 인물,Solo,오덤의 길 — 물질 순환과 보전,Biology,300,9,150,토지 윤리:패턴; 야생 관리:패턴,40,5,,,,오덤의 길 — 물질 순환과 보전 길에 숨은 히든 보스. 업적: ① 토지 윤리 ② 야생 관리,
 
 # 제네시스 왕국 — 멘델의 유전 도서관(바이오스 세 번째 던전): 던전은 플레이어 레벨에 완전 스케일링 → 아래 HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 2종(전 방군) + 방군 전용 3종(중간보스 미니어 버전, 노랑·주름→둥근·초록→주름·초록 고정 진행)
@@ -223,6 +517,31 @@ biology_mendel-library_boss_mendel,멘델,Biology,제네시스 왕국,멘델의 
 biology_mendel-library_boss_morgan,모건,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·모건.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Morgan
 biology_mendel-library_boss_mcclintock,매클린톡,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·매클린톡.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,McClintock
 
+# 멘델의 유전 도서관 — 히든 보스 23명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+biology_mendel-library_hidden_korenseu,코렌스,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,멘델의 길 — 유전 법칙,Biology,300,9,150,멘델 법칙 재발견:패턴; 세포질 유전:패턴,40,5,,,,멘델의 길 — 유전 법칙 길에 숨은 히든 보스. 업적: ① 멘델 법칙 재발견 ② 세포질 유전,
+biology_mendel-library_hidden_chereumakeu,체르마크,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,멘델의 길 — 유전 법칙,Biology,150,9,150,완두 실험의 재발견:패턴,40,5,,,,멘델의 길 — 유전 법칙 길에 숨은 히든 보스. 업적: ① 완두 실험의 재발견,
+biology_mendel-library_hidden_deopeuriseu,더프리스,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,멘델의 길 — 유전 법칙,Biology,150,9,150,재발견과 돌연변이:패턴,40,5,,,,멘델의 길 — 유전 법칙 길에 숨은 히든 보스. 업적: ① 재발견과 돌연변이,
+biology_mendel-library_hidden_beiteuseun,베이트슨,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,멘델의 길 — 유전 법칙,Biology,300,9,150,유전학이라는 이름:패턴; 연관 관찰:패턴,40,5,,,,멘델의 길 — 유전 법칙 길에 숨은 히든 보스. 업적: ① 유전학이라는 이름 ② 연관 관찰,
+biology_mendel-library_hidden_peonet,퍼넷,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,멘델의 길 — 유전 법칙,Biology,150,9,150,퍼넷 사각형:패턴,40,5,,,,멘델의 길 — 유전 법칙 길에 숨은 히든 보스. 업적: ① 퍼넷 사각형,
+biology_mendel-library_hidden_yohansen,요한센,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,멘델의 길 — 유전 법칙,Biology,150,9,150,유전자·유전형·표현형:패턴,40,5,,,,멘델의 길 — 유전 법칙 길에 숨은 히든 보스. 업적: ① 유전자·유전형·표현형,
+biology_mendel-library_hidden_seoteon,서턴,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,모건의 길 — 염색체,Biology,150,9,150,염색체설:패턴,40,5,,,,모건의 길 — 염색체 길에 숨은 히든 보스. 업적: ① 염색체설,
+biology_mendel-library_hidden_boberi,보베리,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,모건의 길 — 염색체,Biology,150,9,150,염색체의 개별성:패턴,40,5,,,,모건의 길 — 염색체 길에 숨은 히든 보스. 업적: ① 염색체의 개별성,
+biology_mendel-library_hidden_peulreming,플레밍,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,모건의 길 — 염색체,Biology,150,9,150,염색체와 체세포 분열 관찰:패턴,40,5,,,,모건의 길 — 염색체 길에 숨은 히든 보스. 업적: ① 염색체와 체세포 분열 관찰,
+biology_mendel-library_hidden_baiseuman,바이스만,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,모건의 길 — 염색체,Biology,150,9,150,감수 분열의 필요성 예측:패턴,40,5,,,,모건의 길 — 염색체 길에 숨은 히든 보스. 업적: ① 감수 분열의 필요성 예측,
+biology_mendel-library_hidden_seuteotibeonteu,스터티번트,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,모건의 길 — 염색체,Biology,150,9,150,최초의 유전자 지도:패턴,40,5,,,,모건의 길 — 염색체 길에 숨은 히든 보스. 업적: ① 최초의 유전자 지도,
+biology_mendel-library_hidden_beurijiseu,브리지스,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,모건의 길 — 염색체,Biology,150,9,150,염색체 비분리:패턴,40,5,,,,모건의 길 — 염색체 길에 숨은 히든 보스. 업적: ① 염색체 비분리,
+biology_mendel-library_hidden_meolreo,멀러,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,모건의 길 — 염색체,Biology,150,9,150,X선 돌연변이:패턴,40,5,,,,모건의 길 — 염색체 길에 숨은 히든 보스. 업적: ① X선 돌연변이,
+biology_mendel-library_hidden_netiseutibeunseu,네티 스티븐스,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,모건의 길 — 염색체,Biology,150,9,150,성염색체 발견:패턴,40,5,,,,모건의 길 — 염색체 길에 숨은 히든 보스. 업적: ① 성염색체 발견,
+biology_mendel-library_hidden_keureiteon,크레이턴,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,모건의 길 — 염색체,Biology,150,9,150,교차의 세포학적 증명:패턴,40,5,,,,모건의 길 — 염색체 길에 숨은 히든 보스. 업적: ① 교차의 세포학적 증명,
+biology_mendel-library_hidden_gaereodeu,개러드,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,매클린톡의 길 — 유전자의 작용,Biology,150,9,150,선천성 대사 이상:패턴,40,5,,,,매클린톡의 길 — 유전자의 작용 길에 숨은 히든 보스. 업적: ① 선천성 대사 이상,
+biology_mendel-library_hidden_bideul,비들,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,매클린톡의 길 — 유전자의 작용,Biology,150,9,150,1유전자 1효소:패턴,40,5,,,,매클린톡의 길 — 유전자의 작용 길에 숨은 히든 보스. 업적: ① 1유전자 1효소,
+biology_mendel-library_hidden_teiteom,테이텀,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,매클린톡의 길 — 유전자의 작용,Biology,150,9,150,영양 요구 돌연변이:패턴,40,5,,,,매클린톡의 길 — 유전자의 작용 길에 숨은 히든 보스. 업적: ① 영양 요구 돌연변이,
+biology_mendel-library_hidden_geuripiseu,그리피스,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,매클린톡의 길 — 유전자의 작용,Biology,150,9,150,형질 전환:패턴,40,5,,,,매클린톡의 길 — 유전자의 작용 길에 숨은 히든 보스. 업적: ① 형질 전환,
+biology_mendel-library_hidden_eibeori,에이버리,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,매클린톡의 길 — 유전자의 작용,Biology,150,9,150,형질 전환 물질은 DNA:패턴,40,5,,,,매클린톡의 길 — 유전자의 작용 길에 숨은 히든 보스. 업적: ① 형질 전환 물질은 DNA,
+biology_mendel-library_hidden_raendeuseutaineo,랜드스타이너,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,매클린톡의 길 — 유전자의 작용,Biology,150,9,150,ABO 혈액형:패턴,40,5,,,,매클린톡의 길 — 유전자의 작용 길에 숨은 히든 보스. 업적: ① ABO 혈액형,
+biology_mendel-library_hidden_hadi,하디,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,매클린톡의 길 — 유전자의 작용,Biology,150,9,150,유전자 빈도 평형:패턴,40,5,,,,매클린톡의 길 — 유전자의 작용 길에 숨은 히든 보스. 업적: ① 유전자 빈도 평형,
+biology_mendel-library_hidden_bainbereukeu,바인베르크,Biology,제네시스 왕국,멘델의 유전 도서관,Landmark,Hidden,히든 인물,Solo,매클린톡의 길 — 유전자의 작용,Biology,150,9,150,평형 원리의 독립 발견:패턴,40,5,,,,매클린톡의 길 — 유전자의 작용 길에 숨은 히든 보스. 업적: ① 평형 원리의 독립 발견,
+
 # 제네시스 왕국 — 해부학의 지하 성역(바이오스 네 번째 던전): 던전은 플레이어 레벨에 완전 스케일링 → 아래 HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 2종(전 단계) + 단계 전용 3종(중간보스 미니어 버전, 장기→조직→세포 수준 확대 하강 고정 진행)
 biology_anatomy-sanctum_normal_anatomy-doll,해부인형,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Normal,해부모형,Swarm,지상,Biology,70,5,40,달려들기:근접,10,1,,,,작은 해부학 인형이 무리로 달려든다. 전 단계 바닥을 휩쓴다.,
@@ -236,6 +555,34 @@ biology_anatomy-sanctum_miniboss_dividing-cell-model,분열하는 세포 덩어�
 biology_anatomy-sanctum_boss_schleiden,슐라이덴,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·슐라이덴.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Schleiden
 biology_anatomy-sanctum_boss_schwann,슈반,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·슈반.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Schwann
 biology_anatomy-sanctum_boss_virchow,피르호,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·피르호.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Virchow
+
+# 해부학의 지하 성역 — 히든 보스 26명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+biology_anatomy-sanctum_hidden_huk,훅,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슐라이덴의 길 — 현미경과 식물,Biology,150,9,150,세포라는 이름:패턴,40,5,,,,슐라이덴의 길 — 현미경과 식물 길에 숨은 히든 보스. 업적: ① 세포라는 이름,
+biology_anatomy-sanctum_hidden_reiuenhuk,레이우엔훅,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슐라이덴의 길 — 현미경과 식물,Biology,150,9,150,미생물·정자 관찰:패턴,40,5,,,,슐라이덴의 길 — 현미경과 식물 길에 숨은 히든 보스. 업적: ① 미생물·정자 관찰,
+biology_anatomy-sanctum_hidden_malpigi,말피기,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슐라이덴의 길 — 현미경과 식물,Biology,300,9,150,모세 혈관:패턴; 식물 조직 관찰:패턴,40,5,,,,슐라이덴의 길 — 현미경과 식물 길에 숨은 히든 보스. 업적: ① 모세 혈관 ② 식물 조직 관찰,
+biology_anatomy-sanctum_hidden_geuru,그루,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슐라이덴의 길 — 현미경과 식물,Biology,150,9,150,식물 해부학:패턴,40,5,,,,슐라이덴의 길 — 현미경과 식물 길에 숨은 히든 보스. 업적: ① 식물 해부학,
+biology_anatomy-sanctum_hidden_beuraun,브라운,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슐라이덴의 길 — 현미경과 식물,Biology,150,9,150,세포핵의 이름:패턴,40,5,,,,슐라이덴의 길 — 현미경과 식물 길에 숨은 히든 보스. 업적: ① 세포핵의 이름,
+biology_anatomy-sanctum_hidden_ingenhauseu,잉엔하우스,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슐라이덴의 길 — 현미경과 식물,Biology,150,9,150,빛이 있어야 산소를 냄:패턴,40,5,,,,슐라이덴의 길 — 현미경과 식물 길에 숨은 히든 보스. 업적: ① 빛이 있어야 산소를 냄,
+biology_anatomy-sanctum_hidden_heilseu,헤일스,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슐라이덴의 길 — 현미경과 식물,Biology,150,9,150,식물 속 물의 이동:패턴,40,5,,,,슐라이덴의 길 — 현미경과 식물 길에 숨은 히든 보스. 업적: ① 식물 속 물의 이동,
+biology_anatomy-sanctum_hidden_galrenoseu,갈레노스,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슈반의 길 — 몸의 구조와 기능,Biology,150,9,150,신경과 근육 관찰:패턴,40,5,,,,슈반의 길 — 몸의 구조와 기능 길에 숨은 히든 보스. 업적: ① 신경과 근육 관찰,
+biology_anatomy-sanctum_hidden_besalriuseu,베살리우스,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슈반의 길 — 몸의 구조와 기능,Biology,150,9,150,실제 해부로 바로잡은 인체도:패턴,40,5,,,,슈반의 길 — 몸의 구조와 기능 길에 숨은 히든 보스. 업적: ① 실제 해부로 바로잡은 인체도,
+biology_anatomy-sanctum_hidden_habi,하비,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슈반의 길 — 몸의 구조와 기능,Biology,150,9,150,혈액 순환:패턴,40,5,,,,슈반의 길 — 몸의 구조와 기능 길에 숨은 히든 보스. 업적: ① 혈액 순환,
+biology_anatomy-sanctum_hidden_pabeurichiuseu,파브리치우스,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슈반의 길 — 몸의 구조와 기능,Biology,150,9,150,정맥 판막:패턴,40,5,,,,슈반의 길 — 몸의 구조와 기능 길에 숨은 히든 보스. 업적: ① 정맥 판막,
+biology_anatomy-sanctum_hidden_bisya,비샤,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슈반의 길 — 몸의 구조와 기능,Biology,150,9,150,조직이라는 단위:패턴,40,5,,,,슈반의 길 — 몸의 구조와 기능 길에 숨은 히든 보스. 업적: ① 조직이라는 단위,
+biology_anatomy-sanctum_hidden_bereunareu,베르나르,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슈반의 길 — 몸의 구조와 기능,Biology,300,9,150,내부 환경의 일정함:패턴; 간의 글리코젠:패턴,40,5,,,,슈반의 길 — 몸의 구조와 기능 길에 숨은 히든 보스. 업적: ① 내부 환경의 일정함 ② 간의 글리코젠,
+biology_anatomy-sanctum_hidden_kaeneon,캐넌,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슈반의 길 — 몸의 구조와 기능,Biology,150,9,150,항상성이라는 말:패턴,40,5,,,,슈반의 길 — 몸의 구조와 기능 길에 숨은 히든 보스. 업적: ① 항상성이라는 말,
+biology_anatomy-sanctum_hidden_kahal,카할,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슈반의 길 — 몸의 구조와 기능,Biology,150,9,150,신경 세포 낱개설:패턴,40,5,,,,슈반의 길 — 몸의 구조와 기능 길에 숨은 히든 보스. 업적: ① 신경 세포 낱개설,
+biology_anatomy-sanctum_hidden_golji,골지,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슈반의 길 — 몸의 구조와 기능,Biology,300,9,150,은 염색법:패턴; 골지체:패턴,40,5,,,,슈반의 길 — 몸의 구조와 기능 길에 숨은 히든 보스. 업적: ① 은 염색법 ② 골지체,
+biology_anatomy-sanctum_hidden_syeringteon,셰링턴,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슈반의 길 — 몸의 구조와 기능,Biology,300,9,150,시냅스:패턴; 반사:패턴,40,5,,,,슈반의 길 — 몸의 구조와 기능 길에 숨은 히든 보스. 업적: ① 시냅스 ② 반사,
+biology_anatomy-sanctum_hidden_pabeulropeu,파블로프,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,슈반의 길 — 몸의 구조와 기능,Biology,300,9,150,조건 반사:패턴; 소화 샘 연구:패턴,40,5,,,,슈반의 길 — 몸의 구조와 기능 길에 숨은 히든 보스. 업적: ① 조건 반사 ② 소화 샘 연구,
+biology_anatomy-sanctum_hidden_remakeu,레마크,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,피르호의 길 — 병과 분열,Biology,300,9,150,세포는 분열로 늘어남:패턴; 세 배엽 정리:패턴,40,5,,,,피르호의 길 — 병과 분열 길에 숨은 히든 보스. 업적: ① 세포는 분열로 늘어남 ② 세 배엽 정리,
+biology_anatomy-sanctum_hidden_balteopeulreming,발터 플레밍,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,피르호의 길 — 병과 분열,Biology,150,9,150,체세포 분열의 관찰:패턴,40,5,,,,피르호의 길 — 병과 분열 길에 숨은 히든 보스. 업적: ① 체세포 분열의 관찰,
+biology_anatomy-sanctum_hidden_paseutoereu,파스퇴르,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,피르호의 길 — 병과 분열,Biology,300,9,150,자연 발생 부정:패턴; 저온 살균:패턴,40,5,,,,피르호의 길 — 병과 분열 길에 숨은 히든 보스. 업적: ① 자연 발생 부정 ② 저온 살균,
+biology_anatomy-sanctum_hidden_koheu,코흐,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,피르호의 길 — 병과 분열,Biology,300,9,150,병원균 확인 원칙:패턴; 결핵균:패턴,40,5,,,,피르호의 길 — 병과 분열 길에 숨은 히든 보스. 업적: ① 병원균 확인 원칙 ② 결핵균,
+biology_anatomy-sanctum_hidden_jeneo,제너,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,피르호의 길 — 병과 분열,Biology,150,9,150,종두법:패턴,40,5,,,,피르호의 길 — 병과 분열 길에 숨은 히든 보스. 업적: ① 종두법,
+biology_anatomy-sanctum_hidden_jemelbaiseu,제멜바이스,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,피르호의 길 — 병과 분열,Biology,150,9,150,손 씻기로 산욕열 감소:패턴,40,5,,,,피르호의 길 — 병과 분열 길에 숨은 히든 보스. 업적: ① 손 씻기로 산욕열 감소,
+biology_anatomy-sanctum_hidden_riseuteo,리스터,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,피르호의 길 — 병과 분열,Biology,150,9,150,소독 수술:패턴,40,5,,,,피르호의 길 — 병과 분열 길에 숨은 히든 보스. 업적: ① 소독 수술,
+biology_anatomy-sanctum_hidden_baenting,밴팅,Biology,제네시스 왕국,해부학의 지하 성역,Landmark,Hidden,히든 인물,Solo,피르호의 길 — 병과 분열,Biology,150,9,150,인슐린 분리:패턴,40,5,,,,피르호의 길 — 병과 분열 길에 숨은 히든 보스. 업적: ① 인슐린 분리,
 
 # 헬릭스 제국 — 이중나선 황궁(바이오스 다섯 번째 던전): 던전은 플레이어 레벨에 완전 스케일링 → 아래 HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 2종(전 구역) + 구역 전용 3종(중간보스 미니어 버전: 왓슨 탑·크릭 탑 순서 자유, 정상 합류부는 두 탑 정복 후)
@@ -252,6 +599,32 @@ biology_double-helix-palace_boss_watson,왓슨,Biology,헬릭스 제국,이중�
 biology_double-helix-palace_boss_crick,크릭,Biology,헬릭스 제국,이중나선 황궁,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·크릭.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Crick
 biology_double-helix-palace_boss_franklin,프랭클린,Biology,헬릭스 제국,이중나선 황궁,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·프랭클린.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Franklin
 
+# 이중나선 황궁 — 히든 보스 24명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+biology_double-helix-palace_hidden_misyereu,미셰르,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,왓슨의 길 — DNA의 발견,Biology,150,9,150,핵산(뉴클레인) 발견:패턴,40,5,,,,왓슨의 길 — DNA의 발견 길에 숨은 히든 보스. 업적: ① 핵산(뉴클레인) 발견,
+biology_double-helix-palace_hidden_kosel,코셀,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,왓슨의 길 — DNA의 발견,Biology,150,9,150,염기의 확인:패턴,40,5,,,,왓슨의 길 — DNA의 발견 길에 숨은 히든 보스. 업적: ① 염기의 확인,
+biology_double-helix-palace_hidden_rebin,레빈,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,왓슨의 길 — DNA의 발견,Biology,150,9,150,당·인산·염기의 뉴클레오타이드:패턴,40,5,,,,왓슨의 길 — DNA의 발견 길에 숨은 히든 보스. 업적: ① 당·인산·염기의 뉴클레오타이드,
+biology_double-helix-palace_hidden_todeu,토드,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,왓슨의 길 — DNA의 발견,Biology,150,9,150,뉴클레오타이드의 화학 결합:패턴,40,5,,,,왓슨의 길 — DNA의 발견 길에 숨은 히든 보스. 업적: ① 뉴클레오타이드의 화학 결합,
+biology_double-helix-palace_hidden_aeseuteubeori,애스트버리,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,왓슨의 길 — DNA의 발견,Biology,150,9,150,DNA의 첫 X선 사진:패턴,40,5,,,,왓슨의 길 — DNA의 발견 길에 숨은 히든 보스. 업적: ① DNA의 첫 X선 사진,
+biology_double-helix-palace_hidden_wilkinseu,윌킨스,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,왓슨의 길 — DNA의 발견,Biology,150,9,150,DNA 섬유 X선 연구:패턴,40,5,,,,왓슨의 길 — DNA의 발견 길에 숨은 히든 보스. 업적: ① DNA 섬유 X선 연구,
+biology_double-helix-palace_hidden_goseulring,고슬링,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,왓슨의 길 — DNA의 발견,Biology,150,9,150,51번 사진 촬영:패턴,40,5,,,,왓슨의 길 — DNA의 발견 길에 숨은 히든 보스. 업적: ① 51번 사진 촬영,
+biology_double-helix-palace_hidden_syagapeu,샤가프,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,왓슨의 길 — DNA의 발견,Biology,150,9,150,"A=T, G=C 비율:패턴",40,5,,,,"왓슨의 길 — DNA의 발견 길에 숨은 히든 보스. 업적: ① A=T, G=C 비율",
+biology_double-helix-palace_hidden_eibeori,에이버리,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,크릭의 길 — 정보의 흐름,Biology,150,9,150,DNA가 유전 물질:패턴,40,5,,,,크릭의 길 — 정보의 흐름 길에 숨은 히든 보스. 업적: ① DNA가 유전 물질,
+biology_double-helix-palace_hidden_masacheiseu,마사 체이스,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,크릭의 길 — 정보의 흐름,Biology,150,9,150,파지의 DNA만 들어감:패턴,40,5,,,,크릭의 길 — 정보의 흐름 길에 숨은 히든 보스. 업적: ① 파지의 DNA만 들어감,
+biology_double-helix-palace_hidden_heosi,허시,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,크릭의 길 — 정보의 흐름,Biology,150,9,150,방사성 표지 실험:패턴,40,5,,,,크릭의 길 — 정보의 흐름 길에 숨은 히든 보스. 업적: ① 방사성 표지 실험,
+biology_double-helix-palace_hidden_peuraengkeulrinseutal,프랭클린 스탈,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,크릭의 길 — 정보의 흐름,Biology,150,9,150,반보존 복제 증명:패턴,40,5,,,,크릭의 길 — 정보의 흐름 길에 숨은 히든 보스. 업적: ① 반보존 복제 증명,
+biology_double-helix-palace_hidden_konbeogeu,콘버그,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,크릭의 길 — 정보의 흐름,Biology,150,9,150,DNA 중합 효소:패턴,40,5,,,,크릭의 길 — 정보의 흐름 길에 숨은 히든 보스. 업적: ① DNA 중합 효소,
+biology_double-helix-palace_hidden_reijiokajaki,레이지 오카자키,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,크릭의 길 — 정보의 흐름,Biology,150,9,150,지연 가닥의 짧은 조각:패턴,40,5,,,,크릭의 길 — 정보의 흐름 길에 숨은 히든 보스. 업적: ① 지연 가닥의 짧은 조각,
+biology_double-helix-palace_hidden_jakobeu,자코브,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,크릭의 길 — 정보의 흐름,Biology,300,9,150,오페론:패턴; 전령 RNA:패턴,40,5,,,,크릭의 길 — 정보의 흐름 길에 숨은 히든 보스. 업적: ① 오페론 ② 전령 RNA,
+biology_double-helix-palace_hidden_mono,모노,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,크릭의 길 — 정보의 흐름,Biology,150,9,150,유전자 발현 조절:패턴,40,5,,,,크릭의 길 — 정보의 흐름 길에 숨은 히든 보스. 업적: ① 유전자 발현 조절,
+biology_double-helix-palace_hidden_nireonbeogeu,니런버그,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,프랭클린의 길 — 암호와 구조,Biology,150,9,150,첫 코돈 해독:패턴,40,5,,,,프랭클린의 길 — 암호와 구조 길에 숨은 히든 보스. 업적: ① 첫 코돈 해독,
+biology_double-helix-palace_hidden_korana,코라나,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,프랭클린의 길 — 암호와 구조,Biology,150,9,150,반복 RNA로 암호 해독:패턴,40,5,,,,프랭클린의 길 — 암호와 구조 길에 숨은 히든 보스. 업적: ① 반복 RNA로 암호 해독,
+biology_double-helix-palace_hidden_holri,홀리,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,프랭클린의 길 — 암호와 구조,Biology,150,9,150,tRNA 염기 서열:패턴,40,5,,,,프랭클린의 길 — 암호와 구조 길에 숨은 히든 보스. 업적: ① tRNA 염기 서열,
+biology_double-helix-palace_hidden_jamechinik,자메치닉,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,프랭클린의 길 — 암호와 구조,Biology,150,9,150,단백질 합성 장소와 tRNA 발견 연구:패턴,40,5,,,,프랭클린의 길 — 암호와 구조 길에 숨은 히든 보스. 업적: ① 단백질 합성 장소와 tRNA 발견 연구,
+biology_double-helix-palace_hidden_saengeo,생어,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,프랭클린의 길 — 암호와 구조,Biology,150,9,150,단백질·DNA 서열 결정법:패턴,40,5,,,,프랭클린의 길 — 암호와 구조 길에 숨은 히든 보스. 업적: ① 단백질·DNA 서열 결정법,
+biology_double-helix-palace_hidden_perucheu,페루츠,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,프랭클린의 길 — 암호와 구조,Biology,150,9,150,헤모글로빈 입체 구조:패턴,40,5,,,,프랭클린의 길 — 암호와 구조 길에 숨은 히든 보스. 업적: ① 헤모글로빈 입체 구조,
+biology_double-helix-palace_hidden_kendeuru,켄드루,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,프랭클린의 길 — 암호와 구조,Biology,150,9,150,미오글로빈 구조:패턴,40,5,,,,프랭클린의 길 — 암호와 구조 길에 숨은 히든 보스. 업적: ① 미오글로빈 구조,
+biology_double-helix-palace_hidden_doreosihojikin,도러시 호지킨,Biology,헬릭스 제국,이중나선 황궁,Landmark,Hidden,히든 인물,Solo,프랭클린의 길 — 암호와 구조,Biology,150,9,150,페니실린·B12·인슐린 구조:패턴,40,5,,,,프랭클린의 길 — 암호와 구조 길에 숨은 히든 보스. 업적: ① 페니실린·B12·인슐린 구조,
+
 # 헬릭스 제국 — CRISPR 편집 연구소(바이오스 여섯 번째·마지막 던전): 던전은 플레이어 레벨에 완전 스케일링 → 아래 HP·DEF·EXP·골드는 Lv1 기준 역할별 공통표(설계도 21번) 값
 # 공통 잡몹 2종(전 구역, 형질전환쥐는 이중나선 황궁 공통이라 제외) + 구역 전용 3종(중간보스 미니어 버전, 절단→삽입→다중 편집 구역 고정 진행)
 biology_crispr-lab_normal_crispr-rose,CRISPR 장미,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Normal,식물형,Swarm,지상,Biology,70,5,40,가시찌르기:근접,10,1,,,,유전자를 자유롭게 편집할 수 있는 가시 장미. 전 구역 바닥에서 무리지어 가시로 찌른다.,
@@ -265,6 +638,29 @@ biology_crispr-lab_miniboss_multi-edit-mutant,다중 편집 괴수,Biology,헬�
 biology_crispr-lab_boss_charpentier,샤르팡티에,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·샤르팡티에.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Charpentier
 biology_crispr-lab_boss_doudna,다우드나,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·다우드나.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Doudna
 biology_crispr-lab_boss_zhang,장펑,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Boss,,Solo,,Biology,,,,,,,,,,BossDef(07_보스전.md·장펑.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Zhang
+
+# CRISPR 편집 연구소 — 히든 보스 21명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+biology_crispr-lab_hidden_teuwoteu,트워트,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,샤르팡티에의 길 — 세균과 면역,Biology,150,9,150,세균을 녹이는 것 관찰:패턴,40,5,,,,샤르팡티에의 길 — 세균과 면역 길에 숨은 히든 보스. 업적: ① 세균을 녹이는 것 관찰,
+biology_crispr-lab_hidden_derel,데렐,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,샤르팡티에의 길 — 세균과 면역,Biology,300,9,150,박테리오파지 명명:패턴; 파지 치료:패턴,40,5,,,,샤르팡티에의 길 — 세균과 면역 길에 숨은 히든 보스. 업적: ① 박테리오파지 명명 ② 파지 치료,
+biology_crispr-lab_hidden_ruria,루리아,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,샤르팡티에의 길 — 세균과 면역,Biology,150,9,150,돌연변이는 선택 전에 생김:패턴,40,5,,,,샤르팡티에의 길 — 세균과 면역 길에 숨은 히든 보스. 업적: ① 돌연변이는 선택 전에 생김,
+biology_crispr-lab_hidden_delbeurwikeu,델브뤼크,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,샤르팡티에의 길 — 세균과 면역,Biology,150,9,150,파지 유전학:패턴,40,5,,,,샤르팡티에의 길 — 세균과 면역 길에 숨은 히든 보스. 업적: ① 파지 유전학,
+biology_crispr-lab_hidden_redeobeogeu,레더버그,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,샤르팡티에의 길 — 세균과 면역,Biology,300,9,150,세균의 접합:패턴; 플라스미드:패턴,40,5,,,,샤르팡티에의 길 — 세균과 면역 길에 숨은 히든 보스. 업적: ① 세균의 접합 ② 플라스미드,
+biology_crispr-lab_hidden_eseuteoredeobeogeu,에스터 레더버그,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,샤르팡티에의 길 — 세균과 면역,Biology,300,9,150,복제 평판법:패턴; 람다 파지:패턴,40,5,,,,샤르팡티에의 길 — 세균과 면역 길에 숨은 히든 보스. 업적: ① 복제 평판법 ② 람다 파지,
+biology_crispr-lab_hidden_alreksandeopeulreming,알렉산더 플레밍,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,샤르팡티에의 길 — 세균과 면역,Biology,150,9,150,페니실린 발견:패턴,40,5,,,,샤르팡티에의 길 — 세균과 면역 길에 숨은 히든 보스. 업적: ① 페니실린 발견,
+biology_crispr-lab_hidden_mechinikopeu,메치니코프,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,샤르팡티에의 길 — 세균과 면역,Biology,150,9,150,식세포 작용:패턴,40,5,,,,샤르팡티에의 길 — 세균과 면역 길에 숨은 히든 보스. 업적: ① 식세포 작용,
+biology_crispr-lab_hidden_ereulrihi,에를리히,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,샤르팡티에의 길 — 세균과 면역,Biology,300,9,150,항체의 곁사슬설:패턴; 마법의 탄환:패턴,40,5,,,,샤르팡티에의 길 — 세균과 면역 길에 숨은 히든 보스. 업적: ① 항체의 곁사슬설 ② 마법의 탄환,
+biology_crispr-lab_hidden_neiseonseu,네이선스,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,다우드나의 길 — 유전자 다루기,Biology,150,9,150,제한 효소로 DNA 지도 작성:패턴,40,5,,,,다우드나의 길 — 유전자 다루기 길에 숨은 히든 보스. 업적: ① 제한 효소로 DNA 지도 작성,
+biology_crispr-lab_hidden_polbeogeu,폴 버그,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,다우드나의 길 — 유전자 다루기,Biology,300,9,150,최초의 재조합 DNA:패턴; 안전 논의(아실로마):패턴,40,5,,,,다우드나의 길 — 유전자 다루기 길에 숨은 히든 보스. 업적: ① 최초의 재조합 DNA ② 안전 논의(아실로마),
+biology_crispr-lab_hidden_temin,테민,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,다우드나의 길 — 유전자 다루기,Biology,150,9,150,역전사 효소 발견:패턴,40,5,,,,다우드나의 길 — 유전자 다루기 길에 숨은 히든 보스. 업적: ① 역전사 효소 발견,
+biology_crispr-lab_hidden_maikeulseumiseu,마이클 스미스,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,다우드나의 길 — 유전자 다루기,Biology,150,9,150,원하는 자리를 바꾸는 돌연변이법:패턴,40,5,,,,다우드나의 길 — 유전자 다루기 길에 숨은 히든 보스. 업적: ① 원하는 자리를 바꾸는 돌연변이법,
+biology_crispr-lab_hidden_meolriseu,멀리스,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,다우드나의 길 — 유전자 다루기,Biology,150,9,150,PCR 증폭:패턴,40,5,,,,다우드나의 길 — 유전자 다루기 길에 숨은 히든 보스. 업적: ① PCR 증폭,
+biology_crispr-lab_hidden_syupeman,슈페만,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,장펑의 길 — 세포 공학과 의학,Biology,300,9,150,배아의 형성체:패턴; 핵 이식 구상:패턴,40,5,,,,장펑의 길 — 세포 공학과 의학 길에 숨은 히든 보스. 업적: ① 배아의 형성체 ② 핵 이식 구상,
+biology_crispr-lab_hidden_beurikseu,브릭스,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,장펑의 길 — 세포 공학과 의학,Biology,150,9,150,개구리 핵 이식:패턴,40,5,,,,장펑의 길 — 세포 공학과 의학 길에 숨은 히든 보스. 업적: ① 개구리 핵 이식,
+biology_crispr-lab_hidden_king,킹,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,장펑의 길 — 세포 공학과 의학,Biology,150,9,150,핵 이식 기법:패턴,40,5,,,,장펑의 길 — 세포 공학과 의학 길에 숨은 히든 보스. 업적: ① 핵 이식 기법,
+biology_crispr-lab_hidden_koelreo,쾰러,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,장펑의 길 — 세포 공학과 의학,Biology,150,9,150,단일 클론 항체:패턴,40,5,,,,장펑의 길 — 세포 공학과 의학 길에 숨은 히든 보스. 업적: ① 단일 클론 항체,
+biology_crispr-lab_hidden_milseutein,밀스테인,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,장펑의 길 — 세포 공학과 의학,Biology,150,9,150,융합 세포로 항체 생산:패턴,40,5,,,,장펑의 길 — 세포 공학과 의학 길에 숨은 히든 보스. 업적: ① 융합 세포로 항체 생산,
+biology_crispr-lab_hidden_seumisiseu,스미시스,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,장펑의 길 — 세포 공학과 의학,Biology,150,9,150,표적 유전자 바꿔 넣기:패턴,40,5,,,,장펑의 길 — 세포 공학과 의학 길에 숨은 히든 보스. 업적: ① 표적 유전자 바꿔 넣기,
+biology_crispr-lab_hidden_aenmaekeulraereon,앤 매클래런,Biology,헬릭스 제국,CRISPR 편집 연구소,Landmark,Hidden,히든 인물,Solo,장펑의 길 — 세포 공학과 의학,Biology,150,9,150,배아 조작과 체외 배양:패턴,40,5,,,,장펑의 길 — 세포 공학과 의학 길에 숨은 히든 보스. 업적: ① 배아 조작과 체외 배양,
 
 # ===== EarthSci (지구과학 — 테라 노바) =====
 # 국가: 천문 부족 / 해양 부족 / 대기 부족 / 지질 부족
@@ -283,6 +679,29 @@ earthsci_tornado-plains_boss_hadley,해들리,EarthSci,대기 부족,토네이�
 earthsci_tornado-plains_boss_ferrel,페렐,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Boss,,Solo,,EarthSci,,,,,,,,,,BossDef(07_보스전.md·페렐.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Ferrel
 earthsci_tornado-plains_boss_rossby,로스비,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Boss,,Solo,,EarthSci,,,,,,,,,,BossDef(07_보스전.md·로스비.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Rossby
 
+# 토네이도 정령의 영혼 평원 — 히든 보스 21명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+earthsci_tornado-plains_hidden_torichelri,토리첼리,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,해들리의 길 — 관측과 순환,EarthSci,300,9,150,기압계:패턴; 바람은 공기 무게 차이:패턴,40,5,,,,해들리의 길 — 관측과 순환 길에 숨은 히든 보스. 업적: ① 기압계 ② 바람은 공기 무게 차이,
+earthsci_tornado-plains_hidden_paseukal,파스칼,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,해들리의 길 — 관측과 순환,EarthSci,150,9,150,높이에 따른 기압:패턴,40,5,,,,해들리의 길 — 관측과 순환 길에 숨은 히든 보스. 업적: ① 높이에 따른 기압,
+earthsci_tornado-plains_hidden_haelri,핼리,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,해들리의 길 — 관측과 순환,EarthSci,300,9,150,무역풍 지도:패턴; 태양열과 바람:패턴,40,5,,,,해들리의 길 — 관측과 순환 길에 숨은 히든 보스. 업적: ① 무역풍 지도 ② 태양열과 바람,
+earthsci_tornado-plains_hidden_dolteon,돌턴,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,해들리의 길 — 관측과 순환,EarthSci,300,9,150,수증기와 이슬점:패턴; 기상 일지:패턴,40,5,,,,해들리의 길 — 관측과 순환 길에 숨은 히든 보스. 업적: ① 수증기와 이슬점 ② 기상 일지,
+earthsci_tornado-plains_hidden_daenieol,대니얼,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,해들리의 길 — 관측과 순환,EarthSci,150,9,150,이슬점 습도계:패턴,40,5,,,,해들리의 길 — 관측과 순환 길에 숨은 히든 보스. 업적: ① 이슬점 습도계,
+earthsci_tornado-plains_hidden_hawodeu,하워드,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,해들리의 길 — 관측과 순환,EarthSci,150,9,150,구름의 분류:패턴,40,5,,,,해들리의 길 — 관측과 순환 길에 숨은 히든 보스. 업적: ① 구름의 분류,
+earthsci_tornado-plains_hidden_bopeoteu,보퍼트,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,해들리의 길 — 관측과 순환,EarthSci,150,9,150,바람 세기 등급:패턴,40,5,,,,해들리의 길 — 관측과 순환 길에 숨은 히든 보스. 업적: ① 바람 세기 등급,
+earthsci_tornado-plains_hidden_koriolri,코리올리,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,페렐의 길 — 전향력과 대기 흐름,EarthSci,150,9,150,회전하는 좌표의 힘:패턴,40,5,,,,페렐의 길 — 전향력과 대기 흐름 길에 숨은 히든 보스. 업적: ① 회전하는 좌표의 힘,
+earthsci_tornado-plains_hidden_bawiseubalrot,바위스 발롯,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,페렐의 길 — 전향력과 대기 흐름,EarthSci,150,9,150,바람과 저기압의 위치 법칙:패턴,40,5,,,,페렐의 길 — 전향력과 대기 흐름 길에 숨은 히든 보스. 업적: ① 바람과 저기압의 위치 법칙,
+earthsci_tornado-plains_hidden_eseupi,에스피,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,페렐의 길 — 전향력과 대기 흐름,EarthSci,150,9,150,상승 기류와 구름 응결:패턴,40,5,,,,페렐의 길 — 전향력과 대기 흐름 길에 숨은 히든 보스. 업적: ① 상승 기류와 구름 응결,
+earthsci_tornado-plains_hidden_rumiseu,루미스,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,페렐의 길 — 전향력과 대기 흐름,EarthSci,150,9,150,종관 일기도:패턴,40,5,,,,페렐의 길 — 전향력과 대기 흐름 길에 숨은 히든 보스. 업적: ① 종관 일기도,
+earthsci_tornado-plains_hidden_marioteu,마리오트,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,페렐의 길 — 전향력과 대기 흐름,EarthSci,150,9,150,기압과 높이의 관계:패턴,40,5,,,,페렐의 길 — 전향력과 대기 흐름 길에 숨은 히든 보스. 업적: ① 기압과 높이의 관계,
+earthsci_tornado-plains_hidden_picheuroi,피츠로이,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,페렐의 길 — 전향력과 대기 흐름,EarthSci,150,9,150,일기 예보와 폭풍 경보:패턴,40,5,,,,페렐의 길 — 전향력과 대기 흐름 길에 숨은 히든 보스. 업적: ① 일기 예보와 폭풍 경보,
+earthsci_tornado-plains_hidden_bilhelreumbiereukeuneseu,빌헬름 비에르크네스,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,로스비의 길 — 파동과 현대 기상,EarthSci,150,9,150,대기 운동 방정식 예보:패턴,40,5,,,,로스비의 길 — 파동과 현대 기상 길에 숨은 히든 보스. 업적: ① 대기 운동 방정식 예보,
+earthsci_tornado-plains_hidden_yakobeubiereukeuneseu,야코브 비에르크네스,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,로스비의 길 — 파동과 현대 기상,EarthSci,300,9,150,온대 저기압과 전선:패턴; 엘니뇨 순환:패턴,40,5,,,,로스비의 길 — 파동과 현대 기상 길에 숨은 히든 보스. 업적: ① 온대 저기압과 전선 ② 엘니뇨 순환,
+earthsci_tornado-plains_hidden_berieron,베리에론,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,로스비의 길 — 파동과 현대 기상,EarthSci,150,9,150,빙정에 의한 강수:패턴,40,5,,,,로스비의 길 — 파동과 현대 기상 길에 숨은 히든 보스. 업적: ① 빙정에 의한 강수,
+earthsci_tornado-plains_hidden_richeodeuseun,리처드슨,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,로스비의 길 — 파동과 현대 기상,EarthSci,150,9,150,손계산 수치 예보:패턴,40,5,,,,로스비의 길 — 파동과 현대 기상 길에 숨은 히든 보스. 업적: ① 손계산 수치 예보,
+earthsci_tornado-plains_hidden_oisiwasaburo,오이시 와사부로,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,로스비의 길 — 파동과 현대 기상,EarthSci,150,9,150,제트 기류 관측:패턴,40,5,,,,로스비의 길 — 파동과 현대 기상 길에 숨은 히든 보스. 업적: ① 제트 기류 관측,
+earthsci_tornado-plains_hidden_chani,차니,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,로스비의 길 — 파동과 현대 기상,EarthSci,150,9,150,수치 예보의 실현:패턴,40,5,,,,로스비의 길 — 파동과 현대 기상 길에 숨은 히든 보스. 업적: ① 수치 예보의 실현,
+earthsci_tornado-plains_hidden_rorenjeu,로렌즈,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,로스비의 길 — 파동과 현대 기상,EarthSci,150,9,150,혼돈과 초기값 민감성:패턴,40,5,,,,로스비의 길 — 파동과 현대 기상 길에 숨은 히든 보스. 업적: ① 혼돈과 초기값 민감성,
+earthsci_tornado-plains_hidden_milrankobichi,밀란코비치,EarthSci,대기 부족,토네이도 정령의 영혼 평원,Landmark,Hidden,히든 인물,Solo,로스비의 길 — 파동과 현대 기상,EarthSci,150,9,150,궤도 변화와 기후 주기:패턴,40,5,,,,로스비의 길 — 파동과 현대 기상 길에 숨은 히든 보스. 업적: ① 궤도 변화와 기후 주기,
+
 # 판게아 유적(4부족 중앙 허브): 구역 공통 잡몹 2종(살아있는 지질/광물) + 구역별 전용 3종(중간보스 미니어 버전)
 earthsci_pangea-ruins_normal_rock-shard,암석파편,EarthSci,판게아 유적,판게아 유적,Landmark,Normal,광물형,Swarm,지상·균열,EarthSci,70,5,40,암석돌진:근접,10,1,,,,균열 암석 거인이 떨굴 때 함께 떨어진 파편이 생명력을 얻어 기어다니는 작은 암석 생명체. 판게아 유적 전역에 출몰.,
 earthsci_pangea-ruins_normal_salt-crystal,염분결정,EarthSci,판게아 유적,판게아 유적,Landmark,Normal,광물형,Swarm,해저·균열,EarthSci,65,4,40,결정파열:원거리,10,1,,,,대서양 염분 성분이 결정화된 덩어리. 물살 속에 느리게 떠다니다가 응결을 터뜨려 공격한다.,
@@ -295,6 +714,31 @@ earthsci_pangea-ruins_miniboss_twin-magnetite,쌍둥자철석,EarthSci,판게아
 earthsci_pangea-ruins_boss_wegener,베게너,EarthSci,판게아 유적,판게아 유적,Landmark,Boss,,Solo,,EarthSci,,,,,,,,,,BossDef(07_보스전.md·베게너.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Wegener
 earthsci_pangea-ruins_boss_holmes,홈스,EarthSci,판게아 유적,판게아 유적,Landmark,Boss,,Solo,,EarthSci,,,,,,,,,,BossDef(07_보스전.md·홈스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Holmes
 earthsci_pangea-ruins_boss_hess,헤스,EarthSci,판게아 유적,판게아 유적,Landmark,Boss,,Solo,,EarthSci,,,,,,,,,,BossDef(07_보스전.md·헤스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hess
+
+# 판게아 유적 — 히든 보스 23명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+earthsci_pangea-ruins_hidden_oreutelriuseu,오르텔리우스,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,베게너의 길 — 대륙 이동,EarthSci,150,9,150,해안선이 맞물림을 지적:패턴,40,5,,,,베게너의 길 — 대륙 이동 길에 숨은 히든 보스. 업적: ① 해안선이 맞물림을 지적,
+earthsci_pangea-ruins_hidden_jwiseu,쥐스,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,베게너의 길 — 대륙 이동,EarthSci,300,9,150,곤드와나:패턴; 테티스 바다:패턴,40,5,,,,베게너의 길 — 대륙 이동 길에 숨은 히든 보스. 업적: ① 곤드와나 ② 테티스 바다,
+earthsci_pangea-ruins_hidden_seunaideopelregeurini,스나이더 펠레그리니,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,베게너의 길 — 대륙 이동,EarthSci,150,9,150,대륙 분리 지도:패턴,40,5,,,,베게너의 길 — 대륙 이동 길에 숨은 히든 보스. 업적: ① 대륙 분리 지도,
+earthsci_pangea-ruins_hidden_teilreo,테일러,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,베게너의 길 — 대륙 이동,EarthSci,150,9,150,대륙 이동과 산맥:패턴,40,5,,,,베게너의 길 — 대륙 이동 길에 숨은 히든 보스. 업적: ① 대륙 이동과 산맥,
+earthsci_pangea-ruins_hidden_dwitua,뒤 투아,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,베게너의 길 — 대륙 이동,EarthSci,150,9,150,두 초대륙과 암석 대비:패턴,40,5,,,,베게너의 길 — 대륙 이동 길에 숨은 히든 보스. 업적: ① 두 초대륙과 암석 대비,
+earthsci_pangea-ruins_hidden_areugang,아르강,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,베게너의 길 — 대륙 이동,EarthSci,150,9,150,충돌 산맥의 구조:패턴,40,5,,,,베게너의 길 — 대륙 이동 길에 숨은 히든 보스. 업적: ① 충돌 산맥의 구조,
+earthsci_pangea-ruins_hidden_kelbin,켈빈,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,홈스의 길 — 지구 내부와 연대,EarthSci,150,9,150,식는 지구로 본 나이:패턴,40,5,,,,홈스의 길 — 지구 내부와 연대 길에 숨은 히든 보스. 업적: ① 식는 지구로 본 나이,
+earthsci_pangea-ruins_hidden_reodeopeodeu,러더퍼드,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,홈스의 길 — 지구 내부와 연대,EarthSci,150,9,150,방사성 연대 측정 제안:패턴,40,5,,,,홈스의 길 — 지구 내부와 연대 길에 숨은 히든 보스. 업적: ① 방사성 연대 측정 제안,
+earthsci_pangea-ruins_hidden_bolteuudeu,볼트우드,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,홈스의 길 — 지구 내부와 연대,EarthSci,150,9,150,우라늄과 납으로 연대 측정:패턴,40,5,,,,홈스의 길 — 지구 내부와 연대 길에 숨은 히든 보스. 업적: ① 우라늄과 납으로 연대 측정,
+earthsci_pangea-ruins_hidden_paeteoseun,패터슨,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,홈스의 길 — 지구 내부와 연대,EarthSci,150,9,150,지구 나이 45억 년:패턴,40,5,,,,홈스의 길 — 지구 내부와 연대 길에 숨은 히든 보스. 업적: ① 지구 나이 45억 년,
+earthsci_pangea-ruins_hidden_oldeom,올덤,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,홈스의 길 — 지구 내부와 연대,EarthSci,150,9,150,지진파로 핵의 존재:패턴,40,5,,,,홈스의 길 — 지구 내부와 연대 길에 숨은 히든 보스. 업적: ① 지진파로 핵의 존재,
+earthsci_pangea-ruins_hidden_mohorobichichi,모호로비치치,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,홈스의 길 — 지구 내부와 연대,EarthSci,150,9,150,지각과 맨틀의 경계:패턴,40,5,,,,홈스의 길 — 지구 내부와 연대 길에 숨은 히든 보스. 업적: ① 지각과 맨틀의 경계,
+earthsci_pangea-ruins_hidden_gutenbereukeu,구텐베르크,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,홈스의 길 — 지구 내부와 연대,EarthSci,150,9,150,핵의 깊이:패턴,40,5,,,,홈스의 길 — 지구 내부와 연대 길에 숨은 히든 보스. 업적: ① 핵의 깊이,
+earthsci_pangea-ruins_hidden_ingereman,잉에 레만,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,홈스의 길 — 지구 내부와 연대,EarthSci,150,9,150,내핵 발견:패턴,40,5,,,,홈스의 길 — 지구 내부와 연대 길에 숨은 히든 보스. 업적: ① 내핵 발견,
+earthsci_pangea-ruins_hidden_yuing,유잉,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,헤스의 길 — 해저 확장,EarthSci,300,9,150,해저 지진 탐사:패턴; 해령 조사:패턴,40,5,,,,헤스의 길 — 해저 확장 길에 숨은 히든 보스. 업적: ① 해저 지진 탐사 ② 해령 조사,
+earthsci_pangea-ruins_hidden_maritapeu,마리 타프,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,헤스의 길 — 해저 확장,EarthSci,300,9,150,해저 지도:패턴; 중앙 열곡 발견:패턴,40,5,,,,헤스의 길 — 해저 확장 길에 숨은 히든 보스. 업적: ① 해저 지도 ② 중앙 열곡 발견,
+earthsci_pangea-ruins_hidden_hijen,히젠,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,헤스의 길 — 해저 확장,EarthSci,150,9,150,해저 지형과 지진 분포:패턴,40,5,,,,헤스의 길 — 해저 확장 길에 숨은 히든 보스. 업적: ① 해저 지형과 지진 분포,
+earthsci_pangea-ruins_hidden_matuyama,마투야마,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,헤스의 길 — 해저 확장,EarthSci,150,9,150,지자기 역전 발견:패턴,40,5,,,,헤스의 길 — 해저 확장 길에 숨은 히든 보스. 업적: ① 지자기 역전 발견,
+earthsci_pangea-ruins_hidden_beurwieng,브뤼엥,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,헤스의 길 — 해저 확장,EarthSci,150,9,150,거꾸로 자화된 암석:패턴,40,5,,,,헤스의 길 — 해저 확장 길에 숨은 히든 보스. 업적: ① 거꾸로 자화된 암석,
+earthsci_pangea-ruins_hidden_bain,바인,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,헤스의 길 — 해저 확장,EarthSci,300,9,150,지자기 역전이 새겨진 해저 줄무늬:패턴; 벌어지는 속도 읽기:패턴,40,5,,,,헤스의 길 — 해저 확장 길에 숨은 히든 보스. 업적: ① 지자기 역전이 새겨진 해저 줄무늬 ② 벌어지는 속도 읽기,
+earthsci_pangea-ruins_hidden_maesyuseu,매슈스,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,헤스의 길 — 해저 확장,EarthSci,300,9,150,해저 자기 줄무늬 해석:패턴; 해령 탐사:패턴,40,5,,,,헤스의 길 — 해저 확장 길에 숨은 히든 보스. 업적: ① 해저 자기 줄무늬 해석 ② 해령 탐사,
+earthsci_pangea-ruins_hidden_wilseun,윌슨,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,헤스의 길 — 해저 확장,EarthSci,450,9,150,변환 단층:패턴; 열점:패턴; 해양의 일생:패턴,40,5,,,,헤스의 길 — 해저 확장 길에 숨은 히든 보스. 업적: ① 변환 단층 ② 열점 ③ 해양의 일생,
+earthsci_pangea-ruins_hidden_beniopeu,베니오프,EarthSci,판게아 유적,판게아 유적,Landmark,Hidden,히든 인물,Solo,헤스의 길 — 해저 확장,EarthSci,150,9,150,깊은 지진이 늘어선 기울어진 면:패턴,40,5,,,,헤스의 길 — 해저 확장 길에 숨은 히든 보스. 업적: ① 깊은 지진이 늘어선 기울어진 면,
 
 # 거대 천문대 피라미드(천문 부족): 등반부 공통 잡몹 2종(별자리 수호자 정령 계열) + 계단별 전용 3종(중간보스 미니어 버전)
 earthsci_pyramid-observatory_normal_star-swarm-spirit,별무리정령,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Normal,정령,Swarm,공중,EarthSci,70,5,40,빛산탄:원거리,10,1,,,,밤하늘을 떠도는 작은 빛 입자들이 모여 이룬 정령. 반투명한 별무리 형태로 공중을 떠다니다가 빛을 협사해 공격한다.,
@@ -309,6 +753,31 @@ earthsci_pyramid-observatory_boss_copernicus,코페르니쿠스,EarthSci,천문 
 earthsci_pyramid-observatory_boss_galileo,갈릴레이,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Boss,,Solo,,EarthSci,,,,,,,,,,BossDef(07_보스전.md·갈릴레이.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Galileo
 earthsci_pyramid-observatory_boss_kepler,케플러,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Boss,,Solo,,EarthSci,,,,,,,,,,BossDef(07_보스전.md·케플러.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Kepler
 
+# 거대 천문대 피라미드 — 히든 보스 23명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+earthsci_pyramid-observatory_hidden_ariseutareukoseu,아리스타르코스,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,코페르니쿠스의 길 — 태양 중심설 이전,EarthSci,300,9,150,태양 중심 가설:패턴; 거리 비 측정:패턴,40,5,,,,코페르니쿠스의 길 — 태양 중심설 이전 길에 숨은 히든 보스. 업적: ① 태양 중심 가설 ② 거리 비 측정,
+earthsci_pyramid-observatory_hidden_eratoseuteneseu,에라토스테네스,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,코페르니쿠스의 길 — 태양 중심설 이전,EarthSci,150,9,150,지구 둘레 측정:패턴,40,5,,,,코페르니쿠스의 길 — 태양 중심설 이전 길에 숨은 히든 보스. 업적: ① 지구 둘레 측정,
+earthsci_pyramid-observatory_hidden_hipareukoseu,히파르코스,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,코페르니쿠스의 길 — 태양 중심설 이전,EarthSci,300,9,150,별의 등급:패턴; 세차 운동:패턴,40,5,,,,코페르니쿠스의 길 — 태양 중심설 이전 길에 숨은 히든 보스. 업적: ① 별의 등급 ② 세차 운동,
+earthsci_pyramid-observatory_hidden_peutolremaioseu,프톨레마이오스,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,코페르니쿠스의 길 — 태양 중심설 이전,EarthSci,150,9,150,주전원 모형:패턴,40,5,,,,코페르니쿠스의 길 — 태양 중심설 이전 길에 숨은 히든 보스. 업적: ① 주전원 모형,
+earthsci_pyramid-observatory_hidden_albatani,알바타니,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,코페르니쿠스의 길 — 태양 중심설 이전,EarthSci,150,9,150,태양년의 정밀 측정:패턴,40,5,,,,코페르니쿠스의 길 — 태양 중심설 이전 길에 숨은 히든 보스. 업적: ① 태양년의 정밀 측정,
+earthsci_pyramid-observatory_hidden_ibeunalhaisam,이븐 알하이삼,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,코페르니쿠스의 길 — 태양 중심설 이전,EarthSci,150,9,150,빛과 시각의 실험:패턴,40,5,,,,코페르니쿠스의 길 — 태양 중심설 이전 길에 숨은 히든 보스. 업적: ① 빛과 시각의 실험,
+earthsci_pyramid-observatory_hidden_twikobeurahe,튀코 브라헤,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,갈릴레이의 길 — 관측 혁명,EarthSci,300,9,150,육안 정밀 관측:패턴; 새 별:패턴,40,5,,,,갈릴레이의 길 — 관측 혁명 길에 숨은 히든 보스. 업적: ① 육안 정밀 관측 ② 새 별,
+earthsci_pyramid-observatory_hidden_mariuseu,마리우스,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,갈릴레이의 길 — 관측 혁명,EarthSci,150,9,150,목성 위성 독립 관측:패턴,40,5,,,,갈릴레이의 길 — 관측 혁명 길에 숨은 히든 보스. 업적: ① 목성 위성 독립 관측,
+earthsci_pyramid-observatory_hidden_haerieot,해리엇,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,갈릴레이의 길 — 관측 혁명,EarthSci,150,9,150,달 지도와 흑점:패턴,40,5,,,,갈릴레이의 길 — 관측 혁명 길에 숨은 히든 보스. 업적: ① 달 지도와 흑점,
+earthsci_pyramid-observatory_hidden_kasini,카시니,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,갈릴레이의 길 — 관측 혁명,EarthSci,150,9,150,토성 고리의 틈:패턴,40,5,,,,갈릴레이의 길 — 관측 혁명 길에 숨은 히든 보스. 업적: ① 토성 고리의 틈,
+earthsci_pyramid-observatory_hidden_hawiheonseu,하위헌스,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,갈릴레이의 길 — 관측 혁명,EarthSci,300,9,150,토성 고리의 정체:패턴; 타이탄:패턴,40,5,,,,갈릴레이의 길 — 관측 혁명 길에 숨은 히든 보스. 업적: ① 토성 고리의 정체 ② 타이탄,
+earthsci_pyramid-observatory_hidden_nyuteon,뉴턴,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,갈릴레이의 길 — 관측 혁명,EarthSci,300,9,150,반사 망원경:패턴; 조석과 중력:패턴,40,5,,,,갈릴레이의 길 — 관측 혁명 길에 숨은 히든 보스. 업적: ① 반사 망원경 ② 조석과 중력,
+earthsci_pyramid-observatory_hidden_haelri,핼리,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,케플러의 길 — 태양계와 그 너머,EarthSci,150,9,150,혜성의 주기 예측:패턴,40,5,,,,케플러의 길 — 태양계와 그 너머 길에 숨은 히든 보스. 업적: ① 혜성의 주기 예측,
+earthsci_pyramid-observatory_hidden_wilrieomheosyeol,윌리엄 허셜,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,케플러의 길 — 태양계와 그 너머,EarthSci,300,9,150,천왕성 발견:패턴; 은하 모양:패턴,40,5,,,,케플러의 길 — 태양계와 그 너머 길에 숨은 히든 보스. 업적: ① 천왕성 발견 ② 은하 모양,
+earthsci_pyramid-observatory_hidden_kaerolrainheosyeol,캐롤라인 허셜,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,케플러의 길 — 태양계와 그 너머,EarthSci,150,9,150,혜성 발견과 성운 목록:패턴,40,5,,,,케플러의 길 — 태양계와 그 너머 길에 숨은 히든 보스. 업적: ① 혜성 발견과 성운 목록,
+earthsci_pyramid-observatory_hidden_besel,베셀,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,케플러의 길 — 태양계와 그 너머,EarthSci,150,9,150,연주 시차로 별까지 거리:패턴,40,5,,,,케플러의 길 — 태양계와 그 너머 길에 숨은 히든 보스. 업적: ① 연주 시차로 별까지 거리,
+earthsci_pyramid-observatory_hidden_reuberie,르베리에,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,케플러의 길 — 태양계와 그 너머,EarthSci,150,9,150,해왕성 위치 예측:패턴,40,5,,,,케플러의 길 — 태양계와 그 너머 길에 숨은 히든 보스. 업적: ① 해왕성 위치 예측,
+earthsci_pyramid-observatory_hidden_galre,갈레,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,케플러의 길 — 태양계와 그 너머,EarthSci,150,9,150,해왕성 확인 관측:패턴,40,5,,,,케플러의 길 — 태양계와 그 너머 길에 숨은 히든 보스. 업적: ① 해왕성 확인 관측,
+earthsci_pyramid-observatory_hidden_ribiteu,리비트,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,케플러의 길 — 태양계와 그 너머,EarthSci,150,9,150,변광성 주기와 밝기 관계:패턴,40,5,,,,케플러의 길 — 태양계와 그 너머 길에 숨은 히든 보스. 업적: ① 변광성 주기와 밝기 관계,
+earthsci_pyramid-observatory_hidden_syaepeulri,섀플리,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,케플러의 길 — 태양계와 그 너머,EarthSci,150,9,150,은하계 크기와 태양의 위치:패턴,40,5,,,,케플러의 길 — 태양계와 그 너머 길에 숨은 히든 보스. 업적: ① 은하계 크기와 태양의 위치,
+earthsci_pyramid-observatory_hidden_hereucheuseupeurung,헤르츠스프룽,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,케플러의 길 — 태양계와 그 너머,EarthSci,150,9,150,별의 색과 밝기 도표:패턴,40,5,,,,케플러의 길 — 태양계와 그 너머 길에 숨은 히든 보스. 업적: ① 별의 색과 밝기 도표,
+earthsci_pyramid-observatory_hidden_reosel,러셀,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,케플러의 길 — 태양계와 그 너머,EarthSci,150,9,150,별의 진화 도표 해석:패턴,40,5,,,,케플러의 길 — 태양계와 그 너머 길에 숨은 히든 보스. 업적: ① 별의 진화 도표 해석,
+earthsci_pyramid-observatory_hidden_heobeul,허블,EarthSci,천문 부족,거대 천문대 피라미드,Landmark,Hidden,히든 인물,Solo,케플러의 길 — 태양계와 그 너머,EarthSci,150,9,150,은하의 후퇴:패턴,40,5,,,,케플러의 길 — 태양계와 그 너머 길에 숨은 히든 보스. 업적: ① 은하의 후퇴,
+
 # 세계 해류 신전(해양 부족): 갈래 공통 잡몹 2종(해류 기운을 받은 해양 생물) + 갈래별 전용 3종(중간보스 미니어 버전)
 earthsci_ocean-current-temple_normal_current-anchovy-swarm,조류멸치떼,EarthSci,해양 부족,세계 해류 신전,Landmark,Normal,해양생물,Swarm,수중,EarthSci,70,5,40,멸치돌진:원거리,10,1,,,,해류에 떠밀려 다니며 무리 지어 돌진하는 멸치 떼. 해류의 기운을 받아 대열째로 방향을 바꾸며 공격한다.,
 earthsci_ocean-current-temple_normal_coral-crab,산호갑각류,EarthSci,해양 부족,세계 해류 신전,Landmark,Normal,해양생물,Swarm,지상·해저,EarthSci,65,4,40,집게치기:근접,10,1,,,,해류의 기운이 석회화되어 갑각류의 몸에 산호처럼 스며든 형태. 신전 바닥을 기어다니며 집게로 공격한다.,
@@ -322,6 +791,25 @@ earthsci_ocean-current-temple_boss_nansen,난센,EarthSci,해양 부족,세계 �
 earthsci_ocean-current-temple_boss_ekman,에크만,EarthSci,해양 부족,세계 해류 신전,Landmark,Boss,,Solo,,EarthSci,,,,,,,,,,BossDef(07_보스전.md·에크만.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Ekman
 earthsci_ocean-current-temple_boss_stommel,스토멜,EarthSci,해양 부족,세계 해류 신전,Landmark,Boss,,Solo,,EarthSci,,,,,,,,,,BossDef(07_보스전.md·스토멜.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Stommel
 
+# 세계 해류 신전 — 히든 보스 17명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+earthsci_ocean-current-temple_hidden_benjeominpeuraengkeulrin,벤저민 프랭클린,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,난센의 길 — 해양 탐사,EarthSci,150,9,150,멕시코 만류 지도:패턴,40,5,,,,난센의 길 — 해양 탐사 길에 숨은 히든 보스. 업적: ① 멕시코 만류 지도,
+earthsci_ocean-current-temple_hidden_mori,모리,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,난센의 길 — 해양 탐사,EarthSci,150,9,150,해류·풍향 해도:패턴,40,5,,,,난센의 길 — 해양 탐사 길에 숨은 히든 보스. 업적: ① 해류·풍향 해도,
+earthsci_ocean-current-temple_hidden_pobeuseu,포브스,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,난센의 길 — 해양 탐사,EarthSci,150,9,150,깊이에 따른 생물대:패턴,40,5,,,,난센의 길 — 해양 탐사 길에 숨은 히든 보스. 업적: ① 깊이에 따른 생물대,
+earthsci_ocean-current-temple_hidden_waibiltomseun,와이빌 톰슨,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,난센의 길 — 해양 탐사,EarthSci,150,9,150,챌린저호 탐사:패턴,40,5,,,,난센의 길 — 해양 탐사 길에 숨은 히든 보스. 업적: ① 챌린저호 탐사,
+earthsci_ocean-current-temple_hidden_albereu1semonako,알베르 1세(모나코),EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,난센의 길 — 해양 탐사,EarthSci,150,9,150,해양 조사 항해와 표류병:패턴,40,5,,,,난센의 길 — 해양 탐사 길에 숨은 히든 보스. 업적: ① 해양 조사 항해와 표류병,
+earthsci_ocean-current-temple_hidden_amunsen,아문센,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,난센의 길 — 해양 탐사,EarthSci,150,9,150,극지 항해와 관측:패턴,40,5,,,,난센의 길 — 해양 탐사 길에 숨은 히든 보스. 업적: ① 극지 항해와 관측,
+earthsci_ocean-current-temple_hidden_diteumareu,디트마르,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,에크만의 길 — 해류의 힘,EarthSci,150,9,150,챌린저호 시료로 바닷물 주요 성분비 일정 확인:패턴,40,5,,,,에크만의 길 — 해류의 힘 길에 숨은 히든 보스. 업적: ① 챌린저호 시료로 바닷물 주요 성분비 일정 확인,
+earthsci_ocean-current-temple_hidden_keunusen,크누센,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,에크만의 길 — 해류의 힘,EarthSci,150,9,150,염분·밀도 표와 채수기:패턴,40,5,,,,에크만의 길 — 해류의 힘 길에 숨은 히든 보스. 업적: ① 염분·밀도 표와 채수기,
+earthsci_ocean-current-temple_hidden_sandeuseuteuroem,산드스트룀,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,에크만의 길 — 해류의 힘,EarthSci,150,9,150,열로 도는 순환의 조건:패턴,40,5,,,,에크만의 길 — 해류의 힘 길에 숨은 히든 보스. 업적: ① 열로 도는 순환의 조건,
+earthsci_ocean-current-temple_hidden_helranhansen,헬란 한센,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,에크만의 길 — 해류의 힘,EarthSci,150,9,150,바다의 역학 계산법:패턴,40,5,,,,에크만의 길 — 해류의 힘 길에 숨은 히든 보스. 업적: ① 바다의 역학 계산법,
+earthsci_ocean-current-temple_hidden_seubereudeurupeu,스베르드루프,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,에크만의 길 — 해류의 힘,EarthSci,300,9,150,바람과 해양 수송량:패턴; 파랑 예보:패턴,40,5,,,,에크만의 길 — 해류의 힘 길에 숨은 히든 보스. 업적: ① 바람과 해양 수송량 ② 파랑 예보,
+earthsci_ocean-current-temple_hidden_mungkeu,뭉크,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,에크만의 길 — 해류의 힘,EarthSci,300,9,150,바람이 만드는 대양 순환:패턴; 조석:패턴,40,5,,,,에크만의 길 — 해류의 힘 길에 숨은 히든 보스. 업적: ① 바람이 만드는 대양 순환 ② 조석,
+earthsci_ocean-current-temple_hidden_bwiseuteu,뷔스트,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,스토멜의 길 — 순환과 기후,EarthSci,150,9,150,대서양 심층수의 층:패턴,40,5,,,,스토멜의 길 — 순환과 기후 길에 숨은 히든 보스. 업적: ① 대서양 심층수의 층,
+earthsci_ocean-current-temple_hidden_depanteu,데판트,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,스토멜의 길 — 순환과 기후,EarthSci,150,9,150,조석과 해양 역학:패턴,40,5,,,,스토멜의 길 — 순환과 기후 길에 숨은 히든 보스. 업적: ① 조석과 해양 역학,
+earthsci_ocean-current-temple_hidden_beuroekeo,브뢰커,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,스토멜의 길 — 순환과 기후,EarthSci,150,9,150,전 지구 해양 컨베이어:패턴,40,5,,,,스토멜의 길 — 순환과 기후 길에 숨은 히든 보스. 업적: ① 전 지구 해양 컨베이어,
+earthsci_ocean-current-temple_hidden_wokeo,워커,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,스토멜의 길 — 순환과 기후,EarthSci,150,9,150,남방 진동:패턴,40,5,,,,스토멜의 길 — 순환과 기후 길에 숨은 히든 보스. 업적: ① 남방 진동,
+earthsci_ocean-current-temple_hidden_wilrieombibeu,윌리엄 비브,EarthSci,해양 부족,세계 해류 신전,Landmark,Hidden,히든 인물,Solo,스토멜의 길 — 순환과 기후,EarthSci,150,9,150,심해 잠수 관찰:패턴,40,5,,,,스토멜의 길 — 순환과 기후 길에 숨은 히든 보스. 업적: ① 심해 잠수 관찰,
+
 # 판구조 산맥 신전(지질 부족): 갱도 공통 잡몹 2종(되살아난 화석) + 갱도별 전용 3종(중간보스 미니어 버전)
 earthsci_tectonic-mountain-temple_normal_fossil-trilobite,화석삼엽류,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Normal,화석생물,Swarm,지상,EarthSci,70,5,40,집게협공:근접,10,1,,,,옛적에 갇힌 삼엽류가 지진의 기운으로 다시 움직이기 시작한 화석 생물. 갱도 바닥을 기어다니며 집게로 공격한다.,
 earthsci_tectonic-mountain-temple_normal_fossil-pterosaur,화석익룡류,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Normal,화석생물,Swarm,공중,EarthSci,65,4,40,빛가루낙하:원거리,10,1,,,,화석화된 익룡이 되살아나 갱도 천장을 날아다니는 화석 생물. 날갯짓으로 발광 광물 가루를 떨어뜨려 공격한다.,
@@ -334,6 +822,27 @@ earthsci_tectonic-mountain-temple_miniboss_impact-fossil-plant,체감 화석초,
 earthsci_tectonic-mountain-temple_boss_hutton,허턴,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Boss,,Solo,,EarthSci,,,,,,,,,,BossDef(07_보스전.md·허턴.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hutton
 earthsci_tectonic-mountain-temple_boss_richter,리히터,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Boss,,Solo,,EarthSci,,,,,,,,,,BossDef(07_보스전.md·리히터.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Richter
 earthsci_tectonic-mountain-temple_boss_mercalli,메르칼리,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Boss,,Solo,,EarthSci,,,,,,,,,,BossDef(07_보스전.md·메르칼리.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Mercalli
+
+# 판구조 산맥 신전 — 히든 보스 19명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+earthsci_tectonic-mountain-temple_hidden_seuteno,스테노,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,허턴의 길 — 암석과 지층,EarthSci,150,9,150,지층 누중의 법칙:패턴,40,5,,,,허턴의 길 — 암석과 지층 길에 숨은 히든 보스. 업적: ① 지층 누중의 법칙,
+earthsci_tectonic-mountain-temple_hidden_wilrieomseumiseu,윌리엄 스미스,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,허턴의 길 — 암석과 지층,EarthSci,300,9,150,화석으로 지층 대비:패턴; 지질도:패턴,40,5,,,,허턴의 길 — 암석과 지층 길에 숨은 히든 보스. 업적: ① 화석으로 지층 대비 ② 지질도,
+earthsci_tectonic-mountain-temple_hidden_bereuneo,베르너,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,허턴의 길 — 암석과 지층,EarthSci,150,9,150,수성설과 광물 분류:패턴,40,5,,,,허턴의 길 — 암석과 지층 길에 숨은 히든 보스. 업적: ① 수성설과 광물 분류,
+earthsci_tectonic-mountain-temple_hidden_raiel,라이엘,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,허턴의 길 — 암석과 지층,EarthSci,150,9,150,동일 과정설:패턴,40,5,,,,허턴의 길 — 암석과 지층 길에 숨은 히든 보스. 업적: ① 동일 과정설,
+earthsci_tectonic-mountain-temple_hidden_agasi,아가시,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,허턴의 길 — 암석과 지층,EarthSci,150,9,150,빙하 시대:패턴,40,5,,,,허턴의 길 — 암석과 지층 길에 숨은 히든 보스. 업적: ① 빙하 시대,
+earthsci_tectonic-mountain-temple_hidden_moseu,모스,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,허턴의 길 — 암석과 지층,EarthSci,150,9,150,광물 굳기 등급:패턴,40,5,,,,허턴의 길 — 암석과 지층 길에 숨은 히든 보스. 업적: ① 광물 굳기 등급,
+earthsci_tectonic-mountain-temple_hidden_boeon,보언,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,허턴의 길 — 암석과 지층,EarthSci,150,9,150,마그마의 정출 순서:패턴,40,5,,,,허턴의 길 — 암석과 지층 길에 숨은 히든 보스. 업적: ① 마그마의 정출 순서,
+earthsci_tectonic-mountain-temple_hidden_malret,말렛,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,리히터의 길 — 지진파,EarthSci,300,9,150,지진학의 시작:패턴; 폭약으로 파 속도:패턴,40,5,,,,리히터의 길 — 지진파 길에 숨은 히든 보스. 업적: ① 지진학의 시작 ② 폭약으로 파 속도,
+earthsci_tectonic-mountain-temple_hidden_milreun,밀른,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,리히터의 길 — 지진파,EarthSci,150,9,150,지진계 보급:패턴,40,5,,,,리히터의 길 — 지진파 길에 숨은 히든 보스. 업적: ① 지진계 보급,
+earthsci_tectonic-mountain-temple_hidden_golrichin,골리친,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,리히터의 길 — 지진파,EarthSci,150,9,150,전자기 지진계:패턴,40,5,,,,리히터의 길 — 지진파 길에 숨은 히든 보스. 업적: ① 전자기 지진계,
+earthsci_tectonic-mountain-temple_hidden_wadachi,와다치,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,리히터의 길 — 지진파,EarthSci,300,9,150,깊은 지진:패턴; 규모 착상:패턴,40,5,,,,리히터의 길 — 지진파 길에 숨은 히든 보스. 업적: ① 깊은 지진 ② 규모 착상,
+earthsci_tectonic-mountain-temple_hidden_gutenbereukeu,구텐베르크,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,리히터의 길 — 지진파,EarthSci,150,9,150,규모와 빈도 관계:패턴,40,5,,,,리히터의 길 — 지진파 길에 숨은 히든 보스. 업적: ① 규모와 빈도 관계,
+earthsci_tectonic-mountain-temple_hidden_rideu,리드,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,리히터의 길 — 지진파,EarthSci,150,9,150,탄성 반발설:패턴,40,5,,,,리히터의 길 — 지진파 길에 숨은 히든 보스. 업적: ① 탄성 반발설,
+earthsci_tectonic-mountain-temple_hidden_rosi,로시,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,메르칼리의 길 — 피해와 화산,EarthSci,150,9,150,초기 진도 등급:패턴,40,5,,,,메르칼리의 길 — 피해와 화산 길에 숨은 히든 보스. 업적: ① 초기 진도 등급,
+earthsci_tectonic-mountain-temple_hidden_jibereukeu,지베르크,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,메르칼리의 길 — 피해와 화산,EarthSci,150,9,150,진도 등급의 확장:패턴,40,5,,,,메르칼리의 길 — 피해와 화산 길에 숨은 히든 보스. 업적: ① 진도 등급의 확장,
+earthsci_tectonic-mountain-temple_hidden_omori,오모리,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,메르칼리의 길 — 피해와 화산,EarthSci,150,9,150,여진 감소 법칙:패턴,40,5,,,,메르칼리의 길 — 피해와 화산 길에 숨은 히든 보스. 업적: ① 여진 감소 법칙,
+earthsci_tectonic-mountain-temple_hidden_rakeurua,라크루아,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,메르칼리의 길 — 피해와 화산,EarthSci,150,9,150,뜨거운 화산재 흐름 연구:패턴,40,5,,,,메르칼리의 길 — 피해와 화산 길에 숨은 히든 보스. 업적: ① 뜨거운 화산재 흐름 연구,
+earthsci_tectonic-mountain-temple_hidden_jaegeo,재거,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,메르칼리의 길 — 피해와 화산,EarthSci,150,9,150,화산 관측소:패턴,40,5,,,,메르칼리의 길 — 피해와 화산 길에 숨은 히든 보스. 업적: ① 화산 관측소,
+earthsci_tectonic-mountain-temple_hidden_jojidawin,조지 다윈,EarthSci,지질 부족,판구조 산맥 신전,Landmark,Hidden,히든 인물,Solo,메르칼리의 길 — 피해와 화산,EarthSci,300,9,150,지구를 일그러뜨리는 조석:패턴; 달의 진화 계산:패턴,40,5,,,,메르칼리의 길 — 피해와 화산 길에 숨은 히든 보스. 업적: ① 지구를 일그러뜨리는 조석 ② 달의 진화 계산,
 
 # ===== Math (수학 — 아틀란티스) =====
 # 국가: 유클리드 평원 / 산술의 탑 / 해석의 바다 / 대수의 숲 / 논리·집합의 고원 / 아크시움
@@ -383,6 +892,30 @@ info_turing-tower_miniboss_loop-snake,꼬리 문 뱀,Info,튜링 중앙집권국
 info_turing-tower_boss_shannon,섀넌,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·섀넌.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Shannon
 info_turing-tower_boss_vonneumann,폰노이만,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·폰노이만.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,VonNeumann
 info_turing-tower_boss_turing,튜링,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·튜링.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Turing
+
+# 튜링 테스트 탑 — 히든 보스 22명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+info_turing-tower_hidden_buul,부울,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,섀넌의 길 — 정보와 논리,Info,150,9,150,논리 대수:패턴,40,5,,,,섀넌의 길 — 정보와 논리 길에 숨은 히든 보스. 업적: ① 논리 대수,
+info_turing-tower_hidden_deumoreugan,드모르간,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,섀넌의 길 — 정보와 논리,Info,150,9,150,논리 법칙:패턴,40,5,,,,섀넌의 길 — 정보와 논리 길에 숨은 히든 보스. 업적: ① 논리 법칙,
+info_turing-tower_hidden_peurege,프레게,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,섀넌의 길 — 정보와 논리,Info,150,9,150,술어 논리:패턴,40,5,,,,섀넌의 길 — 정보와 논리 길에 숨은 히든 보스. 업적: ① 술어 논리,
+info_turing-tower_hidden_naikwiseuteu,나이퀴스트,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,섀넌의 길 — 정보와 논리,Info,150,9,150,표본화 한계:패턴,40,5,,,,섀넌의 길 — 정보와 논리 길에 숨은 히든 보스. 업적: ① 표본화 한계,
+info_turing-tower_hidden_hateulri,하틀리,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,섀넌의 길 — 정보와 논리,Info,150,9,150,정보량의 로그 척도:패턴,40,5,,,,섀넌의 길 — 정보와 논리 길에 숨은 히든 보스. 업적: ① 정보량의 로그 척도,
+info_turing-tower_hidden_haeming,해밍,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,섀넌의 길 — 정보와 논리,Info,150,9,150,오류 정정 부호:패턴,40,5,,,,섀넌의 길 — 정보와 논리 길에 숨은 히든 보스. 업적: ① 오류 정정 부호,
+info_turing-tower_hidden_heopeuman,허프만,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,섀넌의 길 — 정보와 논리,Info,150,9,150,최적 접두 부호:패턴,40,5,,,,섀넌의 길 — 정보와 논리 길에 숨은 히든 보스. 업적: ① 최적 접두 부호,
+info_turing-tower_hidden_raipeunicheu,라이프니츠,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,폰노이만의 길 — 계산 기계,Info,300,9,150,이진법:패턴; 계산기:패턴,40,5,,,,폰노이만의 길 — 계산 기계 길에 숨은 히든 보스. 업적: ① 이진법 ② 계산기,
+info_turing-tower_hidden_baebiji,배비지,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,폰노이만의 길 — 계산 기계,Info,150,9,150,해석 기관:패턴,40,5,,,,폰노이만의 길 — 계산 기계 길에 숨은 히든 보스. 업적: ① 해석 기관,
+info_turing-tower_hidden_eidareobeureiseu,에이다 러브레이스,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,폰노이만의 길 — 계산 기계,Info,300,9,150,첫 프로그램:패턴; 기계의 일반성:패턴,40,5,,,,폰노이만의 길 — 계산 기계 길에 숨은 히든 보스. 업적: ① 첫 프로그램 ② 기계의 일반성,
+info_turing-tower_hidden_holreoriseu,홀러리스,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,폰노이만의 길 — 계산 기계,Info,150,9,150,천공 카드 통계기:패턴,40,5,,,,폰노이만의 길 — 계산 기계 길에 숨은 히든 보스. 업적: ① 천공 카드 통계기,
+info_turing-tower_hidden_chuje,추제,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,폰노이만의 길 — 계산 기계,Info,150,9,150,프로그램 제어 계산기:패턴,40,5,,,,폰노이만의 길 — 계산 기계 길에 숨은 히든 보스. 업적: ① 프로그램 제어 계산기,
+info_turing-tower_hidden_atanasopeu,아타나소프,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,폰노이만의 길 — 계산 기계,Info,150,9,150,전자식 디지털 계산 장치:패턴,40,5,,,,폰노이만의 길 — 계산 기계 길에 숨은 히든 보스. 업적: ① 전자식 디지털 계산 장치,
+info_turing-tower_hidden_ekeoteu,에커트,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,폰노이만의 길 — 계산 기계,Info,150,9,150,에니악 설계:패턴,40,5,,,,폰노이만의 길 — 계산 기계 길에 숨은 히든 보스. 업적: ① 에니악 설계,
+info_turing-tower_hidden_mokeulri,모클리,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,폰노이만의 길 — 계산 기계,Info,150,9,150,범용 전자 계산기:패턴,40,5,,,,폰노이만의 길 — 계산 기계 길에 숨은 히든 보스. 업적: ① 범용 전자 계산기,
+info_turing-tower_hidden_hilbereuteu,힐베르트,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,튜링의 길 — 계산 가능성,Info,150,9,150,결정 문제 제기:패턴,40,5,,,,튜링의 길 — 계산 가능성 길에 숨은 히든 보스. 업적: ① 결정 문제 제기,
+info_turing-tower_hidden_goedel,괴델,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,튜링의 길 — 계산 가능성,Info,150,9,150,불완전성 정리:패턴,40,5,,,,튜링의 길 — 계산 가능성 길에 숨은 히든 보스. 업적: ① 불완전성 정리,
+info_turing-tower_hidden_cheochi,처치,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,튜링의 길 — 계산 가능성,Info,300,9,150,람다 계산:패턴; 결정 불가능성:패턴,40,5,,,,튜링의 길 — 계산 가능성 길에 숨은 히든 보스. 업적: ① 람다 계산 ② 결정 불가능성,
+info_turing-tower_hidden_keulreini,클레이니,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,튜링의 길 — 계산 가능성,Info,150,9,150,재귀 함수와 정규식:패턴,40,5,,,,튜링의 길 — 계산 가능성 길에 숨은 히든 보스. 업적: ① 재귀 함수와 정규식,
+info_turing-tower_hidden_poseuteu,포스트,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,튜링의 길 — 계산 가능성,Info,150,9,150,생성 규칙 계산 모형:패턴,40,5,,,,튜링의 길 — 계산 가능성 길에 숨은 히든 보스. 업적: ① 생성 규칙 계산 모형,
+info_turing-tower_hidden_joaenkeulrakeu,조앤 클라크,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,튜링의 길 — 계산 가능성,Info,150,9,150,암호 해독 작업:패턴,40,5,,,,튜링의 길 — 계산 가능성 길에 숨은 히든 보스. 업적: ① 암호 해독 작업,
+info_turing-tower_hidden_welchimeon,웰치먼,Info,튜링 중앙집권국,튜링 테스트 탑,Landmark,Hidden,히든 인물,Solo,튜링의 길 — 계산 가능성,Info,150,9,150,해독기 개선 회로:패턴,40,5,,,,튜링의 길 — 계산 가능성 길에 숨은 히든 보스. 업적: ① 해독기 개선 회로,
 info_puzzle-fortress_normal_confidential-veil,기밀 장막병,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Normal,보안수비,Solo,전 성벽,Info,70,5,40,은폐일격:근접,10,1,,,,장막으로 몸을 가려 가까이 가야 모습이 보이는 수비병.,
 info_puzzle-fortress_normal_integrity-seal,무결성 봉인병,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Normal,보안수비,Solo,전 성벽,Info,70,5,40,봉인복구:근접,10,1,,,,봉인이 깨지면 곧바로 복구하려 드는 수비병. 연속으로 쳐야 쓰러진다.,
 info_puzzle-fortress_normal_availability-ringer,가용성 종지기,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Normal,보안수비,Solo,전 성벽,Info,65,4,40,요청폭주:원거리,10,1,,,,종을 울려 작은 탄을 쏟아내 발을 묶는 종지기.,
@@ -396,6 +929,27 @@ info_puzzle-fortress_miniboss_mutant-knight,변이한 기사,Info,암호화 제�
 info_puzzle-fortress_boss_rivest,리베스트,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·리베스트_샤미르_애들먼.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,RsaTrio
 info_puzzle-fortress_boss_shamir,샤미르,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·리베스트_샤미르_애들먼.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,RsaTrio
 info_puzzle-fortress_boss_adleman,애들먼,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·리베스트_샤미르_애들먼.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,RsaTrio
+
+# 불가능한 퍼즐 요새 — 히든 보스 19명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+info_puzzle-fortress_hidden_alkindi,알킨디,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,리베스트의 길 — 고전 암호,Info,150,9,150,빈도 분석:패턴,40,5,,,,리베스트의 길 — 고전 암호 길에 숨은 히든 보스. 업적: ① 빈도 분석,
+info_puzzle-fortress_hidden_albereuti,알베르티,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,리베스트의 길 — 고전 암호,Info,150,9,150,다중 치환 원판:패턴,40,5,,,,리베스트의 길 — 고전 암호 길에 숨은 히든 보스. 업적: ① 다중 치환 원판,
+info_puzzle-fortress_hidden_teuritemiuseu,트리테미우스,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,리베스트의 길 — 고전 암호,Info,150,9,150,점층 치환표:패턴,40,5,,,,리베스트의 길 — 고전 암호 길에 숨은 히든 보스. 업적: ① 점층 치환표,
+info_puzzle-fortress_hidden_bijeunereu,비즈네르,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,리베스트의 길 — 고전 암호,Info,150,9,150,자동 열쇠 암호:패턴,40,5,,,,리베스트의 길 — 고전 암호 길에 숨은 히든 보스. 업적: ① 자동 열쇠 암호,
+info_puzzle-fortress_hidden_baebiji,배비지,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,리베스트의 길 — 고전 암호,Info,150,9,150,비즈네르 암호 해독:패턴,40,5,,,,리베스트의 길 — 고전 암호 길에 숨은 히든 보스. 업적: ① 비즈네르 암호 해독,
+info_puzzle-fortress_hidden_kasiseuki,카시스키,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,리베스트의 길 — 고전 암호,Info,150,9,150,해독법의 공개:패턴,40,5,,,,리베스트의 길 — 고전 암호 길에 숨은 히든 보스. 업적: ① 해독법의 공개,
+info_puzzle-fortress_hidden_kereukeuhopeuseu,케르크호프스,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,샤미르의 길 — 근대 암호,Info,150,9,150,열쇠만 비밀이어야 하는 원칙:패턴,40,5,,,,샤미르의 길 — 근대 암호 길에 숨은 히든 보스. 업적: ① 열쇠만 비밀이어야 하는 원칙,
+info_puzzle-fortress_hidden_beoneom,버넘,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,샤미르의 길 — 근대 암호,Info,150,9,150,전신 자동 암호화(버넘 암호):패턴,40,5,,,,샤미르의 길 — 근대 암호 길에 숨은 히든 보스. 업적: ① 전신 자동 암호화(버넘 암호),
+info_puzzle-fortress_hidden_wilrieompeurideumeon,윌리엄 프리드먼,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,샤미르의 길 — 근대 암호,Info,150,9,150,일치 지수 분석:패턴,40,5,,,,샤미르의 길 — 근대 암호 길에 숨은 히든 보스. 업적: ① 일치 지수 분석,
+info_puzzle-fortress_hidden_elrijebeseupeurideumeon,엘리제베스 프리드먼,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,샤미르의 길 — 근대 암호,Info,150,9,150,밀수·첩보 암호 해독:패턴,40,5,,,,샤미르의 길 — 근대 암호 길에 숨은 히든 보스. 업적: ① 밀수·첩보 암호 해독,
+info_puzzle-fortress_hidden_reyepeuseuki,레예프스키,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,샤미르의 길 — 근대 암호,Info,150,9,150,에니그마의 수학적 해독:패턴,40,5,,,,샤미르의 길 — 근대 암호 길에 숨은 히든 보스. 업적: ① 에니그마의 수학적 해독,
+info_puzzle-fortress_hidden_jigalseuki,지갈스키,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,샤미르의 길 — 근대 암호,Info,150,9,150,구멍 판 탐색:패턴,40,5,,,,샤미르의 길 — 근대 암호 길에 숨은 히든 보스. 업적: ① 구멍 판 탐색,
+info_puzzle-fortress_hidden_paiseutel,파이스텔,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,샤미르의 길 — 근대 암호,Info,150,9,150,블록 암호 구조:패턴,40,5,,,,샤미르의 길 — 근대 암호 길에 숨은 히든 보스. 업적: ① 블록 암호 구조,
+info_puzzle-fortress_hidden_yukeulrideu,유클리드,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,애들먼의 길 — 정수론과 공개 열쇠,Info,300,9,150,최대공약수 호제법:패턴; 소수 무한:패턴,40,5,,,,애들먼의 길 — 정수론과 공개 열쇠 길에 숨은 히든 보스. 업적: ① 최대공약수 호제법 ② 소수 무한,
+info_puzzle-fortress_hidden_eratoseuteneseu,에라토스테네스,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,애들먼의 길 — 정수론과 공개 열쇠,Info,150,9,150,소수의 체:패턴,40,5,,,,애들먼의 길 — 정수론과 공개 열쇠 길에 숨은 히든 보스. 업적: ① 소수의 체,
+info_puzzle-fortress_hidden_pereuma,페르마,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,애들먼의 길 — 정수론과 공개 열쇠,Info,150,9,150,소정리:패턴,40,5,,,,애들먼의 길 — 정수론과 공개 열쇠 길에 숨은 히든 보스. 업적: ① 소정리,
+info_puzzle-fortress_hidden_oilreo,오일러,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,애들먼의 길 — 정수론과 공개 열쇠,Info,150,9,150,파이 함수와 일반화:패턴,40,5,,,,애들먼의 길 — 정수론과 공개 열쇠 길에 숨은 히든 보스. 업적: ① 파이 함수와 일반화,
+info_puzzle-fortress_hidden_gauseu,가우스,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,애들먼의 길 — 정수론과 공개 열쇠,Info,150,9,150,합동식:패턴,40,5,,,,애들먼의 길 — 정수론과 공개 열쇠 길에 숨은 히든 보스. 업적: ① 합동식,
+info_puzzle-fortress_hidden_jeimseuelriseu,제임스 엘리스,Info,암호화 제국,불가능한 퍼즐 요새,Landmark,Hidden,히든 인물,Solo,애들먼의 길 — 정수론과 공개 열쇠,Info,150,9,150,비밀 없이 열쇠를 나누는 착상:패턴,40,5,,,,애들먼의 길 — 정수론과 공개 열쇠 길에 숨은 히든 보스. 업적: ① 비밀 없이 열쇠를 나누는 착상,
 info_algorithm-core_normal_noise-miner,잡음 광부,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Normal,학습함정,Solo,전 층,Info,70,5,40,불규칙돌진:근접,10,1,,,,이상한 값처럼 불규칙하게 튀며 달려드는 광부.,
 info_algorithm-core_normal_missing-miner,결측 광부,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Normal,학습함정,Solo,전 층,Info,70,5,40,빈틈타격:근접,10,1,,,,몸 일부가 비어 있는 광부. 채워진 부분을 쳐야 한다.,
 info_algorithm-core_normal_overfit-miner,과적합 광부,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Normal,학습함정,Solo,전 층,Info,70,5,40,암기반격:근접,10,1,,,,본 공격에만 대응하는 광부. 다양하게 쳐야 한다.,
@@ -409,6 +963,28 @@ info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,Info,데이터 
 info_algorithm-core_boss_fisher,피셔,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·피셔.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Fisher
 info_algorithm-core_boss_samuel,사무엘,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·사무엘.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Samuel
 info_algorithm-core_boss_hinton,힌튼,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·힌튼.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hinton
+
+# 알고리즘 코어 — 히든 보스 20명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+info_algorithm-core_hidden_alkwarijeumi,알콰리즈미,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,피셔의 길 — 알고리즘의 기초,Info,150,9,150,절차로 푸는 셈법:패턴,40,5,,,,피셔의 길 — 알고리즘의 기초 길에 숨은 히든 보스. 업적: ① 절차로 푸는 셈법,
+info_algorithm-core_hidden_honeo,호너,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,피셔의 길 — 알고리즘의 기초,Info,150,9,150,다항식 근의 근사 해법 발표(호너법):패턴,40,5,,,,피셔의 길 — 알고리즘의 기초 길에 숨은 히든 보스. 업적: ① 다항식 근의 근사 해법 발표(호너법),
+info_algorithm-core_hidden_baieoseu,바이어스,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,피셔의 길 — 알고리즘의 기초,Info,150,9,150,조건부 확률 갱신:패턴,40,5,,,,피셔의 길 — 알고리즘의 기초 길에 숨은 히든 보스. 업적: ① 조건부 확률 갱신,
+info_algorithm-core_hidden_kalpieoseun,칼 피어슨,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,피셔의 길 — 알고리즘의 기초,Info,150,9,150,상관과 적합도:패턴,40,5,,,,피셔의 길 — 알고리즘의 기초 길에 숨은 히든 보스. 업적: ① 상관과 적합도,
+info_algorithm-core_hidden_peulroideu,플로이드,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,피셔의 길 — 알고리즘의 기초,Info,150,9,150,최단 거리·정렬 알고리즘:패턴,40,5,,,,피셔의 길 — 알고리즘의 기초 길에 숨은 히든 보스. 업적: ① 최단 거리·정렬 알고리즘,
+info_algorithm-core_hidden_wilrieomseu,윌리엄스,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,피셔의 길 — 알고리즘의 기초,Info,150,9,150,힙 정렬:패턴,40,5,,,,피셔의 길 — 알고리즘의 기초 길에 숨은 히든 보스. 업적: ① 힙 정렬,
+info_algorithm-core_hidden_syel,셸,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,피셔의 길 — 알고리즘의 기초,Info,150,9,150,간격을 줄이는 정렬:패턴,40,5,,,,피셔의 길 — 알고리즘의 기초 길에 숨은 히든 보스. 업적: ① 간격을 줄이는 정렬,
+info_algorithm-core_hidden_daikseuteura,다익스트라,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,사무엘의 길 — 탐색과 최적화,Info,150,9,150,최단 경로:패턴,40,5,,,,사무엘의 길 — 탐색과 최적화 길에 숨은 히든 보스. 업적: ① 최단 경로,
+info_algorithm-core_hidden_belman,벨만,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,사무엘의 길 — 탐색과 최적화,Info,150,9,150,동적 계획법:패턴,40,5,,,,사무엘의 길 — 탐색과 최적화 길에 숨은 히든 보스. 업적: ① 동적 계획법,
+info_algorithm-core_hidden_keureoseukeol,크러스컬,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,사무엘의 길 — 탐색과 최적화,Info,150,9,150,최소 신장 나무:패턴,40,5,,,,사무엘의 길 — 탐색과 최적화 길에 숨은 히든 보스. 업적: ① 최소 신장 나무,
+info_algorithm-core_hidden_peurim,프림,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,사무엘의 길 — 탐색과 최적화,Info,150,9,150,나무를 키워 잇기:패턴,40,5,,,,사무엘의 길 — 탐색과 최적화 길에 숨은 히든 보스. 업적: ① 나무를 키워 잇기,
+info_algorithm-core_hidden_podeu,포드,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,사무엘의 길 — 탐색과 최적화,Info,150,9,150,최대 흐름:패턴,40,5,,,,사무엘의 길 — 탐색과 최적화 길에 숨은 히든 보스. 업적: ① 최대 흐름,
+info_algorithm-core_hidden_adelsonbelseuki,아델손벨스키,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,사무엘의 길 — 탐색과 최적화,Info,150,9,150,균형 탐색 나무:패턴,40,5,,,,사무엘의 길 — 탐색과 최적화 길에 숨은 히든 보스. 업적: ① 균형 탐색 나무,
+info_algorithm-core_hidden_maekeolreo,매컬러,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,사무엘의 길 — 탐색과 최적화,Info,150,9,150,신경 세포의 논리 모형:패턴,40,5,,,,사무엘의 길 — 탐색과 최적화 길에 숨은 히든 보스. 업적: ① 신경 세포의 논리 모형,
+info_algorithm-core_hidden_wineo,위너,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,힌튼의 길 — 학습하는 기계,Info,150,9,150,사이버네틱스와 되먹임:패턴,40,5,,,,힌튼의 길 — 학습하는 기계 길에 숨은 히든 보스. 업적: ① 사이버네틱스와 되먹임,
+info_algorithm-core_hidden_picheu,피츠,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,힌튼의 길 — 학습하는 기계,Info,150,9,150,신경망의 수학 모형:패턴,40,5,,,,힌튼의 길 — 학습하는 기계 길에 숨은 히든 보스. 업적: ① 신경망의 수학 모형,
+info_algorithm-core_hidden_hep,헵,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,힌튼의 길 — 학습하는 기계,Info,150,9,150,함께 켜지면 연결이 강해짐:패턴,40,5,,,,힌튼의 길 — 학습하는 기계 길에 숨은 히든 보스. 업적: ① 함께 켜지면 연결이 강해짐,
+info_algorithm-core_hidden_rojenbeulraet,로젠블랫,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,힌튼의 길 — 학습하는 기계,Info,150,9,150,퍼셉트론:패턴,40,5,,,,힌튼의 길 — 학습하는 기계 길에 숨은 히든 보스. 업적: ① 퍼셉트론,
+info_algorithm-core_hidden_minseuki,민스키,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,힌튼의 길 — 학습하는 기계,Info,300,9,150,퍼셉트론의 한계:패턴; 인공지능 연구:패턴,40,5,,,,힌튼의 길 — 학습하는 기계 길에 숨은 히든 보스. 업적: ① 퍼셉트론의 한계 ② 인공지능 연구,
+info_algorithm-core_hidden_maekasi,매카시,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Hidden,히든 인물,Solo,힌튼의 길 — 학습하는 기계,Info,300,9,150,인공지능이라는 이름:패턴; 리스프:패턴,40,5,,,,힌튼의 길 — 학습하는 기계 길에 숨은 히든 보스. 업적: ① 인공지능이라는 이름 ② 리스프,
 info_fork-plaza_normal_syntax-bug,문법 오류 벌레,Info,오픈소스 연합,포크의 자유 광장,Landmark,Normal,버그,Swarm,전 구역,Info,70,5,40,기호돌진:근접,10,1,,,,비뚤어진 기호 몸으로 달려드는 벌레.,
 info_fork-plaza_normal_leak-slime,메모리 누수 슬라임,Info,오픈소스 연합,포크의 자유 광장,Landmark,Normal,버그,Solo,전 구역,Info,70,5,40,누수자국:장판,10,1,,,,지나간 자리에 점점 커지는 자국을 남긴다.,
 info_fork-plaza_normal_race-twins,경쟁 상태 쌍둥이,Info,오픈소스 연합,포크의 자유 광장,Landmark,Normal,버그,Pack,전 구역,Info,70,5,40,선점돌진:근접,10,1,,,,서로 먼저 치려고 동시에 튀어나온다.,
@@ -422,6 +998,27 @@ info_fork-plaza_miniboss_broken-link,끊어진 링크 두목,Info,오픈소스 �
 info_fork-plaza_boss_stallman,스톨먼,Info,오픈소스 연합,포크의 자유 광장,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·스톨먼.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Stallman
 info_fork-plaza_boss_torvalds,토르발스,Info,오픈소스 연합,포크의 자유 광장,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·토르발스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Torvalds
 info_fork-plaza_boss_bernerslee,버너스리,Info,오픈소스 연합,포크의 자유 광장,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·버너스리.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,BernersLee
+
+# 포크의 자유 광장 — 히든 보스 19명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+info_fork-plaza_hidden_hopeo,호퍼,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,스톨먼의 길 — 소프트웨어의 시작,Info,300,9,150,컴파일러:패턴; 말에 가까운 언어:패턴,40,5,,,,스톨먼의 길 — 소프트웨어의 시작 길에 숨은 히든 보스. 업적: ① 컴파일러 ② 말에 가까운 언어,
+info_fork-plaza_hidden_baekeoseu,배커스,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,스톨먼의 길 — 소프트웨어의 시작,Info,300,9,150,포트란:패턴; 문법 표기:패턴,40,5,,,,스톨먼의 길 — 소프트웨어의 시작 길에 숨은 히든 보스. 업적: ① 포트란 ② 문법 표기,
+info_fork-plaza_hidden_daikseuteura,다익스트라,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,스톨먼의 길 — 소프트웨어의 시작,Info,150,9,150,구조적 프로그래밍:패턴,40,5,,,,스톨먼의 길 — 소프트웨어의 시작 길에 숨은 히든 보스. 업적: ① 구조적 프로그래밍,
+info_fork-plaza_hidden_richi,리치,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,스톨먼의 길 — 소프트웨어의 시작,Info,300,9,150,C 언어:패턴; 유닉스:패턴,40,5,,,,스톨먼의 길 — 소프트웨어의 시작 길에 숨은 히든 보스. 업적: ① C 언어 ② 유닉스,
+info_fork-plaza_hidden_kodeu,코드,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,스톨먼의 길 — 소프트웨어의 시작,Info,150,9,150,관계형 데이터베이스:패턴,40,5,,,,스톨먼의 길 — 소프트웨어의 시작 길에 숨은 히든 보스. 업적: ① 관계형 데이터베이스,
+info_fork-plaza_hidden_peuraensiseuaelreon,프랜시스 앨런,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,스톨먼의 길 — 소프트웨어의 시작,Info,150,9,150,컴파일러 최적화:패턴,40,5,,,,스톨먼의 길 — 소프트웨어의 시작 길에 숨은 히든 보스. 업적: ① 컴파일러 최적화,
+info_fork-plaza_hidden_bireuteu,비르트,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,스톨먼의 길 — 소프트웨어의 시작,Info,150,9,150,파스칼 등 교육용 언어:패턴,40,5,,,,스톨먼의 길 — 소프트웨어의 시작 길에 숨은 히든 보스. 업적: ① 파스칼 등 교육용 언어,
+info_fork-plaza_hidden_kilbeon,킬번,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,토르발스의 길 — 운영 체제와 협업,Info,150,9,150,다중 프로그래밍과 가상 기억:패턴,40,5,,,,토르발스의 길 — 운영 체제와 협업 길에 숨은 히든 보스. 업적: ① 다중 프로그래밍과 가상 기억,
+info_fork-plaza_hidden_kobato,코바토,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,토르발스의 길 — 운영 체제와 협업,Info,300,9,150,시분할 시스템:패턴; 암호 로그인:패턴,40,5,,,,토르발스의 길 — 운영 체제와 협업 길에 숨은 히든 보스. 업적: ① 시분할 시스템 ② 암호 로그인,
+info_fork-plaza_hidden_raieonseu,라이언스,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,토르발스의 길 — 운영 체제와 협업,Info,150,9,150,유닉스 해설서:패턴,40,5,,,,토르발스의 길 — 운영 체제와 협업 길에 숨은 히든 보스. 업적: ① 유닉스 해설서,
+info_fork-plaza_hidden_meodok,머독,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,토르발스의 길 — 운영 체제와 협업,Info,150,9,150,리눅스 배포판 공동체:패턴,40,5,,,,토르발스의 길 — 운영 체제와 협업 길에 숨은 히든 보스. 업적: ① 리눅스 배포판 공동체,
+info_fork-plaza_hidden_seuwocheu,스워츠,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,토르발스의 길 — 운영 체제와 협업,Info,150,9,150,열린 지식 도구와 표준:패턴,40,5,,,,토르발스의 길 — 운영 체제와 협업 길에 숨은 히든 보스. 업적: ① 열린 지식 도구와 표준,
+info_fork-plaza_hidden_oteulre,오틀레,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,버너스리의 길 — 연결된 정보,Info,150,9,150,색인 카드로 세계 지식 잇기:패턴,40,5,,,,버너스리의 길 — 연결된 정보 길에 숨은 히든 보스. 업적: ① 색인 카드로 세계 지식 잇기,
+info_fork-plaza_hidden_busi,부시,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,버너스리의 길 — 연결된 정보,Info,150,9,150,연상 색인 장치 구상:패턴,40,5,,,,버너스리의 길 — 연결된 정보 길에 숨은 히든 보스. 업적: ① 연상 색인 장치 구상,
+info_fork-plaza_hidden_rikeulraideo,리클라이더,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,버너스리의 길 — 연결된 정보,Info,150,9,150,컴퓨터 연결망의 비전:패턴,40,5,,,,버너스리의 길 — 연결된 정보 길에 숨은 히든 보스. 업적: ① 컴퓨터 연결망의 비전,
+info_fork-plaza_hidden_baereon,배런,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,버너스리의 길 — 연결된 정보,Info,150,9,150,분산 통신망:패턴,40,5,,,,버너스리의 길 — 연결된 정보 길에 숨은 히든 보스. 업적: ① 분산 통신망,
+info_fork-plaza_hidden_deibiseu,데이비스,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,버너스리의 길 — 연결된 정보,Info,150,9,150,패킷 교환:패턴,40,5,,,,버너스리의 길 — 연결된 정보 길에 숨은 히든 보스. 업적: ① 패킷 교환,
+info_fork-plaza_hidden_poseutel,포스텔,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,버너스리의 길 — 연결된 정보,Info,150,9,150,인터넷 규약 관리:패턴,40,5,,,,버너스리의 길 — 연결된 정보 길에 숨은 히든 보스. 업적: ① 인터넷 규약 관리,
+info_fork-plaza_hidden_enggelbateu,엥겔바트,Info,오픈소스 연합,포크의 자유 광장,Landmark,Hidden,히든 인물,Solo,버너스리의 길 — 연결된 정보,Info,300,9,150,마우스:패턴; 하이퍼텍스트 시연:패턴,40,5,,,,버너스리의 길 — 연결된 정보 길에 숨은 히든 보스. 업적: ① 마우스 ② 하이퍼텍스트 시연,
 info_undernet-abyss_normal_virus-spore,바이러스 포자,Info,해커 길드,언더넷 심연,Landmark,Normal,악성코드,Swarm,전 층,Info,65,4,40,포자장판:장판,10,1,,,,버섯에서 퍼진 포자. 닿으면 지속 피해.,
 info_undernet-abyss_normal_self-worm,스스로 번지는 웜,Info,해커 길드,언더넷 심연,Landmark,Normal,악성코드,Swarm,전 층,Info,70,5,40,갉기:근접,10,1,,,,쓰러지면 작은 웜으로 갈라진다.,
 info_undernet-abyss_normal_trojan-chest,트로이 상자,Info,해커 길드,언더넷 심연,Landmark,Normal,악성코드,Solo,전 층,Info,70,5,40,기습:근접,10,1,,,,보물처럼 보이다가 덮쳐 온다.,
@@ -435,6 +1032,24 @@ info_undernet-abyss_miniboss_ddos,디도스 떼,Info,해커 길드,언더넷 심
 info_undernet-abyss_boss_zimmermann,짐머만,Info,해커 길드,언더넷 심연,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·짐머만.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Zimmermann
 info_undernet-abyss_boss_schneier,슈나이어,Info,해커 길드,언더넷 심연,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·슈나이어.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Schneier
 info_undernet-abyss_boss_satoshi,사토시 나카모토,Info,해커 길드,언더넷 심연,Landmark,Boss,,Solo,,Info,,,,,,,,,,BossDef(07_보스전.md·사토시.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Satoshi
+
+# 언더넷 심연 — 히든 보스 16명(설계도 25번): 체력 패턴당 150·DEF 9, expReward·dropGold·dropMaterialAmt는 처음 이겼을 때 값. 인물·업적 상세는 디자인/던전/ 의 히든보스 문서
+info_undernet-abyss_hidden_kaisareu,카이사르,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,짐머만의 길 — 암호와 사생활,Info,150,9,150,글자 밀기 암호:패턴,40,5,,,,짐머만의 길 — 암호와 사생활 길에 숨은 히든 보스. 업적: ① 글자 밀기 암호,
+info_undernet-abyss_hidden_kereukeuhopeuseu,케르크호프스,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,짐머만의 길 — 암호와 사생활,Info,150,9,150,공개돼도 안전한 설계:패턴,40,5,,,,짐머만의 길 — 암호와 사생활 길에 숨은 히든 보스. 업적: ① 공개돼도 안전한 설계,
+info_undernet-abyss_hidden_syaeneon,섀넌,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,짐머만의 길 — 암호와 사생활,Info,150,9,150,완전 비밀의 조건:패턴,40,5,,,,짐머만의 길 — 암호와 사생활 길에 숨은 히든 보스. 업적: ① 완전 비밀의 조건,
+info_undernet-abyss_hidden_paiseutel,파이스텔,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,짐머만의 길 — 암호와 사생활,Info,150,9,150,민간 블록 암호:패턴,40,5,,,,짐머만의 길 — 암호와 사생활 길에 숨은 히든 보스. 업적: ① 민간 블록 암호,
+info_undernet-abyss_hidden_hwilreo,휠러,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,짐머만의 길 — 암호와 사생활,Info,150,9,150,블록 암호 TEA 공동 설계:패턴,40,5,,,,짐머만의 길 — 암호와 사생활 길에 숨은 히든 보스. 업적: ① 블록 암호 TEA 공동 설계,
+info_undernet-abyss_hidden_nideom,니덤,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,짐머만의 길 — 암호와 사생활,Info,300,9,150,인증 규약:패턴; 비밀번호 보관:패턴,40,5,,,,짐머만의 길 — 암호와 사생활 길에 숨은 히든 보스. 업적: ① 인증 규약 ② 비밀번호 보관,
+info_undernet-abyss_hidden_ponnoiman,폰노이만,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,슈나이어의 길 — 악성 코드와 방어,Info,150,9,150,스스로 복제하는 기계 이론:패턴,40,5,,,,슈나이어의 길 — 악성 코드와 방어 길에 숨은 히든 보스. 업적: ① 스스로 복제하는 기계 이론,
+info_undernet-abyss_hidden_bapmoriseu,밥 모리스,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,슈나이어의 길 — 악성 코드와 방어,Info,150,9,150,비밀번호 보안 연구:패턴,40,5,,,,슈나이어의 길 — 악성 코드와 방어 길에 숨은 히든 보스. 업적: ① 비밀번호 보안 연구,
+info_undernet-abyss_hidden_wilriseuweeo,윌리스 웨어,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,슈나이어의 길 — 악성 코드와 방어,Info,150,9,150,컴퓨터 보안의 위험 보고서:패턴,40,5,,,,슈나이어의 길 — 악성 코드와 방어 길에 숨은 히든 보스. 업적: ① 컴퓨터 보안의 위험 보고서,
+info_undernet-abyss_hidden_jeimseuaendeoseun,제임스 앤더슨,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,슈나이어의 길 — 악성 코드와 방어,Info,150,9,150,참조 감시기 개념 제시:패턴,40,5,,,,슈나이어의 길 — 악성 코드와 방어 길에 숨은 히든 보스. 업적: ① 참조 감시기 개념 제시,
+info_undernet-abyss_hidden_bekibeiseu,베키 베이스,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,슈나이어의 길 — 악성 코드와 방어,Info,150,9,150,침입 탐지 연구 지원과 정리:패턴,40,5,,,,슈나이어의 길 — 악성 코드와 방어 길에 숨은 히든 보스. 업적: ① 침입 탐지 연구 지원과 정리,
+info_undernet-abyss_hidden_kaminseuki,카민스키,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,슈나이어의 길 — 악성 코드와 방어,Info,150,9,150,DNS 캐시 오염 취약점 발견:패턴,40,5,,,,슈나이어의 길 — 악성 코드와 방어 길에 숨은 히든 보스. 업적: ① DNS 캐시 오염 취약점 발견,
+info_undernet-abyss_hidden_pachiolri,파치올리,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,사토시 나카모토의 길 — 분산 장부의 뿌리,Info,150,9,150,복식 부기의 정리·출판:패턴,40,5,,,,사토시 나카모토의 길 — 분산 장부의 뿌리 길에 숨은 히든 보스. 업적: ① 복식 부기의 정리·출판,
+info_undernet-abyss_hidden_timeosimei,티머시 메이,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,사토시 나카모토의 길 — 분산 장부의 뿌리,Info,150,9,150,암호 기술로 만드는 자유로운 거래 구상:패턴,40,5,,,,사토시 나카모토의 길 — 분산 장부의 뿌리 길에 숨은 히든 보스. 업적: ① 암호 기술로 만드는 자유로운 거래 구상,
+info_undernet-abyss_hidden_halpini,할 피니,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,사토시 나카모토의 길 — 분산 장부의 뿌리,Info,300,9,150,재사용 작업 증명:패턴; 첫 거래 수신:패턴,40,5,,,,사토시 나카모토의 길 — 분산 장부의 뿌리 길에 숨은 히든 보스. 업적: ① 재사용 작업 증명 ② 첫 거래 수신,
+info_undernet-abyss_hidden_sasamaen,사사맨,Info,해커 길드,언더넷 심연,Landmark,Hidden,히든 인물,Solo,사토시 나카모토의 길 — 분산 장부의 뿌리,Info,150,9,150,익명 전송 도구 유지·개발:패턴,40,5,,,,사토시 나카모토의 길 — 분산 장부의 뿌리 길에 숨은 히든 보스. 업적: ① 익명 전송 도구 유지·개발,
 
 # ===== Mesoria (중앙대륙 — 메조리아) =====
 # 구역: 그랜드 하버 / 지식의 거래 시장 / 통합 학술원 / 실크로드 광장 / 중립 조약의 탑
