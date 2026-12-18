@@ -155,6 +155,11 @@ public class Enemy : MonoBehaviour, ISkillTarget
 
     /// <summary>EnemySpawner.RespawnAll()이 런타임 스폰 시 Start 전에 호출해 weakness를 주입한다.</summary>
     public void SetWeakness(Continent w) => weakness = w;
+    public Continent Weakness => weakness;
+    public void SetAttackRange(float r) => attackRange = r;
+
+    EnemyAttackRunner _runner;
+    bool UsesAttackRunner => (_runner != null || (_runner = GetComponent<EnemyAttackRunner>()) != null) && _runner.HasAttacks;
 
     void OnEnable()
     {
@@ -218,7 +223,7 @@ public class Enemy : MonoBehaviour, ISkillTarget
             {
                 // 공격 범위 내 → 주기 데미지
                 _attackTimer += Time.deltaTime;
-                if (_attackTimer >= attackInterval)
+                if (!UsesAttackRunner && _attackTimer >= attackInterval)
                 {
                     _attackTimer = 0f;
                     var active = PlayerRuntime.Active;
@@ -332,7 +337,7 @@ public class Enemy : MonoBehaviour, ISkillTarget
         if (_unit == null || _unit.IsDead) return;
 
         bool isWeak = attackerElement == _unit.Weakness;
-        int  dmg    = CombatMath.ComputeDamage(atk, _unit.Def, isWeak);
+        int  dmg    = CombatMath.ComputeDamage(atk, Mathf.RoundToInt(_unit.Def * Status.Mult(StatKind.Def)), isWeak);
         dmg = Mathf.Max(1, Mathf.RoundToInt(dmg * Status.Mult(StatKind.DamageTaken)));   // 취약/피해감소
         ApplyDamage(dmg, isWeak);
     }

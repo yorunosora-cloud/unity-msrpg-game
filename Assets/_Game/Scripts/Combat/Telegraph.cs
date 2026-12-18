@@ -20,6 +20,7 @@ public struct TelegraphSpec
     public float   Width;           // Line 폭(생성자 기본 0.8)
     public float   Angle;           // Sector 전체 각도(도, 생성자 기본 90)
     public float   WarnTime;
+    public int     Hits;            // 2 이상이면 Damage를 타수로 나눠 0.15초 간격으로 준다
     public int     Damage;          // 일반: 1회 피해 / 지속 장판: 초당 피해
     public float   ZoneDuration;    // >0이면 판정 후 이 시간 동안 바닥에 남아 0.5초마다 피해
     public HitEffect Effects;
@@ -199,7 +200,12 @@ public class Telegraph : MonoBehaviour
 
         if (_spec.ZoneDuration <= 0f)
         {
-            Hit(_spec.Damage);
+            int n = Mathf.Max(1, _spec.Hits);
+            for (int i = 0; i < n; i++)
+            {
+                Hit(Mathf.Max(0, _spec.Damage / n) + (i == n - 1 ? _spec.Damage % n : 0));
+                if (i < n - 1) yield return new WaitForSeconds(0.15f);
+            }
             Destroy(gameObject);
             yield break;
         }
@@ -217,12 +223,13 @@ public class Telegraph : MonoBehaviour
 
     void Hit(int damage)
     {
+        if (damage <= 0 && _spec.Effects == HitEffect.None) return;   // 피해도 효과도 없는 순수 예고
         var active = PlayerRuntime.Active;
         if (active == null || active.IsDowned) return;
         var player = GameObject.FindWithTag("Player");
         if (player == null || !_spec.Contains(player.transform.position, PlayerMargin)) return;
 
-        active.TakeHit(damage, _spec.Attacker);
+        if (damage > 0) active.TakeHit(damage, _spec.Attacker);
         HitEffects.Apply(_spec.Effects, active, player.transform, _spec.Origin, _spec.DisplaceDistance);
     }
 }

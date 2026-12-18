@@ -6,17 +6,18 @@ public class BossProjectile : MonoBehaviour
     float   _speed;
     int     _damage;
     ISkillTarget _attacker;
+    HitEffect    _effects;
     float   _lifetime;
     float   _elapsed;
 
     public static BossProjectile Spawn(Vector3 pos, Vector3 dir,
                                        float speed, int damage, float lifetime,
-                                       ISkillTarget attacker = null)
+                                       ISkillTarget attacker = null, HitEffect effects = HitEffect.None, float radius = 0.35f)
     {
         var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         go.name = "BossProjectile";
         go.transform.position   = pos;
-        go.transform.localScale = Vector3.one * 0.35f;
+        go.transform.localScale = Vector3.one * (radius * 2f);
 
         var col = go.GetComponent<SphereCollider>();
         col.isTrigger = true;
@@ -30,6 +31,7 @@ public class BossProjectile : MonoBehaviour
         p._speed    = speed;
         p._damage   = damage;
         p._attacker = attacker;
+        p._effects  = effects;
         p._lifetime = lifetime;
         return p;
     }
@@ -47,7 +49,10 @@ public class BossProjectile : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         var active = PlayerRuntime.Active;
         if (active != null && !active.IsDowned)
+        {
             active.TakeHit(_damage, _attacker);
+            HitEffects.Apply(_effects, active, other.transform, transform.position, 0f);
+        }
         Destroy(gameObject);
     }
 }
