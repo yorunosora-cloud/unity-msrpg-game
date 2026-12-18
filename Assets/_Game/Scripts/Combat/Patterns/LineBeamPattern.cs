@@ -15,7 +15,7 @@ public class LineBeamPattern : BossPatternModule
         Vector3 direction = ctx.Player.position - origin;
         direction.y = 0f;
         direction.Normalize();
-        Telegraph.SpawnLine(origin, direction, length, warnTime, damage);
+        Telegraph.SpawnLine(origin, direction, length, warnTime, damage, ctx.Boss);
         yield return new WaitForSeconds(warnTime + 0.1f);
     }
 }

@@ -33,7 +33,7 @@ public class SurvivalTests
     {
         var def = ScriptableObject.CreateInstance<CharacterDef>();
         def.id = "sv" + Random.Range(0, 99999); def.nameKo = "c"; def.rarity = Rarity.N; def.continent = Continent.Physics;
-        def.baseStats = new CharacterStats { hp = 1000, atk = 100, def = 10, spd = 5, mp = 100 };
+        def.baseStats = new CharacterStats { hp = 1000, atk = 100, def = 0, spd = 5, mp = 100 };
         def.skills = skills;
         owned = new OwnedCharacter { id = def.id, level = 1 };
         var c = new CombatCharacter(def, owned);

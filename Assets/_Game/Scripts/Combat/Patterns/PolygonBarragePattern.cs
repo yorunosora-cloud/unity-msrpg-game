@@ -18,7 +18,7 @@ public class PolygonBarragePattern : BossPatternModule
         {
             float angle = i * (360f / projectileCount);
             Vector3 dir = Quaternion.Euler(0f, angle, 0f) * Vector3.forward;
-            BossProjectile.Spawn(origin, dir, speed, damage, lifetime);
+            BossProjectile.Spawn(origin, dir, speed, damage, lifetime, ctx.Boss);
             if (delayBetween > 0f)
                 yield return new WaitForSeconds(delayBetween);
         }

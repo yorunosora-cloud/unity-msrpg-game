@@ -13,6 +13,7 @@ public class Telegraph : MonoBehaviour
     float   _radius;
     Vector3 _lineOrigin;
     Vector3 _lineDirection;
+    ISkillTarget _attacker;   // 피해를 준 쪽(패시브 반사 등의 기준). 없으면 null
 
     Renderer _rend;
     static readonly Color BaseColor  = new(1f, 0.15f, 0.1f, 0.45f);
@@ -22,7 +23,7 @@ public class Telegraph : MonoBehaviour
     void OnDisable() => All.Remove(this);
 
     public static Telegraph SpawnLine(Vector3 origin, Vector3 direction,
-                                      float length, float warnTime, int damage)
+                                      float length, float warnTime, int damage, ISkillTarget attacker = null)
     {
         var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
         go.name = "Telegraph_Line";
@@ -39,13 +40,14 @@ public class Telegraph : MonoBehaviour
         t._halfExtents   = new Vector3(0.4f, 0.5f, length * 0.5f);
         t._lineOrigin    = origin;
         t._lineDirection = direction;
+        t._attacker      = attacker;
         t.SetupMaterial();
         t.StartCoroutine(t.Run());
         return t;
     }
 
     public static Telegraph SpawnCircle(Vector3 center, float radius,
-                                        float warnTime, int damage)
+                                        float warnTime, int damage, ISkillTarget attacker = null)
     {
         var go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         go.name = "Telegraph_Circle";
@@ -59,6 +61,7 @@ public class Telegraph : MonoBehaviour
         t._damage   = damage;
         t._isLine   = false;
         t._radius   = radius;
+        t._attacker = attacker;
         t.SetupMaterial();
         t.StartCoroutine(t.Run());
         return t;
@@ -101,7 +104,7 @@ public class Telegraph : MonoBehaviour
             if (!col.CompareTag("Player")) continue;
             var active = PlayerRuntime.Active;
             if (active != null && !active.IsDowned)
-                active.Damage(_damage);
+                active.TakeHit(_damage, _attacker);
         }
     }
 }

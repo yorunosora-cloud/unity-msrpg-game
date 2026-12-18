@@ -26,7 +26,7 @@ public class CombatPassiveTests
         return s;
     }
 
-    static CharacterForm F(string id, bool isDefault = false, int def = 10, int atk = 40)
+    static CharacterForm F(string id, bool isDefault = false, int def = 0, int atk = 40)
         => new CharacterForm { formId = id, nameKo = id, isDefault = isDefault, tint = Color.white,
                                baseStats = new CharacterStats { hp = 500, atk = atk, def = def, spd = 5, mp = 100 } };
 
@@ -34,7 +34,7 @@ public class CombatPassiveTests
     {
         var def = ScriptableObject.CreateInstance<CharacterDef>();
         def.id = "cp" + Random.Range(0, 99999); def.nameKo = "c"; def.rarity = Rarity.N; def.continent = Continent.Physics;
-        def.baseStats = new CharacterStats { hp = 500, atk = 40, def = 10, spd = 5, mp = 100 };
+        def.baseStats = new CharacterStats { hp = 500, atk = 40, def = 0, spd = 5, mp = 100 };
         def.forms = forms; def.skills = skills;
         owned = new OwnedCharacter { id = def.id, level = 1, exp = 0 };
         var c = new CombatCharacter(def, owned);
@@ -411,7 +411,7 @@ public class CombatPassiveTests
     [Test]
     public void FormGatedPassive_OnlyWorksInItsForm()
     {
-        var c = Make(new[] { F("Mass", true), F("Inertia") }, out _, Pas("static", new PassiveSpec
+        var c = Make(new[] { F("Mass", true, def: 10), F("Inertia", def: 10) }, out _, Pas("static", new PassiveSpec
         {
             modifiers = new[] { new PassiveModifierSpec { source = ModifierSource.Constant, stat = StatKind.Def, value = 1.2f } },
         }, formReq: "Mass"));

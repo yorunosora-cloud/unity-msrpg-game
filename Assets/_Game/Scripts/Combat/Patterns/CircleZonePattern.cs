@@ -13,7 +13,7 @@ public class CircleZonePattern : BossPatternModule
         if (ctx?.Player == null) yield break;
         Vector3 center = ctx.Player.position;
         center.y = 0f;
-        Telegraph.SpawnCircle(center, radius, warnTime, damage);
+        Telegraph.SpawnCircle(center, radius, warnTime, damage, ctx.Boss);
         yield return new WaitForSeconds(warnTime + 0.1f);
     }
 }

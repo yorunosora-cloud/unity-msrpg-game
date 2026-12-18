@@ -47,7 +47,7 @@ public class PassiveWorldTests : InputFixtureBase
     {
         var def = ScriptableObject.CreateInstance<CharacterDef>();
         def.id = "pw" + Random.Range(0, 99999); def.nameKo = "c"; def.rarity = Rarity.N; def.continent = Continent.Physics;
-        def.baseStats = new CharacterStats { hp = 5000, atk = 40, def = 10, spd = 5, mp = 100 };
+        def.baseStats = new CharacterStats { hp = 5000, atk = 40, def = 0, spd = 5, mp = 100 };
         def.skills = skills;
         var c = new CombatCharacter(def, new OwnedCharacter { id = def.id, level = 1, exp = 0 });
         for (int i = 0; i < skills.Length; i++) c.Unlock(i);

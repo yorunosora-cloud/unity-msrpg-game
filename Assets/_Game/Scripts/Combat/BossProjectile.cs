@@ -5,11 +5,13 @@ public class BossProjectile : MonoBehaviour
     Vector3 _dir;
     float   _speed;
     int     _damage;
+    ISkillTarget _attacker;
     float   _lifetime;
     float   _elapsed;
 
     public static BossProjectile Spawn(Vector3 pos, Vector3 dir,
-                                       float speed, int damage, float lifetime)
+                                       float speed, int damage, float lifetime,
+                                       ISkillTarget attacker = null)
     {
         var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         go.name = "BossProjectile";
@@ -27,6 +29,7 @@ public class BossProjectile : MonoBehaviour
         p._dir      = dir.normalized;
         p._speed    = speed;
         p._damage   = damage;
+        p._attacker = attacker;
         p._lifetime = lifetime;
         return p;
     }
@@ -44,7 +47,7 @@ public class BossProjectile : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         var active = PlayerRuntime.Active;
         if (active != null && !active.IsDowned)
-            active.Damage(_damage);
+            active.TakeHit(_damage, _attacker);
         Destroy(gameObject);
     }
 }

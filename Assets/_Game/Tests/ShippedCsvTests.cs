@@ -408,8 +408,8 @@ public class ShippedCsvTests
         yield return null;
         int idx = System.Array.FindIndex(def.skills, sk => sk.id == "magneau_s1");
         SkillExecutor.Execute(def.skills[idx], idx, c, origin.transform);
-        int hp = c.Hp; c.TakeHit(100, metal); Assert.AreEqual(50, hp - c.Hp);
-        hp = c.Hp; c.TakeHit(100, elec); Assert.AreEqual(90, hp - c.Hp);
+        int hp = c.Hp; c.TakeHit(100, metal); Assert.AreEqual((int)System.Math.Round(100 * c.DefenseFactor() * 0.5f), hp - c.Hp);
+        hp = c.Hp; c.TakeHit(100, elec); Assert.AreEqual((int)System.Math.Round(100 * c.DefenseFactor() * 0.9f), hp - c.Hp);
         Object.DestroyImmediate(go); Object.DestroyImmediate(go2); Object.DestroyImmediate(origin);
     }
 

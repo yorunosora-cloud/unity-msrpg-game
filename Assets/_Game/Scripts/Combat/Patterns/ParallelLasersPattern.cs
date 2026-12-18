@@ -19,9 +19,9 @@ public class ParallelLasersPattern : BossPatternModule
         toPlayer.Normalize();
         Vector3 perp = Vector3.Cross(toPlayer, Vector3.up).normalized;
 
-        Telegraph.SpawnLine(origin + perp * (separation * 0.5f), toPlayer, length, warnTime, damage);
+        Telegraph.SpawnLine(origin + perp * (separation * 0.5f), toPlayer, length, warnTime, damage, ctx.Boss);
         yield return new WaitForSeconds(stagger);
-        Telegraph.SpawnLine(origin - perp * (separation * 0.5f), toPlayer, length, warnTime - stagger, damage);
+        Telegraph.SpawnLine(origin - perp * (separation * 0.5f), toPlayer, length, warnTime - stagger, damage, ctx.Boss);
         yield return new WaitForSeconds(warnTime - stagger + 0.1f);
     }
 }

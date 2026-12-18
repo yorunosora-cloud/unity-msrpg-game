@@ -9,7 +9,7 @@ public class CombatP2IntegrationTests
         var def = ScriptableObject.CreateInstance<CharacterDef>();
         def.id = name; def.nameKo = name; def.rarity = Rarity.N; def.continent = Continent.Physics;
         def.skills = new SkillDef[0];
-        def.baseStats = new CharacterStats { hp = 200, atk = 100, def = 10, spd = 1, mp = 50 };
+        def.baseStats = new CharacterStats { hp = 200, atk = 100, def = 0, spd = 1, mp = 50 };
         return new CombatCharacter(def, new OwnedCharacter { id = name, level = 1, exp = 0 });
     }
 

@@ -30,7 +30,7 @@ public class CombatP2EffectsTests
         var def = ScriptableObject.CreateInstance<CharacterDef>();
         def.id = name; def.nameKo = name; def.rarity = Rarity.N; def.continent = Continent.Physics;
         def.skills = skills;
-        def.baseStats = new CharacterStats { hp = 200, atk = 20, def = 5, spd = 1, mp = 100 };
+        def.baseStats = new CharacterStats { hp = 200, atk = 20, def = 0, spd = 1, mp = 100 };
         var c = new CombatCharacter(def, new OwnedCharacter { id = name, level = 1, exp = 0 });
         if (skills.Length > 0) c.Unlock(0);
         return c;

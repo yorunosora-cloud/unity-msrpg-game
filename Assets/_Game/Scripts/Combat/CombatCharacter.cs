@@ -616,7 +616,7 @@ public class CombatCharacter
         }
         _sinceHit = 0f;
         var attackEl = attacker != null ? attacker.AttackElement : AttackElement.None;
-        int dmg = (int)Math.Round(rawDamage * StatMultVs(StatKind.DamageTaken, attackEl));
+        int dmg = (int)Math.Round(rawDamage * DefenseFactor() * StatMultVs(StatKind.DamageTaken, attackEl));
         if (dmg < 0) dmg = 0;
         int taken = dmg;                  // 보호막 흡수 전 피해(패시브 반사 등의 기준)
         _store.Add(taken);                // 피해 저장(탄성 퍼텐셜 에너지)
@@ -629,6 +629,13 @@ public class CombatCharacter
         _passives.NotifyHitTaken(new HitInfo { attacker = attacker, damage = taken });
         FireCounters(CounterTrigger.OnHitTaken);
         return dealt;
+    }
+
+    /// <summary>방어력 감소 비율(24번 §3-1): K ÷ (K + DEF), K = 50 × (1 + (레벨−1) × 0.08). 레벨이 올라도 같은 DEF 비율이면 같은 감소율이다.</summary>
+    public float DefenseFactor()
+    {
+        float k = 50f * (1f + (Level - 1) * 0.08f);
+        return k / (k + Math.Max(0, Def));
     }
 
     public void Heal(int amount)
