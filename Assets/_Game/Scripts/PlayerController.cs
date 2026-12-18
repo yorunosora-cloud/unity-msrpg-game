@@ -74,7 +74,9 @@ public class PlayerController : MonoBehaviour
         float moveMult = 1f;
         if (activeChar != null)
         {
-            if (activeChar.Status.IsStunned) { h = 0f; v = 0f; run = false; jump = false; }
+            var st = activeChar.Status;
+            if (st.IsStunned || st.IsRooted) { h = 0f; v = 0f; run = false; jump = false; }   // 기절·속박: 이동 불가(속박은 스킬 가능)
+            else if (st.IsReversed) { h = -h; v = -v; }                                       // 반전: 이동 입력만 반대로
             moveMult = activeChar.MoveSpeedMultiplier;
         }
 

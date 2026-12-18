@@ -208,6 +208,7 @@ public class Enemy : MonoBehaviour, ISkillTarget
             // 공격 범위 밖이면 이동
             if (dist > attackRange)
             {
+                if (Status.IsRooted) return;   // 속박: 이동 불가(범위 안이면 공격은 가능)
                 transform.position += dir * (moveSpeed * Status.Mult(StatKind.MoveSpeed) * Time.deltaTime);
                 if (dir != Vector3.zero)
                     transform.rotation = Quaternion.Slerp(transform.rotation,
@@ -222,7 +223,7 @@ public class Enemy : MonoBehaviour, ISkillTarget
                     _attackTimer = 0f;
                     var active = PlayerRuntime.Active;
                     if (active != null && !active.IsDowned && RollHit())
-                        active.TakeHit(contactDamage, this);   // 받는 피해 배율·보호막 적용, 패시브(반사·작용반작용)가 공격자를 안다
+                        active.TakeHit(Mathf.Max(1, Mathf.RoundToInt(contactDamage * Status.Mult(StatKind.SkillPower))), this);   // 받는 피해 배율·보호막 적용, 패시브(반사·작용반작용)가 공격자를 안다
                 }
             }
         }
@@ -307,7 +308,7 @@ public class Enemy : MonoBehaviour, ISkillTarget
     public void ApplyStatus(StatusEffect effect)
     {
         if (effect == null) return;
-        if (effect.Kind == StatusKind.Stun && ccImmune) return;
+        if ((effect.Kind == StatusKind.Stun || effect.Kind == StatusKind.Root) && ccImmune) return;
         Status.Apply(effect, ownerActive: true);   // 적 측 효과는 예약 개념 없음
     }
 

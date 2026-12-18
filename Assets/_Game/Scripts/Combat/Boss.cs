@@ -47,7 +47,7 @@ public class Boss : MonoBehaviour, ISkillTarget
     public void ApplyStatus(StatusEffect effect)
     {
         if (effect == null) return;
-        if (effect.Kind == StatusKind.Stun && CcImmune) return;
+        if ((effect.Kind == StatusKind.Stun || effect.Kind == StatusKind.Root) && CcImmune) return;
         Status.Apply(effect, ownerActive: true);
     }
 

@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public enum StatKind { Atk, Def, MoveSpeed, DamageTaken, CooldownRate, SkillPower, HitDamage, BasicPower, Accuracy, CounterGain, Evasion }   // SkillPower: 모든 공격 위력 / HitDamage: 다음 타격 배율(소모형) / BasicPower: 기본기 위력   // CooldownRate: 쿨타임 진행 배율(>1이 빠름) / Accuracy: 적 공격 명중률 배율(1=100%, 0.8=80%) / Evasion: 회피율 = 배율 − 1(1.08 → 8%, 2 이상 → 100%)
 
 /// <summary>상태 효과의 동작 종류.</summary>
-public enum StatusKind { StatMod, Dot, Stun, Shield, Reverse }   // Reverse: 이동방향 반전(적 전용)
+public enum StatusKind { StatMod, Dot, Stun, Shield, Reverse, Root, Blind }   // Reverse: 이동 입력 반전 / Root: 속박(이동만 불가) / Blind: 시야 가림(24번 §3-6)
 
 /// <summary>
 /// 시간이 있는 상태 효과 1건 (설계도 22 §4-4).
@@ -23,6 +23,7 @@ public class StatusEffect
     public bool       ConsumeOnHit;        // 다음 공격 행동에서 소모(가속도·양자화)
     public AttackElement ElementMask;      // 비어 있지 않으면 이 공격 속성에만 적용(23-F)
     public bool       ElementInvert;       // true면 이 속성이 아닌 공격에만 적용
+    public string     BlindStyle;          // Blind 전용: 얼룩 모양 이름(능력 종류별, 예: "paint")
 
     // ── 런타임 상태 (Apply/Tick이 관리) ──
     public int   Stacks = 1;
@@ -151,11 +152,38 @@ public class StatusHolder
             if (!AttackElements.Matches(e.ElementMask, e.ElementInvert, attack)) continue;
             m *= Math.Max(0f, 1f + (e.Value - 1f) * e.Stacks);
         }
+        // 조작을 뺏는 효과(기절·속박·반전)가 하나라도 있으면 한 번만: 받는 피해 ×1.2, 주는 피해 ×0.6 (24번 §3-6, OR)
+        if (k == StatKind.DamageTaken && IsControlLost) m *= ControlLostTakenMult;
+        else if (k == StatKind.SkillPower && IsControlLost) m *= ControlLostDealtMult;
         return m;
     }
 
-    /// <summary>이동방향 반전 중인가(적 전용).</summary>
+    public const float ControlLostTakenMult = 1.2f;
+    public const float ControlLostDealtMult = 0.6f;
+
+    /// <summary>이동 입력 반전 중인가.</summary>
     public bool IsReversed => _effects.Exists(e => !e.Pending && e.Kind == StatusKind.Reverse);
+
+    /// <summary>속박 중인가(이동만 불가, 공격·스킬은 가능).</summary>
+    public bool IsRooted => _effects.Exists(e => !e.Pending && e.Kind == StatusKind.Root);
+
+    /// <summary>시야 가림 중인가.</summary>
+    public bool IsBlind => _effects.Exists(e => !e.Pending && e.Kind == StatusKind.Blind);
+
+    /// <summary>시야 가림 얼룩 모양(없으면 null). 여러 개면 가장 오래 남은 것.</summary>
+    public string BlindStyle
+    {
+        get
+        {
+            StatusEffect best = null;
+            foreach (var e in _effects)
+                if (!e.Pending && e.Kind == StatusKind.Blind && (best == null || e.Duration > best.Duration)) best = e;
+            return best?.BlindStyle;
+        }
+    }
+
+    /// <summary>기절·속박·조작 반전 중 하나라도 걸려 있는가(배율은 중복하지 않는다).</summary>
+    public bool IsControlLost => IsStunned || IsRooted || IsReversed;
 
     /// <summary>이로운 상태 효과를 모두 제거한다(버프 해제).</summary>
     public void Dispel() => _effects.RemoveAll(e => e.IsBeneficial);
