@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public enum StatKind { Atk, Def, MoveSpeed, DamageTaken, CooldownRate, SkillPower, HitDamage, BasicPower, Accuracy, CounterGain, Evasion }   // SkillPower: 모든 공격 위력 / HitDamage: 다음 타격 배율(소모형) / BasicPower: 기본기 위력   // CooldownRate: 쿨타임 진행 배율(>1이 빠름) / Accuracy: 적 공격 명중률 배율(1=100%, 0.8=80%) / Evasion: 회피율 = 배율 − 1(1.08 → 8%, 2 이상 → 100%)
 
 /// <summary>상태 효과의 동작 종류.</summary>
-public enum StatusKind { StatMod, Dot, Stun, Shield, Reverse, Root, Blind }   // Reverse: 이동 입력 반전 / Root: 속박(이동만 불가) / Blind: 시야 가림(24번 §3-6)
+public enum StatusKind { StatMod, Dot, Stun, Shield, Reverse, Root, Blind, SkillLock }   // Reverse: 이동 입력 반전 / Root: 속박(이동만 불가) / Blind: 시야 가림(24번 §3-6)
 
 /// <summary>
 /// 시간이 있는 상태 효과 1건 (설계도 22 §4-4).
@@ -184,6 +184,20 @@ public class StatusHolder
 
     /// <summary>기절·속박·조작 반전 중 하나라도 걸려 있는가(배율은 중복하지 않는다).</summary>
     public bool IsControlLost => IsStunned || IsRooted || IsReversed;
+
+    /// <summary>i번 스킬이 잠겨 있는가(Value = 스킬 인덱스).</summary>
+    public bool IsSkillLocked(int i)
+        => _effects.Exists(e => !e.Pending && e.Kind == StatusKind.SkillLock && (int)e.Value == i);
+
+    /// <summary>이로운 효과 하나를 빼앗는다(없으면 null). 대기 중 예약분은 제외.</summary>
+    public StatusEffect TakeBeneficial()
+    {
+        int i = _effects.FindIndex(e => e.IsBeneficial && !e.Pending);
+        if (i < 0) return null;
+        var found = _effects[i];
+        _effects.RemoveAt(i);
+        return found;
+    }
 
     /// <summary>이로운 상태 효과를 모두 제거한다(버프 해제).</summary>
     public void Dispel() => _effects.RemoveAll(e => e.IsBeneficial);

@@ -7,7 +7,8 @@ public enum TelegraphShape { Circle, Line, Sector }
 
 /// <summary>적 공격이 맞았을 때 붙는 부가 효과 (설계도 24 §3-8). 조합 가능.</summary>
 [System.Flags]
-public enum HitEffect { None = 0, Slow = 1, Root = 2, Stun = 4, Reverse = 8, Blind = 16, Pull = 32, Push = 64 }
+public enum HitEffect { None = 0, Slow = 1, Root = 2, Stun = 4, Reverse = 8, Blind = 16, Pull = 32, Push = 64,
+                         SkillLock = 128, StealBuff = 256, Linger = 512, SendAway = 1024 }
 
 /// <summary>예고 도형 1개의 정의. 판정 기하는 순수 계산이라 테스트할 수 있다(XZ 평면).</summary>
 public struct TelegraphSpec
@@ -77,9 +78,26 @@ public struct TelegraphSpec
 /// <summary>적 공격의 부가 효과를 플레이어에게 적용한다.</summary>
 public static class HitEffects
 {
-    public static void Apply(HitEffect fx, CombatCharacter target, Transform tf, Vector3 origin, float distance)
+    public const float SkillLockSeconds = 6f, LingerSeconds = 4f, LingerDamageRatio = 0.5f, SendAwayDistance = 6f;
+
+    public static void Apply(HitEffect fx, CombatCharacter target, Transform tf, Vector3 origin, float distance,
+                             ISkillTarget attacker = null, int damage = 0)
     {
         if (fx == HitEffect.None || target == null) return;
+        if ((fx & HitEffect.SkillLock) != 0) LockRandomSkill(target);
+        if ((fx & HitEffect.StealBuff) != 0)
+        {
+            var stolen = target.Status.TakeBeneficial();
+            if (stolen != null && attacker != null) { stolen.IsBeneficial = false; attacker.ApplyStatus(stolen); }   // 적에게서는 실시간으로 흐른다
+        }
+        if ((fx & HitEffect.Linger) != 0)   // 장판을 벗어나도 남는 지속 피해
+            target.Status.Apply(new StatusEffect { Id = "enemy_linger", Kind = StatusKind.Dot, Value = Mathf.Max(1f, damage * LingerDamageRatio), Duration = LingerSeconds }, true);
+        if ((fx & HitEffect.SendAway) != 0 && tf != null)
+        {
+            Vector3 away = tf.position - origin; away.y = 0f;
+            Vector3 d = away.sqrMagnitude > 1e-4f ? away.normalized : Vector3.back;
+            ForcedMove.Teleport(tf, tf.position + d * SendAwayDistance);
+        }
         if ((fx & HitEffect.Slow)    != 0) Give(target, StatusKind.StatMod, StatKind.MoveSpeed, 0.7f, 2f);
         if ((fx & HitEffect.Root)    != 0) Give(target, StatusKind.Root,    StatKind.Atk, 0f, 1f);
         if ((fx & HitEffect.Stun)    != 0) Give(target, StatusKind.Stun,    StatKind.Atk, 0f, 1f);
@@ -96,6 +114,16 @@ public static class HitEffects
                 ForcedMove.Move(tf, (toOrigin / d) * (pull ? Mathf.Min(dist, d) : -dist), 0.15f);
             }
         }
+    }
+
+    /// <summary>기본기(0번)를 뺀 해금 스킬 하나를 잠근다.</summary>
+    static void LockRandomSkill(CombatCharacter t)
+    {
+        var open = new List<int>();
+        for (int i = 1; t.SkillAt(i) != null; i++) if (t.IsUnlocked(i) && !t.Status.IsSkillLocked(i)) open.Add(i);
+        if (open.Count == 0) return;
+        int pick = open[Random.Range(0, open.Count)];
+        t.Status.Apply(new StatusEffect { Id = "enemy_lock_" + pick, Kind = StatusKind.SkillLock, Value = pick, Duration = SkillLockSeconds }, true);
     }
 
     static void Give(CombatCharacter t, StatusKind kind, StatKind stat, float value, float duration)
@@ -312,6 +340,6 @@ public class Telegraph : MonoBehaviour
         if (_spec.Group != null && !_spec.Group.TryHit(Time.time)) return;
 
         if (damage > 0) active.TakeHit(damage, _spec.Attacker);
-        HitEffects.Apply(_spec.Effects, active, player.transform, _spec.Origin, _spec.DisplaceDistance);
+        HitEffects.Apply(_spec.Effects, active, player.transform, _spec.Origin, _spec.DisplaceDistance, _spec.Attacker, damage);
     }
 }

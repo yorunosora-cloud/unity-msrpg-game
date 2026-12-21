@@ -32,7 +32,7 @@ public class EnemyEffectCodeTests
     [Test] public void EveryShippedEffectCode_IsHandled()
     {
         var known = new[] { "Slow","Root","Stun","Reverse","Blind","Pull","Push","DefUp","SpeedUp","Heal","Stealth","Accel","Curve","SCurve",
-                            "Spiral","Ellipse","Bend90","Delayed","Grow","RandomPos","Teleport","Split","Explode" };
+                            "Spiral","Ellipse","Bend90","Delayed","Grow","RandomPos","Teleport","Split","Explode","SkillLock","StealBuff","Linger","SendAway" };
         var unknown = EnemyCatalog.All.SelectMany(e => EnemyCatalog.AttacksOf(e.id))
             .SelectMany(a => a.EffectCodes.Split(';')).Select(c => c.Trim()).Where(c => c.Length > 0 && !known.Contains(c)).Distinct().ToList();
         Assert.IsEmpty(unknown, string.Join(", ", unknown));

@@ -4,7 +4,7 @@
 enemyId,nameKo,tier,order,attackName,grade,form,damage,damageType,warnSec,cooldownSec,radius,width,length,angle,speed,duration,hits,effects,note,minion,pattern
 physics_newton-palace_normal_inertia-ox,관성 황소,Normal,1,직선돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
 physics_newton-palace_normal_acceleration-carriage,가속도 마차 정령,Normal,1,가속돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Accel,
-physics_newton-palace_normal_reaction-striker,반작용 마주기,Normal,1,반작용튕김,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Push,맞으면 반대로 튕겨 나간 뒤 되받아침
+physics_newton-palace_normal_reaction-striker,반작용 마주기,Normal,1,반작용튕김,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Push,맞으면 반대로 튕겨 나간 뒤 되받아침,,CounterHit
 physics_newton-palace_normal_gravity-apple,만유인력 사과,Normal,1,낙하폭발,Mob,Leap,50,Hit,0.8,3,1.2,,,,,,1,,
 physics_newton-palace_normal_tiny-friction-spirit,작은 마찰력 정령,Normal,1,감쇠장판,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,Slow,
 physics_newton-palace_normal_tiny-elastic-spirit,작은 탄성력 정령,Normal,1,늘임박치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
@@ -184,13 +184,13 @@ chemistry_benzene-temple_hidden_kaereodeoseu,캐러더스,Hidden,2,축합 중합
 chemistry_benzene-temple_hidden_udeuwodeu,우드워드,Hidden,1,복잡한 천연물 합성,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 수십 단계가 순서대로 터지는 긴 연쇄
 chemistry_benzene-temple_hidden_udeuwodeu,우드워드,Hidden,2,고리 반응의 규칙,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
 chemistry_benzene-temple_hidden_rojeolrindeupeuraengkeulrin,로절린드 프랭클린,Hidden,1,탄소의 흑연화 구조 연구,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,연출: 겹겹이 쌓인 층 장판이 한 층씩 벗겨진다
-chemistry_catalyst-furnace_normal_synthesizer,합성체,Normal,1,합체돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,두 마리가 만나면 합쳐져 커지고 단단해짐
+chemistry_catalyst-furnace_normal_synthesizer,합성체,Normal,1,합체돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,두 마리가 만나면 합쳐져 커지고 단단해짐,,Merge
 chemistry_catalyst-furnace_normal_decomposer,분해체,Normal,1,분해박치기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Split,
 chemistry_catalyst-furnace_normal_displacer,치환체,Normal,1,조각투척,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,다른 몬스터의 조각을 빼앗아 던짐
-chemistry_catalyst-furnace_normal_exchanger,복분해체,Normal,1,자리교환,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,Teleport,두 마리가 자리를 맞바꾸며 공격
+chemistry_catalyst-furnace_normal_exchanger,복분해체,Normal,1,자리교환,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,두 마리가 자리를 맞바꾸며 공격,,Exchange
 chemistry_catalyst-furnace_normal_tiny-concentration-doll,작은 농도 인형,Normal,1,구슬발사,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,3,,
 chemistry_catalyst-furnace_normal_tiny-temperature-doll,작은 온도 인형,Normal,1,과열돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Accel,
-chemistry_catalyst-furnace_normal_tiny-surface-doll,작은 표면적 인형,Normal,1,분열협공,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,둘로 쪼개져 협공
+chemistry_catalyst-furnace_normal_tiny-surface-doll,작은 표면적 인형,Normal,1,분열협공,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,둘로 쪼개져 협공,,Flank
 chemistry_catalyst-furnace_miniboss_concentration-doll,농도 인형,MiniBoss,1,분자응집,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,SpeedUp,모은 분자 수만큼 다음 탄 수 증가,,Gather
 chemistry_catalyst-furnace_miniboss_concentration-doll,농도 인형,MiniBoss,2,연속충돌탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,4,,
 chemistry_catalyst-furnace_miniboss_temperature-doll,온도 인형,MiniBoss,1,과열,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,SpeedUp,
@@ -271,7 +271,7 @@ chemistry_spectrum-lighthouse_hidden_matin,마틴,Hidden,1,분배 크로마토�
 chemistry_electron-cloud_normal_principal-spirit,주양자수 정령,Normal,1,크기변화박치기,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,Grow,n이 클수록 크고 느림
 chemistry_electron-cloud_normal_azimuthal-spirit,방위 양자수 정령,Normal,1,모양변형,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,공 모양과 아령 모양에 따라 탄 형태 변화
 chemistry_electron-cloud_normal_magnetic-spirit,자기 양자수 정령,Normal,1,방향전환발사,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,발사 방향이 계속 바뀜
-chemistry_electron-cloud_normal_spin-spirit,스핀 양자수 정령,Normal,1,반대회전협공,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Spiral,두 마리가 반대로 회전
+chemistry_electron-cloud_normal_spin-spirit,스핀 양자수 정령,Normal,1,반대회전협공,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,두 마리가 반대로 회전,,Flank
 chemistry_electron-cloud_normal_tiny-s-vine,작은 s 덩굴,Normal,1,흔들덮침,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
 chemistry_electron-cloud_normal_tiny-p-vine,작은 p 덩굴,Normal,1,아령휘두르기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
 chemistry_electron-cloud_normal_tiny-d-vine,작은 d 덩굴,Normal,1,네잎회전,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,,
@@ -365,7 +365,7 @@ biology_ecosystem-arena_miniboss_trap-vine,포식 덩굴,MiniBoss,2,소화통삼
 biology_ecosystem-arena_miniboss_pack-hunter-wolf,군집 사냥 이리,MiniBoss,1,추격돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,
 biology_ecosystem-arena_miniboss_pack-hunter-wolf,군집 사냥 이리,MiniBoss,2,포효소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"새끼이리 소환 · 2마리, 최대 4마리",biology_ecosystem-arena_normal_wolf-pup
 biology_ecosystem-arena_miniboss_mycelium-decomposer,균사 분해체,MiniBoss,1,균사점령,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
-biology_ecosystem-arena_miniboss_mycelium-decomposer,균사 분해체,MiniBoss,2,부패확산,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Slow,분해 디버프: 장판을 벗어난 뒤에도 4초 지속 피해
+biology_ecosystem-arena_miniboss_mycelium-decomposer,균사 분해체,MiniBoss,2,부패확산,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Slow;Linger,분해 디버프: 장판을 벗어난 뒤에도 4초 지속 피해,,
 biology_ecosystem-arena_hidden_raunkiereu,라운키에르,Hidden,1,겨울눈 위치로 본 식물 생활형,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,"연출: 눈 높이마다 층진 장판, 낮은 눈일수록 오래 남는다"
 biology_ecosystem-arena_hidden_merieom,메리엄,Hidden,1,고도에 따른 생물대,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
 biology_ecosystem-arena_hidden_koepen,쾨펜,Hidden,1,식생을 바탕으로 한 기후 구분,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,연출: 온도·강수에 따라 색이 달라지는 기후대 띠 장판
@@ -402,7 +402,7 @@ biology_mendel-library_normal_crumpled-kernel,쭈글낟알,Normal,1,낟알튕기
 biology_mendel-library_miniboss_wrinkled-pea-giant,주름 완두 거수,MiniBoss,1,주름접기,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
 biology_mendel-library_miniboss_wrinkled-pea-giant,주름 완두 거수,MiniBoss,2,완두탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,3,,
 biology_mendel-library_miniboss_white-eye-fly,흰 눈 초파리,MiniBoss,1,흰눈섬광,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,1,Blind,
-biology_mendel-library_miniboss_white-eye-fly,흰 눈 초파리,MiniBoss,2,연관돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,두 개체가 연결되어 함께 돌진
+biology_mendel-library_miniboss_white-eye-fly,흰 눈 초파리,MiniBoss,2,연관돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,두 개체가 연결되어 함께 돌진,,Linked
 biology_mendel-library_miniboss_crumpled-green-mutant,주름 초록 완두괴물,MiniBoss,1,형질전이,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Teleport,
 biology_mendel-library_miniboss_crumpled-green-mutant,주름 초록 완두괴물,MiniBoss,2,변이증식,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"2마리, 최대 4마리",biology_mendel-library_normal_crumpled-kernel
 biology_mendel-library_hidden_korenseu,코렌스,Hidden,1,멘델 법칙 재발견,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 묻혀 있던 법칙이 땅에서 터져 나온다
@@ -776,7 +776,7 @@ info_puzzle-fortress_normal_integrity-seal,무결성 봉인병,Normal,1,봉인�
 info_puzzle-fortress_normal_availability-ringer,가용성 종지기,Normal,1,요청폭주,Mob,Projectile,50,Hit,0.8,3,,,10,,7,,1,Slow,
 info_puzzle-fortress_normal_auth-gatekeeper,인증 문지기,Normal,1,가로막기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Push,
 info_puzzle-fortress_normal_squire-archer,병졸 궁수,Normal,1,순차사격,Mob,Line,50,Hit,0.8,3,,0.8,8,,,,1,,
-info_puzzle-fortress_normal_squire-thief,병졸 도적,Normal,1,강화훔치기,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,강화 효과를 잠시 훔침
+info_puzzle-fortress_normal_squire-thief,병졸 도적,Normal,1,강화훔치기,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,StealBuff,강화 효과를 잠시 훔침,,
 info_puzzle-fortress_normal_squire-knight,병졸 기사,Normal,1,따라베기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
 info_puzzle-fortress_miniboss_mutant-archer,변이한 궁수,MiniBoss,1,순차사격,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,칸 순서대로 발사,,Lanes:4
 info_puzzle-fortress_miniboss_mutant-archer,변이한 궁수,MiniBoss,2,전칸순차사격,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,긴 암호 발판이 안전지대,,Grid:OneSafe
@@ -928,7 +928,7 @@ info_fork-plaza_miniboss_toll-boss,가격 매기는 수금업자,MiniBoss,2,통�
 info_fork-plaza_miniboss_conflict-bosses,충돌하는 두 두목,MiniBoss,1,난투,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
 info_fork-plaza_miniboss_conflict-bosses,충돌하는 두 두목,MiniBoss,2,덮어쓰기 돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,같은 곳을 노리면 서로 충돌해 약점 노출
 info_fork-plaza_miniboss_broken-link,끊어진 링크 두목,MiniBoss,1,가위질,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
-info_fork-plaza_miniboss_broken-link,끊어진 링크 두목,MiniBoss,2,404 추방,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,Teleport,맞으면 빈 수로로 보내짐
+info_fork-plaza_miniboss_broken-link,끊어진 링크 두목,MiniBoss,2,404 추방,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,SendAway,맞으면 빈 수로로 보내짐,,
 info_fork-plaza_hidden_hopeo,호퍼,Hidden,1,컴파일러,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 말을 기계어로 옮겨 터뜨린다
 info_fork-plaza_hidden_hopeo,호퍼,Hidden,2,말에 가까운 언어,Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,,연출: 사람 말에 가까운 명령이 실행된다
 info_fork-plaza_hidden_baekeoseu,배커스,Hidden,1,포트란,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 수식을 그대로 옮겨 쓴 폭발
@@ -1134,7 +1134,7 @@ math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,MiniBoss,1,
 math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,MiniBoss,2,자리바꿈거미줄,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,장판 위치가 서로 바뀜,,Swap
 math_fermat-library_miniboss_margin-bookworm,여백 책벌레,MiniBoss,1,갉아먹기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,바닥이 앞에서부터 사라짐,,Chain:5
 math_fermat-library_miniboss_margin-bookworm,여백 책벌레,MiniBoss,2,미완의증명,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,연쇄 폭발·끊긴 한 칸 안전(순서를 첫 타 전에 1.5s 표시),,Chain:5:3
-math_logic-highlands_normal_union-beast,합집합 짐승,Normal,1,합쳐들이받기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,둘이 만나면 합쳐져 커짐
+math_logic-highlands_normal_union-beast,합집합 짐승,Normal,1,합쳐들이받기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,둘이 만나면 합쳐져 커짐,,Merge
 math_logic-highlands_normal_intersection-blob,교집합 덩이,Normal,1,겹침폭발,Mob,Burst,80,Hit,0.8,3,2,,,,,,1,,두 원이 겹친 부분,,Intersect
 math_logic-highlands_normal_complement-spirit,여집합 정령,Normal,1,뒤집힌장판,Mob,Burst,50,Hit,0.8,3,2,,,,,,1,,안과 밖이 뒤바뀌는 장판,,InOut
 math_logic-highlands_normal_subset-bird,부분집합 새,Normal,1,품은탄,Mob,Projectile,50,Hit,0.8,3,0.8,,10,,6,,1,,큰 탄 안에 작은 탄,,Nested
@@ -1155,7 +1155,7 @@ info_undernet-abyss_normal_zombie-machine,좀비 기계,Normal,1,물량돌진,Mo
 info_undernet-abyss_miniboss_phishing,피셔,MiniBoss,1,낚아채기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,Pull,
 info_undernet-abyss_miniboss_phishing,피셔,MiniBoss,2,가짜 미끼,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,가짜 중계기·가짜 회복 아이템 기믹
 info_undernet-abyss_miniboss_ransomware,자물쇠지기,MiniBoss,1,암호화 타격,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
-info_undernet-abyss_miniboss_ransomware,자물쇠지기,MiniBoss,2,스킬 인질,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,맞으면 스킬 하나 잠금·백업 장치로 복구
+info_undernet-abyss_miniboss_ransomware,자물쇠지기,MiniBoss,2,스킬 인질,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,SkillLock,맞으면 스킬 하나 잠금·백업 장치로 복구,,
 info_undernet-abyss_miniboss_ddos,디도스 떼,MiniBoss,1,좀비 소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,조종 신호선을 끊으면 정지,info_undernet-abyss_normal_zombie-machine
 info_undernet-abyss_miniboss_ddos,디도스 떼,MiniBoss,2,요청 폭주,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Slow,
 info_undernet-abyss_hidden_kaisareu,카이사르,Hidden,1,글자 밀기 암호,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 글자 세 칸 밀린 암호 폭발

@@ -481,7 +481,7 @@ public class CombatCharacter
     /// </summary>
     public SkillDef CastSkill(int i)
     {
-        if (!CanCast(i)) return null;
+        if (Status.IsSkillLocked(i) || !CanCast(i)) return null;
         var skill = SkillAt(i);
         UseMp(skill.mpCost);
         StartCooldown(i, SkillScaling.EffectiveCooldown(skill, SkillLevel(i)));

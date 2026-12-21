@@ -31,6 +31,11 @@ public class EnemyAttackRunner : MonoBehaviour
     readonly Dictionary<EnemyAttackDef, int> _casts = new();
     int _bonusShots;                  // Gather로 모은 탄
     public const int MaxBonusShots = 3;
+    public const float PartnerRange = 10f, MergeRange = 1.5f, CounterRecoil = 1f;
+    HitGroup _group;                  // 협공 중 둘이 공유하는 피해 묶음
+    bool _merged;
+    /// <summary>협력 패턴(짝이 있어야 하는 것).</summary>
+    public static readonly string[] CoopPatterns = { "Merge", "Exchange", "Linked", "Flank" };
 
     public bool HasAttacks => Attacks != null && Attacks.Count > 0;
 
@@ -38,6 +43,77 @@ public class EnemyAttackRunner : MonoBehaviour
     {
         _enemy = GetComponent<Enemy>();
         _enemy.Died += OnDied;
+        _enemy.Damaged += OnDamaged;
+    }
+
+    /// <summary>CounterHit: 맞으면 반대로 튕겨 나간 뒤 곧바로 되받아친다.</summary>
+    void OnDamaged()
+    {
+        if (_busy || _rest <= 0f || !Attacks.Exists(a => a.Pattern == "CounterHit")) return;
+        var player = GameObject.FindWithTag("Player");
+        if (player == null) return;
+        Vector3 away = transform.position - player.transform.position; away.y = 0f;
+        if (away.sqrMagnitude > 1e-4f) transform.position += away.normalized * CounterRecoil;
+        _rest = 0f;
+    }
+
+    /// <summary>같은 종류의 가장 가까운 살아 있는 짝(PartnerRange 안).</summary>
+    public EnemyAttackRunner FindPartner()
+    {
+        EnemyAttackRunner best = null; float bd = PartnerRange;
+        foreach (var e in Enemy.All)
+        {
+            if (e == null || e == _enemy || e.CatalogId != _enemy.CatalogId || e.Unit == null || e.Unit.IsDead) continue;
+            float d = Vector3.Distance(transform.position, e.transform.position);
+            if (d <= bd && e.TryGetComponent(out EnemyAttackRunner r)) { best = r; bd = d; }
+        }
+        return best;
+    }
+
+    /// <summary>합체: 가까운 같은 종류를 흡수(한 번만).</summary>
+    void TryMerge()
+    {
+        if (_merged || !Attacks.Exists(a => a.Pattern == "Merge")) return;
+        var partner = FindPartner();
+        if (partner == null || partner._merged || Vector3.Distance(transform.position, partner.transform.position) > MergeRange) return;
+        _merged = partner._merged = true;
+        _enemy.Absorb(partner._enemy);
+    }
+
+    /// <summary>짝의 협공 요청: 바쁘지 않으면 같은 공격을 한 번 함께 한다.</summary>
+    public bool Assist(EnemyAttackDef a, Transform player, HitGroup group)
+    {
+        if (_busy || _enemy.Status.IsStunned) return false;
+        StartCoroutine(AssistRun(a, player, group));
+        return true;
+    }
+
+    IEnumerator AssistRun(EnemyAttackDef a, Transform player, HitGroup group)
+    {
+        _busy = true; _group = group;
+        yield return RunOnce(a, player, 0, 1f, 1f);
+        _group = null; _busy = false; _rest = a.CooldownSec;
+    }
+
+    /// <summary>협력 공격의 준비: 자리 바꾸기·협공 위치 잡기·짝 부르기.</summary>
+    void Cooperate(EnemyAttackDef a, Transform player)
+    {
+        if (a.Pattern != "Exchange" && a.Pattern != "Linked" && a.Pattern != "Flank") return;
+        var partner = FindPartner();
+        if (partner == null) return;                       // 짝이 없으면 혼자 공격
+        if (a.Pattern == "Exchange")
+        {
+            var mine = transform.position;
+            transform.position = partner.transform.position;
+            partner.transform.position = mine;
+        }
+        else if (a.Pattern == "Flank")                     // 짝은 플레이어 건너편으로
+        {
+            Vector3 opposite = player.position * 2f - transform.position;
+            partner.transform.position = new Vector3(opposite.x, partner.transform.position.y, opposite.z);
+        }
+        var shared = new HitGroup();
+        if (partner.Assist(a, player, shared)) _group = shared;
     }
 
     /// <summary>사망 시 효과: Split(절반 체력 2마리) / Explode(자리에서 원형 폭발).</summary>
@@ -74,7 +150,9 @@ public class EnemyAttackRunner : MonoBehaviour
 
     void Update()
     {
-        if (!HasAttacks || _busy || _enemy == null || _enemy.Unit == null || _enemy.Unit.IsDead) return;
+        if (!HasAttacks || _enemy == null || _enemy.Unit == null || _enemy.Unit.IsDead) return;
+        TryMerge();
+        if (_busy) return;
         if (_enemy.Status.IsStunned) return;
         if (_rest > 0f) { _rest -= Time.deltaTime; return; }
         var player = GameObject.FindWithTag("Player");
@@ -100,6 +178,7 @@ public class EnemyAttackRunner : MonoBehaviour
         else if (p[0] == "Echo" && num1 > 0f && (cast + 1) % (int)num1 == 0) times = 2;   // n번째마다 한 번 더
         if (p[0] == "Gather") _bonusShots = Mathf.Min(MaxBonusShots, _bonusShots + 1);
 
+        Cooperate(a, player);
         float warnScale = 1f;
         float lengthen = p[0] == "Lengthen" ? Mathf.Min(3f, 1f + 0.5f * cast) : 1f;   // 쓸 때마다 길어짐(최대 3배)
         for (int i = 0; i < times; i++)
@@ -109,6 +188,7 @@ public class EnemyAttackRunner : MonoBehaviour
             if (p[0] == "Halving") warnScale *= 0.5f;
         }
 
+        _group = null;
         _next++;
         _rest = a.CooldownSec;
         _busy = false;
@@ -178,7 +258,7 @@ public class EnemyAttackRunner : MonoBehaviour
         {
             case AttackForm.Strike:
                 Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Sector) { Origin = pos, Direction = dir, Radius = a.TriggerRange * lengthen, Angle = a.Angle > 0f ? a.Angle : 90f,
-                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, Grow = grow, Attacker = _enemy });
+                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, Grow = grow, Group = _group, Attacker = _enemy });
                 yield return new WaitForSeconds(warn + 0.05f);
                 break;
 
@@ -186,7 +266,7 @@ public class EnemyAttackRunner : MonoBehaviour
             {
                 float len = a.TriggerRange;
                 Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Line) { Origin = pos, Direction = dir, Length = len, Width = a.Width > 0f ? a.Width : 1.2f,
-                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, Grow = grow, Attacker = _enemy });
+                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, Grow = grow, Group = _group, Attacker = _enemy });
                 yield return new WaitForSeconds(warn);
                 Vector3 from = transform.position, to = from + dir * len;
                 bool accel = path == TrajectoryKind.Accel;

@@ -28,7 +28,7 @@ public class AttackPatternTests
             {
                 if (a.Pattern.Length == 0) continue;
                 string n = AttackPattern.NameOf(a.Pattern);
-                if (AttackPattern.RunnerPatterns.Contains(n)) continue;
+                if (AttackPattern.RunnerPatterns.Contains(n) || EnemyAttackRunner.CoopPatterns.Contains(n) || n == "CounterHit") continue;
                 Assert.IsTrue(AttackPattern.ShapePatterns.Contains(n) || AttackPattern.ShotPatterns.Contains(n), e.id + " " + a.Pattern);
                 Assert.IsNotEmpty(AttackPattern.Build(a.Pattern, Ctx(a)), e.id + " " + a.Pattern);
             }

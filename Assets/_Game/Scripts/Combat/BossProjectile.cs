@@ -62,7 +62,7 @@ public class BossProjectile : MonoBehaviour
         if (active != null && !active.IsDowned && (_damage > 0 || _effects != HitEffect.None) && (_group == null || _group.TryHit(Time.time)))
         {
             if (_damage > 0) active.TakeHit(_damage, _attacker);
-            HitEffects.Apply(_effects, active, other.transform, transform.position, 0f);
+            HitEffects.Apply(_effects, active, other.transform, transform.position, 0f, _attacker, _damage);
         }
         Destroy(gameObject);
     }

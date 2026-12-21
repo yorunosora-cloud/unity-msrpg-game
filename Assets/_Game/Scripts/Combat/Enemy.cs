@@ -373,6 +373,7 @@ public class Enemy : MonoBehaviour, ISkillTarget
 
         // HP바 갱신
         _hpBar?.SetFraction(_unit.HpFraction);
+        if (!_unit.IsDead) Damaged?.Invoke();
 
         // 피격 플래시 (흰색)
         if (_bodyRenderer != null)
@@ -393,6 +394,18 @@ public class Enemy : MonoBehaviour, ISkillTarget
 
     /// <summary>처치된 순간(분열·폭발 등). 리스폰 정리(Destroy)에는 울리지 않는다.</summary>
     public event System.Action Died;
+    /// <summary>피해를 받고도 살아 있을 때.</summary>
+    public event System.Action Damaged;
+
+    /// <summary>다른 개체를 흡수해 커지고 단단해진다(처치 보상 없이 상대가 사라진다).</summary>
+    public void Absorb(Enemy other)
+    {
+        if (other == null || other == this || _unit == null || other._unit == null) return;
+        _unit = new EnemyUnit(_unit.MaxHp + other._unit.MaxHp, Mathf.RoundToInt(_unit.Def * 1.3f), _unit.Weakness, _unit.ExpReward + other._unit.ExpReward);
+        _hpBar?.SetFraction(1f);
+        transform.localScale *= 1.4f;
+        Destroy(other.gameObject);
+    }
 
     public void Heal(int amount)
     {
