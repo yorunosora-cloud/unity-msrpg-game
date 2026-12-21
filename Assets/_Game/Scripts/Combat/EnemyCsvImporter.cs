@@ -92,6 +92,7 @@ public static class EnemyCsvImporter
                 EffectCodes = r.Str("effects"),
                 Note = r.Str("note"),
                 Minion = r.Str("minion"),
+                Pattern = r.Str("pattern"),
             };
             if (!map.TryGetValue(id, out var list)) map[id] = list = new List<EnemyAttackDef>();
             list.Add(a);

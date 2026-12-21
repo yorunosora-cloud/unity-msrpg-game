@@ -26,6 +26,12 @@ public struct TelegraphSpec
     public HitEffect Effects;
     public float   DisplaceDistance;   // Pull/Push 거리(0이면 3)
     public ISkillTarget Attacker;
+    public float   InnerRadius;     // Circle: 이 안쪽은 안전(고리)
+    public bool    RequireSecond;   // Circle: Second 원과 겹친 부분만
+    public Vector3 Second;
+    public bool    Moves;           // 예고 절반에 MoveTo로 자리를 옮긴다
+    public Vector3 MoveTo;
+    public HitGroup Group;          // 같은 시전의 다른 조각과 피해를 공유
     public bool    Grow;            // 예고 동안 커짐 / 지속 장판은 시간이 지나며 반경 GrowMax배
     public float   OrbitRadius;     // >0이면 지속 장판이 처음 위치 둘레를 돌며 조여든다
 
@@ -42,7 +48,13 @@ public struct TelegraphSpec
         switch (Shape)
         {
             case TelegraphShape.Circle:
-                return d.magnitude <= Radius + margin;
+            {
+                if (d.magnitude > Radius + margin) return false;
+                if (InnerRadius > 0f && d.magnitude < InnerRadius - margin) return false;
+                if (!RequireSecond) return true;
+                Vector3 d2 = p - Second; d2.y = 0f;
+                return d2.magnitude <= Radius + margin;
+            }
             case TelegraphShape.Line:
             {
                 if (fwd.sqrMagnitude < 1e-6f) return false;
@@ -147,6 +159,12 @@ public class Telegraph : MonoBehaviour
                 go.transform.rotation = spec.Direction.sqrMagnitude > 1e-6f
                                       ? Quaternion.LookRotation(new Vector3(spec.Direction.x, 0f, spec.Direction.z)) : Quaternion.identity;
                 break;
+            case TelegraphShape.Circle when spec.InnerRadius > 0f:
+                go = new GameObject();
+                go.AddComponent<MeshFilter>().sharedMesh = BuildRingMesh(spec.InnerRadius, spec.Radius);
+                go.AddComponent<MeshRenderer>();
+                go.transform.position = spec.Origin;
+                break;
             default:
                 go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
                 go.transform.position   = spec.Origin;
@@ -161,7 +179,31 @@ public class Telegraph : MonoBehaviour
         t._spec = spec;
         t.SetupMaterial();
         t.StartCoroutine(t.Run());
+        if (spec.RequireSecond)   // 두 번째 원(겉모양만)
+            SpawnCircle(spec.Second, spec.Radius, spec.WarnTime, 0);
         return t;
+    }
+
+    public static Mesh BuildRingMesh(float inner, float outer, int segments = 32)
+    {
+        var verts = new Vector3[(segments + 1) * 2];
+        var tris  = new int[segments * 6];
+        for (int i = 0; i <= segments; i++)
+        {
+            float a = 2f * Mathf.PI * i / segments;
+            var u = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
+            verts[i * 2] = u * inner; verts[i * 2 + 1] = u * outer;
+        }
+        for (int i = 0; i < segments; i++)
+        {
+            int v = i * 2, k = i * 6;
+            tris[k] = v; tris[k + 1] = v + 1; tris[k + 2] = v + 3;
+            tris[k + 3] = v; tris[k + 4] = v + 3; tris[k + 5] = v + 2;
+        }
+        var m = new Mesh { name = "TelegraphRing" };
+        m.vertices = verts; m.triangles = tris;
+        m.RecalculateNormals(); m.RecalculateBounds();
+        return m;
     }
 
     /// <summary>부채꼴 메쉬(위에서 볼 때 앞면). 정면 = +Z, 각도는 정면 기준 좌우로 angle/2.</summary>
@@ -198,7 +240,14 @@ public class Telegraph : MonoBehaviour
 
     IEnumerator Run()
     {
-        if (_spec.Grow && _spec.ZoneDuration <= 0f)
+        if (_spec.Moves)
+        {
+            yield return new WaitForSeconds(_spec.WarnTime * 0.5f);
+            _spec.Origin = _spec.MoveTo;
+            transform.position = new Vector3(_spec.MoveTo.x, 0.05f, _spec.MoveTo.z);
+            yield return new WaitForSeconds(_spec.WarnTime * 0.3f);
+        }
+        else if (_spec.Grow && _spec.ZoneDuration <= 0f)
         {
             // 작게 시작해 예고 끝에 실제 크기가 된다(판정은 실제 크기)
             Vector3 full = transform.localScale;
@@ -260,6 +309,7 @@ public class Telegraph : MonoBehaviour
         if (active == null || active.IsDowned) return;
         var player = GameObject.FindWithTag("Player");
         if (player == null || !_spec.Contains(player.transform.position, PlayerMargin)) return;
+        if (_spec.Group != null && !_spec.Group.TryHit(Time.time)) return;
 
         if (damage > 0) active.TakeHit(damage, _spec.Attacker);
         HitEffects.Apply(_spec.Effects, active, player.transform, _spec.Origin, _spec.DisplaceDistance);

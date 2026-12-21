@@ -7,6 +7,7 @@ public class BossProjectile : MonoBehaviour
     int     _damage;
     ISkillTarget _attacker;
     HitEffect    _effects;
+    HitGroup     _group;
     TrajectoryKind _kind;
     Vector3 _origin;
     float   _range, _bendSign;
@@ -16,7 +17,7 @@ public class BossProjectile : MonoBehaviour
     public static BossProjectile Spawn(Vector3 pos, Vector3 dir,
                                        float speed, int damage, float lifetime,
                                        ISkillTarget attacker = null, HitEffect effects = HitEffect.None, float radius = 0.35f,
-                                       TrajectoryKind kind = TrajectoryKind.Straight, float bendSign = 1f)
+                                       TrajectoryKind kind = TrajectoryKind.Straight, float bendSign = 1f, HitGroup group = null)
     {
         var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         go.name = "BossProjectile";
@@ -36,6 +37,7 @@ public class BossProjectile : MonoBehaviour
         p._damage   = damage;
         p._attacker = attacker;
         p._effects  = effects;
+        p._group    = group;
         p._kind     = kind;
         p._origin   = pos;
         p._range    = speed * lifetime;   // 직선 사거리(타원은 lifetime을 2배로 넘기지 않는다)
@@ -57,9 +59,9 @@ public class BossProjectile : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         var active = PlayerRuntime.Active;
-        if (active != null && !active.IsDowned)
+        if (active != null && !active.IsDowned && (_damage > 0 || _effects != HitEffect.None) && (_group == null || _group.TryHit(Time.time)))
         {
-            active.TakeHit(_damage, _attacker);
+            if (_damage > 0) active.TakeHit(_damage, _attacker);
             HitEffects.Apply(_effects, active, other.transform, transform.position, 0f);
         }
         Destroy(gameObject);

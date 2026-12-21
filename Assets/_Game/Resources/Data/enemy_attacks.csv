@@ -1,7 +1,7 @@
 ﻿# 잡몹·중간보스 공격 데이터 (1행 = 공격 1건). 기준·코드값 설명: 설계도/24_전투-밸런스-기준.md
 # damage는 Lv1 원본값(DEF 감소 전). damageType: Hit(1회, hits가 2 이상이면 합계) / PerSecond(지속 장판 초당) / None
 # 새 적을 enemy_catalog.csv에 추가하면 여기에도 행을 넣을 것
-enemyId,nameKo,tier,order,attackName,grade,form,damage,damageType,warnSec,cooldownSec,radius,width,length,angle,speed,duration,hits,effects,note,minion
+enemyId,nameKo,tier,order,attackName,grade,form,damage,damageType,warnSec,cooldownSec,radius,width,length,angle,speed,duration,hits,effects,note,minion,pattern
 physics_newton-palace_normal_inertia-ox,관성 황소,Normal,1,직선돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
 physics_newton-palace_normal_acceleration-carriage,가속도 마차 정령,Normal,1,가속돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Accel,
 physics_newton-palace_normal_reaction-striker,반작용 마주기,Normal,1,반작용튕김,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Push,맞으면 반대로 튕겨 나간 뒤 되받아침
@@ -55,7 +55,7 @@ physics_light-station_normal_wild-em-rose,야생 전자기 장미,Normal,1,가�
 physics_light-station_normal_capacitor-bug,커패시터 벌레,Normal,1,축전방전,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,,충전하는 동안 예고
 physics_light-station_normal_tangled-wire-bush,뒤엉킨 전선 덤불,Normal,1,감전접촉,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Slow,
 physics_light-station_normal_tiny-coil-rose,작은 코일 장미,Normal,1,유도방전,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
-physics_light-station_normal_tiny-cross-wing-bird,작은 직교날개 새,Normal,1,직교파동,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,2,,서로 수직인 두 방향
+physics_light-station_normal_tiny-cross-wing-bird,작은 직교날개 새,Normal,1,직교파동,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,2,,서로 수직인 두 방향,,Fan:2:90
 physics_light-station_normal_tiny-relay-symbiote,작은 송수신 공생체,Normal,1,원격불꽃,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,RandomPos,짝에게서 떨어진 위치에 불꽃
 physics_light-station_miniboss_coil-rose,코일 장미,MiniBoss,1,덩굴방전,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
 physics_light-station_miniboss_coil-rose,코일 장미,MiniBoss,2,코일속박,Strong,Strike,240,Hit,1.5,2.5,,,3.5,120,,,1,Root,원본 유형은 '강화'였으나 속박 공격으로 처리
@@ -101,7 +101,7 @@ chemistry_periodic-cathedral_normal_tiny-gallium-statue,작은 갈륨 성상,Nor
 chemistry_periodic-cathedral_miniboss_oxygen-statue,산소 성상,MiniBoss,1,연소장판,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
 chemistry_periodic-cathedral_miniboss_oxygen-statue,산소 성상,MiniBoss,2,불길확산,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Grow,
 chemistry_periodic-cathedral_miniboss_sodium-statue,나트륨 성상,MiniBoss,1,물폭발,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,1,,
-chemistry_periodic-cathedral_miniboss_sodium-statue,나트륨 성상,MiniBoss,2,반복박자,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Delayed,8번째마다 같은 공격 반복
+chemistry_periodic-cathedral_miniboss_sodium-statue,나트륨 성상,MiniBoss,2,반복박자,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Delayed,8번째마다 같은 공격 반복,,Echo:8
 chemistry_periodic-cathedral_miniboss_gallium-statue,갈륨 성상,MiniBoss,1,융해,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
 chemistry_periodic-cathedral_miniboss_gallium-statue,갈륨 성상,MiniBoss,2,재응고,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
 chemistry_periodic-cathedral_hidden_boil,보일,Hidden,1,원소를 실험으로 정의,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 시험관 속 물질을 더 쪼갤 수 없을 때까지 연달아 터뜨린다
@@ -191,7 +191,7 @@ chemistry_catalyst-furnace_normal_exchanger,복분해체,Normal,1,자리교환,M
 chemistry_catalyst-furnace_normal_tiny-concentration-doll,작은 농도 인형,Normal,1,구슬발사,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,3,,
 chemistry_catalyst-furnace_normal_tiny-temperature-doll,작은 온도 인형,Normal,1,과열돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Accel,
 chemistry_catalyst-furnace_normal_tiny-surface-doll,작은 표면적 인형,Normal,1,분열협공,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,둘로 쪼개져 협공
-chemistry_catalyst-furnace_miniboss_concentration-doll,농도 인형,MiniBoss,1,분자응집,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,SpeedUp,모은 분자 수만큼 다음 탄 수 증가
+chemistry_catalyst-furnace_miniboss_concentration-doll,농도 인형,MiniBoss,1,분자응집,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,SpeedUp,모은 분자 수만큼 다음 탄 수 증가,,Gather
 chemistry_catalyst-furnace_miniboss_concentration-doll,농도 인형,MiniBoss,2,연속충돌탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,4,,
 chemistry_catalyst-furnace_miniboss_temperature-doll,온도 인형,MiniBoss,1,과열,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,SpeedUp,
 chemistry_catalyst-furnace_miniboss_temperature-doll,온도 인형,MiniBoss,2,열장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
@@ -277,10 +277,10 @@ chemistry_electron-cloud_normal_tiny-p-vine,작은 p 덩굴,Normal,1,아령휘�
 chemistry_electron-cloud_normal_tiny-d-vine,작은 d 덩굴,Normal,1,네잎회전,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,,
 chemistry_electron-cloud_miniboss_s-vine,s 오비탈 덩굴,MiniBoss,1,흔들리는위치,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,Teleport,
 chemistry_electron-cloud_miniboss_s-vine,s 오비탈 덩굴,MiniBoss,2,구형확산,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Grow,
-chemistry_electron-cloud_miniboss_p-vine,p 오비탈 덩굴,MiniBoss,1,세방향아령,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,3,,가운데 마디는 안전
-chemistry_electron-cloud_miniboss_p-vine,p 오비탈 덩굴,MiniBoss,2,마디틈,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,마디 틈만 안전
+chemistry_electron-cloud_miniboss_p-vine,p 오비탈 덩굴,MiniBoss,1,세방향아령,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,3,,가운데 마디는 안전,,Ring:0.4
+chemistry_electron-cloud_miniboss_p-vine,p 오비탈 덩굴,MiniBoss,2,마디틈,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,마디 틈만 안전,,Lobes:2
 chemistry_electron-cloud_miniboss_d-vine,d 오비탈 덩굴,MiniBoss,1,네잎회전,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,4,Spiral,
-chemistry_electron-cloud_miniboss_d-vine,d 오비탈 덩굴,MiniBoss,2,교차마디,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,두 마디면 틈만 안전
+chemistry_electron-cloud_miniboss_d-vine,d 오비탈 덩굴,MiniBoss,2,교차마디,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,두 마디면 틈만 안전,,Lobes:4
 chemistry_electron-cloud_hidden_tomseun,톰슨,Hidden,1,전자 발견,Normal,Projectile,200,Hit,1.25,3,,0.8,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
 chemistry_electron-cloud_hidden_tomseun,톰슨,Hidden,2,박힌 전자 모형,Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,,연출: 건포도처럼 박힌 점들이 모두 함께 터진다
 chemistry_electron-cloud_hidden_reodeopeodeu,러더퍼드,Hidden,1,핵 원자 모형,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 가운데가 꽉 찬 핵 폭발과 되튕기는 입자
@@ -438,8 +438,8 @@ biology_anatomy-sanctum_normal_tiny-dividing-cell,작은 세포 덩어리,Normal
 biology_anatomy-sanctum_miniboss_plant-anatomy-model,잎맥 거인,MiniBoss,1,뿌리뻗기,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
 biology_anatomy-sanctum_miniboss_plant-anatomy-model,잎맥 거인,MiniBoss,2,잎부채질,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Push,
 biology_anatomy-sanctum_miniboss_animal-anatomy-model,근육 거인,MiniBoss,1,근육수축돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
-biology_anatomy-sanctum_miniboss_animal-anatomy-model,근육 거인,MiniBoss,2,신경충격,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,충격이 선을 따라 이동
-biology_anatomy-sanctum_miniboss_dividing-cell-model,분열하는 세포 덩어리,MiniBoss,1,세포분열,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,2,,둘로 갈라져 동시 공격
+biology_anatomy-sanctum_miniboss_animal-anatomy-model,근육 거인,MiniBoss,2,신경충격,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,충격이 선을 따라 이동,,Chain:4
+biology_anatomy-sanctum_miniboss_dividing-cell-model,분열하는 세포 덩어리,MiniBoss,1,세포분열,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,2,,둘로 갈라져 동시 공격,,Pair
 biology_anatomy-sanctum_miniboss_dividing-cell-model,분열하는 세포 덩어리,MiniBoss,2,핵막붕괴,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Grow,
 biology_anatomy-sanctum_hidden_huk,훅,Hidden,1,세포라는 이름,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,연출: 작은 방 모양 칸이 코르크처럼 가득 찬 장판
 biology_anatomy-sanctum_hidden_reiuenhuk,레이우엔훅,Hidden,1,미생물·정자 관찰,Normal,Projectile,200,Hit,1.25,3,,0.8,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
@@ -485,7 +485,7 @@ biology_double-helix-palace_miniboss_helix-eagle-weapon,나선 독수리,MiniBos
 biology_double-helix-palace_miniboss_transcription-weapon,mRNA 파수꾼,MiniBoss,1,전사빔,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,Delayed,
 biology_double-helix-palace_miniboss_transcription-weapon,mRNA 파수꾼,MiniBoss,2,단백질탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,3,,
 biology_double-helix-palace_miniboss_twin-helix-guardian,이중나선 수호자,MiniBoss,1,쌍나선회전,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Spiral,
-biology_double-helix-palace_miniboss_twin-helix-guardian,이중나선 수호자,MiniBoss,2,염기쌍폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,3,,염기쌍 연결선 폭발
+biology_double-helix-palace_miniboss_twin-helix-guardian,이중나선 수호자,MiniBoss,2,염기쌍폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,3,,염기쌍 연결선 폭발,,Rungs:4
 biology_double-helix-palace_hidden_misyereu,미셰르,Hidden,1,핵산(뉴클레인) 발견,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 붕대 속 흰 침전이 터진다
 biology_double-helix-palace_hidden_kosel,코셀,Hidden,1,염기의 확인,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 다섯 글자 중 하나가 정해진 자리에서 터진다
 biology_double-helix-palace_hidden_rebin,레빈,Hidden,1,당·인산·염기의 뉴클레오타이드,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,연출: 당·인산·염기 세 조각이 줄로 이어진다
@@ -516,7 +516,7 @@ biology_crispr-lab_normal_editing-drone,편집드론,Normal,1,편집빔,Mob,Line
 biology_crispr-lab_normal_tiny-cut-fragment,작은 잘린 가닥,Normal,1,파편박치기,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
 biology_crispr-lab_normal_tiny-misinsert-piece,작은 오삽입 키메라,Normal,1,조각튕기기,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,,
 biology_crispr-lab_normal_tiny-mutant-editor,작은 편집 괴수,Normal,1,돌발폭발,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,RandomPos,
-biology_crispr-lab_miniboss_cut-fragment,잘린 가닥 괴물,MiniBoss,1,파편투척,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,3,,부채꼴
+biology_crispr-lab_miniboss_cut-fragment,잘린 가닥 괴물,MiniBoss,1,파편투척,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,3,,부채꼴,,Fan:3:60
 biology_crispr-lab_miniboss_cut-fragment,잘린 가닥 괴물,MiniBoss,2,절단선,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,,
 biology_crispr-lab_miniboss_misinsert-composite,오삽입 키메라,MiniBoss,1,불규칙융합,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,RandomPos,
 biology_crispr-lab_miniboss_misinsert-composite,오삽입 키메라,MiniBoss,2,삽입돌출,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Delayed,바닥에서 조각이 솟음
@@ -594,7 +594,7 @@ earthsci_pangea-ruins_miniboss_rift-rock-giant,균열 암석 거인,MiniBoss,1,�
 earthsci_pangea-ruins_miniboss_rift-rock-giant,균열 암석 거인,MiniBoss,2,균열장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
 earthsci_pangea-ruins_miniboss_vent-chimney,열수구 굴뚝 괴물,MiniBoss,1,광물분출,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,3,,
 earthsci_pangea-ruins_miniboss_vent-chimney,열수구 굴뚝 괴물,MiniBoss,2,압력파폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
-earthsci_pangea-ruins_miniboss_twin-magnetite,쌍둥자철석,MiniBoss,1,대칭공격,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,2,,두 개체가 대칭 위치에서 동시 공격
+earthsci_pangea-ruins_miniboss_twin-magnetite,쌍둥자철석,MiniBoss,1,대칭공격,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,2,,두 개체가 대칭 위치에서 동시 공격,,Mirror
 earthsci_pangea-ruins_miniboss_twin-magnetite,쌍둥자철석,MiniBoss,2,확장밀어내기,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Push,추가(초안) · 해령에서 양쪽으로 벌어지는 지각. 중심선에서 좌우 대칭으로 밀어냄
 earthsci_pangea-ruins_hidden_oreutelriuseu,오르텔리우스,Hidden,1,해안선이 맞물림을 지적,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 맞물리는 두 해안선 모양이 서로를 향해 터진다
 earthsci_pangea-ruins_hidden_jwiseu,쥐스,Hidden,1,곤드와나,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,연출: 남쪽 대륙들이 한 덩어리로 이어진 거대 장판
@@ -633,7 +633,7 @@ earthsci_pyramid-observatory_normal_lone-moon,홀로위성,Normal,1,위성돌진
 earthsci_pyramid-observatory_normal_short-tail-comet,짧은꼬리혜성,Normal,1,타원돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Ellipse,
 earthsci_pyramid-observatory_miniboss_drifting-sun,떠도는 소형 태양,MiniBoss,1,공전장판조임,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Spiral,공전 장판이 점점 조여듦
 earthsci_pyramid-observatory_miniboss_drifting-sun,떠도는 소형 태양,MiniBoss,2,플레어분출,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Push,추가(초안) · 태양 플레어. 자기 주위로 폭발해 바깥으로 밀어냄
-earthsci_pyramid-observatory_miniboss_jovian-moons,목성 위성 무리,MiniBoss,1,시차위성돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,4,,안쪽 위성부터 순차 돌진
+earthsci_pyramid-observatory_miniboss_jovian-moons,목성 위성 무리,MiniBoss,1,시차위성돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,4,,안쪽 위성부터 순차 돌진,,Repeat:3
 earthsci_pyramid-observatory_miniboss_jovian-moons,목성 위성 무리,MiniBoss,2,그림자통과,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,,추가(초안) · 목성 위성의 그림자가 표면을 지나가는 현상. 직선 타격
 earthsci_pyramid-observatory_miniboss_elliptical-comet,타원 궤도 혜성,MiniBoss,1,근일점돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,Ellipse;Accel,
 earthsci_pyramid-observatory_miniboss_elliptical-comet,타원 궤도 혜성,MiniBoss,2,꼬리분출,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Slow,추가(초안) · 태양에 가까워질 때 길어지는 혜성 꼬리. 느려지게 하는 잔해 장판
@@ -703,7 +703,7 @@ earthsci_tectonic-mountain-temple_normal_baby-tremor-fossil,아기 진동 화석
 earthsci_tectonic-mountain-temple_normal_fossil-sprout,화석새순,Normal,1,체감진동,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,,
 earthsci_tectonic-mountain-temple_miniboss_fossil-amphibian,화석 양서류,MiniBoss,1,근접돌진,Normal,Charge,160,Hit,1.0,2.5,,2,10,,,,1,,
 earthsci_tectonic-mountain-temple_miniboss_fossil-amphibian,화석 양서류,MiniBoss,2,물웅덩이장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
-earthsci_tectonic-mountain-temple_miniboss_tremor-fossil-dragon,진동 화석룡,MiniBoss,1,단계별진동파,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,3,Grow,약·중·강 순차 발동
+earthsci_tectonic-mountain-temple_miniboss_tremor-fossil-dragon,진동 화석룡,MiniBoss,1,단계별진동파,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,3,Grow,약·중·강 순차 발동,,Waves:3:1.5
 earthsci_tectonic-mountain-temple_miniboss_tremor-fossil-dragon,진동 화석룡,MiniBoss,2,본진강타,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,추가(초안) · 가장 큰 지진인 본진. 크게 뛰어올라 내리찍음
 earthsci_tectonic-mountain-temple_miniboss_impact-fossil-plant,체감 화석초,MiniBoss,1,떨어지는꼬투리,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,1,,진도 척도의 물건 낙하 묘사
 earthsci_tectonic-mountain-temple_miniboss_impact-fossil-plant,체감 화석초,MiniBoss,2,여진,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Slow,추가(초안) · 본진 뒤에 이어지는 약한 지진. 주위를 흔들어 느려지게 함
@@ -731,15 +731,15 @@ earthsci_tectonic-mountain-temple_hidden_jaegeo,재거,Hidden,1,화산 관측소
 earthsci_tectonic-mountain-temple_hidden_jojidawin,조지 다윈,Hidden,1,지구를 일그러뜨리는 조석,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
 earthsci_tectonic-mountain-temple_hidden_jojidawin,조지 다윈,Hidden,2,달의 진화 계산,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,,연출: 달이 서서히 멀어지며 장판이 커진다
 math_forest-algebra_normal_unknown-vine,미지수 덩굴,Normal,1,채찍질,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
-math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,1,무한도약,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,4,,간격이 절반씩 줄어드는 연속 도약
-math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,2,대각선의숨결,Strong,Burst,240,Hit,1.5,2.5,1.5,,,,,,4,Delayed,바닥 수 격자의 대각선 칸이 순서대로 폭발(순서를 첫 타 전에 1.5s 표시)
+math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,1,무한도약,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,4,,간격이 절반씩 줄어드는 연속 도약,,Halving:4
+math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,2,대각선의숨결,Strong,Burst,240,Hit,1.5,2.5,1.5,,,,,,4,Delayed,바닥 수 격자의 대각선 칸이 순서대로 폭발(순서를 첫 타 전에 1.5s 표시),,Grid:Diag
 info_turing-tower_normal_read-scanner,읽기 스캐너,Normal,1,위치읽기,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,Delayed,읽었던 위치를 잠시 뒤 공격
 info_turing-tower_normal_write-nib,쓰기 펜촉,Normal,1,기호쓰기,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
 info_turing-tower_normal_move-arrow,이동 화살,Normal,1,칸이동돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
 info_turing-tower_normal_halt-sign,정지 표지기,Normal,1,정지속박,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Root,
 info_turing-tower_normal_tiny-noise-golem,작은 신호 골렘,Normal,1,비트반전탄,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,1,Reverse,
 info_turing-tower_normal_tiny-twin-unit,작은 쌍둥이 장치,Normal,1,신호전달,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,,신호를 가로막으면 경직
-info_turing-tower_normal_tiny-loop-snake,작은 꼬리 문 뱀,Normal,1,반복돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,2,,같은 돌진 반복
+info_turing-tower_normal_tiny-loop-snake,작은 꼬리 문 뱀,Normal,1,반복돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,2,,같은 돌진 반복,,Repeat:2
 info_turing-tower_miniboss_noise-golem,지직거리는 신호 골렘,MiniBoss,1,비트반전탄,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,1,Reverse,
 info_turing-tower_miniboss_noise-golem,지직거리는 신호 골렘,MiniBoss,2,잡음장막,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Blind,오류 정정 장치를 밟으면 장막 제거
 info_turing-tower_miniboss_cpu-memory-twins,연산·기억 장치 쌍둥이,MiniBoss,1,신호전달,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,1,,신호를 가로막으면 약점 노출
@@ -778,8 +778,8 @@ info_puzzle-fortress_normal_auth-gatekeeper,인증 문지기,Normal,1,가로막�
 info_puzzle-fortress_normal_squire-archer,병졸 궁수,Normal,1,순차사격,Mob,Line,50,Hit,0.8,3,,0.8,8,,,,1,,
 info_puzzle-fortress_normal_squire-thief,병졸 도적,Normal,1,강화훔치기,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,강화 효과를 잠시 훔침
 info_puzzle-fortress_normal_squire-knight,병졸 기사,Normal,1,따라베기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
-info_puzzle-fortress_miniboss_mutant-archer,변이한 궁수,MiniBoss,1,순차사격,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,칸 순서대로 발사
-info_puzzle-fortress_miniboss_mutant-archer,변이한 궁수,MiniBoss,2,전칸순차사격,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,긴 암호 발판이 안전지대
+info_puzzle-fortress_miniboss_mutant-archer,변이한 궁수,MiniBoss,1,순차사격,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,칸 순서대로 발사,,Lanes:4
+info_puzzle-fortress_miniboss_mutant-archer,변이한 궁수,MiniBoss,2,전칸순차사격,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,긴 암호 발판이 안전지대,,Grid:OneSafe
 info_puzzle-fortress_miniboss_mutant-thief,변이한 도적,MiniBoss,1,스탯훔치기,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
 info_puzzle-fortress_miniboss_mutant-thief,변이한 도적,MiniBoss,2,가로채기,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,암호화 데이터로 유인됨
 info_puzzle-fortress_miniboss_mutant-knight,변이한 기사,MiniBoss,1,검술연마,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,nonce 획득 후 가장 약한 기록 공격을 느리게 반복
@@ -818,11 +818,11 @@ info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,2,퀵 정�
 info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,3,합병 정렬,Normal,Charge,120,Hit,1.0,2.5,,2,10,,,,1,,5종 순환·24번 예외(개별 피해 낮춤)
 info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,4,선택 정렬,Normal,Leap,120,Hit,1.0,2.5,1.8,,,,,,1,,5종 순환·24번 예외(개별 피해 낮춤)
 info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,5,삽입 정렬,Normal,Line,120,Hit,1.0,2.5,,0.8,8,,,,1,,5종 순환·24번 예외(개별 피해 낮춤)
-info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,6,정렬 완료 내리치기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,마지막 번호 자리가 안전
-info_algorithm-core_miniboss_search-overseer,탐색 감독관,MiniBoss,1,이진 탐색,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,범위를 반씩 좁힘
+info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,6,정렬 완료 내리치기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,마지막 번호 자리가 안전,,Grid:SafeLast
+info_algorithm-core_miniboss_search-overseer,탐색 감독관,MiniBoss,1,이진 탐색,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,범위를 반씩 좁힘,,Narrow:3
 info_algorithm-core_miniboss_search-overseer,탐색 감독관,MiniBoss,2,순차 탐색,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,
 info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,MiniBoss,1,재귀 호출,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,3단계에서 멈춤,info_algorithm-core_normal_recursion-worker
-info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,MiniBoss,2,연쇄 폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,반경이 절반씩 감소
+info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,MiniBoss,2,연쇄 폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,반경이 절반씩 감소,,Waves:3:0.5
 info_algorithm-core_hidden_alkwarijeumi,알콰리즈미,Hidden,1,절차로 푸는 셈법,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,연출: 정해진 순서로 한 단계씩 옮겨 가는 직선
 info_algorithm-core_hidden_honeo,호너,Hidden,1,다항식 근의 근사 해법 발표(호너법),Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 근을 점점 더 가깝게 찾아가는 폭발
 info_algorithm-core_hidden_baieoseu,바이어스,Hidden,1,조건부 확률 갱신,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 새 증거에 따라 크기가 바뀌는 폭발
@@ -1102,49 +1102,49 @@ math_euclid-cathedral_normal_right-angle-postulate,직각 공준 정령,Normal,1
 math_euclid-cathedral_normal_small-set-square,작은 직각자,Normal,1,작은직각베기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
 math_euclid-cathedral_normal_small-grid-ruler,작은 모눈자,Normal,1,작은좌표선,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,,
 math_euclid-cathedral_normal_small-compass,작은 컴퍼스,Normal,1,작은입점,Mob,Leap,80,Hit,0.8,3,1.2,,,,,,1,,
-math_euclid-cathedral_miniboss_set-square-giant,직각자 거인,MiniBoss,1,직각베기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,ㄱ자로 꺾인 두 선
-math_euclid-cathedral_miniboss_set-square-giant,직각자 거인,MiniBoss,2,제곱장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,두 변 위의 정사각형 장판
-math_euclid-cathedral_miniboss_grid-ruler,좌표 모눈자,MiniBoss,1,좌표선,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,가로·세로 십자
-math_euclid-cathedral_miniboss_grid-ruler,좌표 모눈자,MiniBoss,2,격자폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,칸이 순서대로 터짐(순서를 첫 타 전에 1.5s 표시)
+math_euclid-cathedral_miniboss_set-square-giant,직각자 거인,MiniBoss,1,직각베기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,ㄱ자로 꺾인 두 선,,LShape
+math_euclid-cathedral_miniboss_set-square-giant,직각자 거인,MiniBoss,2,제곱장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,두 변 위의 정사각형 장판,,Pair
+math_euclid-cathedral_miniboss_grid-ruler,좌표 모눈자,MiniBoss,1,좌표선,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,가로·세로 십자,,Cross
+math_euclid-cathedral_miniboss_grid-ruler,좌표 모눈자,MiniBoss,2,격자폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,칸이 순서대로 터짐(순서를 첫 타 전에 1.5s 표시),,Grid:Seq
 math_euclid-cathedral_miniboss_giant-compass,거대 컴퍼스,MiniBoss,1,바늘입점,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,1,Push,
-math_euclid-cathedral_miniboss_giant-compass,거대 컴퍼스,MiniBoss,2,원그리기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,바늘 자리(중심)는 안전한 고리 공격
+math_euclid-cathedral_miniboss_giant-compass,거대 컴퍼스,MiniBoss,2,원그리기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,바늘 자리(중심)는 안전한 고리 공격,,Ring:0.5
 math_hilbert-hotel_normal_plus-guest,덧셈 손님,Normal,1,더하기연타,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,2,,
 math_hilbert-hotel_normal_minus-guest,뺄셈 손님,Normal,1,빼기밀치기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Push,
-math_hilbert-hotel_normal_times-guest,곱셈 손님,Normal,1,곱셈탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,2,,탄이 둘로 갈라짐
+math_hilbert-hotel_normal_times-guest,곱셈 손님,Normal,1,곱셈탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,2,,탄이 둘로 갈라짐,,Fork
 math_hilbert-hotel_normal_divide-guest,나눗셈 손님,Normal,1,나눗셈탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,1,Split,쓰러지면 둘로 나뉨
 math_hilbert-hotel_normal_small-doorman,작은 문지기,Normal,1,작은소수열쇠,Mob,Burst,80,Hit,0.8,3,1.2,,,,,,1,Delayed,
-math_hilbert-hotel_normal_small-porter,작은 짐꾼,Normal,1,작은짐던지기,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,2,,개수가 1씩 늘어남
+math_hilbert-hotel_normal_small-porter,작은 짐꾼,Normal,1,작은짐던지기,Mob,Projectile,80,Hit,0.8,3,,0.5,10,,7,,2,,개수가 1씩 늘어남,,Counts:1/2/3/4
 math_hilbert-hotel_normal_small-manager,작은 지배인,Normal,1,작은방옮기기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,Push,
-math_hilbert-hotel_miniboss_doorman,문지기,MiniBoss,1,소수열쇠,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,4,Delayed,2·3·5·7 간격으로 터지는 열쇠
-math_hilbert-hotel_miniboss_doorman,문지기,MiniBoss,2,체거르기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,2의 배수·3의 배수 순(순서를 첫 타 전에 1.5s 표시)·소수 칸 안전
-math_hilbert-hotel_miniboss_porter,짐꾼,MiniBoss,1,짐던지기,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,6,,등차수열 1·2·3개씩
-math_hilbert-hotel_miniboss_porter,짐꾼,MiniBoss,2,짐더미붕괴,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,등비수열 1·2·4·8 순(순서를 첫 타 전에 1.5s 표시)
-math_hilbert-hotel_miniboss_manager,지배인,MiniBoss,1,손님한칸이동,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,n→n+1 · 1번 칸 안전
-math_hilbert-hotel_miniboss_manager,지배인,MiniBoss,2,손님두배이동,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,n→2n · 홀수 칸 안전
+math_hilbert-hotel_miniboss_doorman,문지기,MiniBoss,1,소수열쇠,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,4,Delayed,2·3·5·7 간격으로 터지는 열쇠,,Timed:0.2/0.3/0.5/0.7
+math_hilbert-hotel_miniboss_doorman,문지기,MiniBoss,2,체거르기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,2의 배수·3의 배수 순(순서를 첫 타 전에 1.5s 표시)·소수 칸 안전,,Grid:Primes
+math_hilbert-hotel_miniboss_porter,짐꾼,MiniBoss,1,짐던지기,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,6,,등차수열 1·2·3개씩,,Counts:1/2/3
+math_hilbert-hotel_miniboss_porter,짐꾼,MiniBoss,2,짐더미붕괴,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,등비수열 1·2·4·8 순(순서를 첫 타 전에 1.5s 표시),,Grid:Geom
+math_hilbert-hotel_miniboss_manager,지배인,MiniBoss,1,손님한칸이동,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,n→n+1 · 1번 칸 안전,,Lanes:5:1.6:1
+math_hilbert-hotel_miniboss_manager,지배인,MiniBoss,2,손님두배이동,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,n→2n · 홀수 칸 안전,,Grid:Even
 math_fermat-library_normal_constant-fruit,상수 열매,Normal,1,굴러박치기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
-math_fermat-library_normal_coefficient-vine,계수 덩굴,Normal,1,늘어나는채찍,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,맞은 뒤 길어짐
-math_fermat-library_normal_exponent-flower,지수 꽃,Normal,1,거듭제곱탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,4,,탄 2→4개로 늘어남
-math_fermat-library_normal_equal-dragonfly,등호 잠자리,Normal,1,양변공격,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,2,,양쪽에서 같은 거리로 두 번
+math_fermat-library_normal_coefficient-vine,계수 덩굴,Normal,1,늘어나는채찍,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,맞은 뒤 길어짐,,Lengthen
+math_fermat-library_normal_exponent-flower,지수 꽃,Normal,1,거듭제곱탄,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,4,,탄 2→4개로 늘어남,,Counts:2/4
+math_fermat-library_normal_equal-dragonfly,등호 잠자리,Normal,1,양변공격,Mob,Projectile,50,Hit,0.8,3,,0.5,10,,7,,2,,양쪽에서 같은 거리로 두 번,,Sides
 math_fermat-library_normal_small-unknown-vine,작은 미지수 덩굴,Normal,1,작은x채찍,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
-math_fermat-library_normal_small-symmetry-flower,작은 대칭 거미꽃,Normal,1,작은거울실,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,2,,좌우 대칭 두 줄
+math_fermat-library_normal_small-symmetry-flower,작은 대칭 거미꽃,Normal,1,작은거울실,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,2,,좌우 대칭 두 줄,,Parallel:2
 math_fermat-library_normal_small-margin-worm,작은 여백 책벌레,Normal,1,작은갉아먹기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
-math_fermat-library_miniboss_unknown-vine-lord,미지수 덩굴수,MiniBoss,1,x채찍,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,적힌 x값만큼 뻗음
-math_fermat-library_miniboss_unknown-vine-lord,미지수 덩굴수,MiniBoss,2,해의뿌리,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,방정식의 해 위치에서 솟음(순서를 첫 타 전에 1.5s 표시)
-math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,MiniBoss,1,거울실,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,좌우 대칭 두 줄
-math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,MiniBoss,2,자리바꿈거미줄,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Teleport,장판 위치가 서로 바뀜
-math_fermat-library_miniboss_margin-bookworm,여백 책벌레,MiniBoss,1,갉아먹기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,바닥이 앞에서부터 사라짐
-math_fermat-library_miniboss_margin-bookworm,여백 책벌레,MiniBoss,2,미완의증명,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,연쇄 폭발·끊긴 한 칸 안전(순서를 첫 타 전에 1.5s 표시)
+math_fermat-library_miniboss_unknown-vine-lord,미지수 덩굴수,MiniBoss,1,x채찍,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,적힌 x값만큼 뻗음,,Variable
+math_fermat-library_miniboss_unknown-vine-lord,미지수 덩굴수,MiniBoss,2,해의뿌리,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,방정식의 해 위치에서 솟음(순서를 첫 타 전에 1.5s 표시),,Pair
+math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,MiniBoss,1,거울실,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,좌우 대칭 두 줄,,Parallel:2
+math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,MiniBoss,2,자리바꿈거미줄,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,장판 위치가 서로 바뀜,,Swap
+math_fermat-library_miniboss_margin-bookworm,여백 책벌레,MiniBoss,1,갉아먹기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,바닥이 앞에서부터 사라짐,,Chain:5
+math_fermat-library_miniboss_margin-bookworm,여백 책벌레,MiniBoss,2,미완의증명,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,연쇄 폭발·끊긴 한 칸 안전(순서를 첫 타 전에 1.5s 표시),,Chain:5:3
 math_logic-highlands_normal_union-beast,합집합 짐승,Normal,1,합쳐들이받기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,둘이 만나면 합쳐져 커짐
-math_logic-highlands_normal_intersection-blob,교집합 덩이,Normal,1,겹침폭발,Mob,Burst,80,Hit,0.8,3,2,,,,,,1,,두 원이 겹친 부분
-math_logic-highlands_normal_complement-spirit,여집합 정령,Normal,1,뒤집힌장판,Mob,Burst,50,Hit,0.8,3,2,,,,,,1,,안과 밖이 뒤바뀌는 장판
-math_logic-highlands_normal_subset-bird,부분집합 새,Normal,1,품은탄,Mob,Projectile,50,Hit,0.8,3,0.8,,10,,6,,1,,큰 탄 안에 작은 탄
-math_logic-highlands_normal_small-liar-crow,작은 거짓말쟁이 까마귀,Normal,1,작은깃,Mob,Projectile,80,Hit,0.8,3,0.5,,10,,7,,2,,흰 깃만 아픔
+math_logic-highlands_normal_intersection-blob,교집합 덩이,Normal,1,겹침폭발,Mob,Burst,80,Hit,0.8,3,2,,,,,,1,,두 원이 겹친 부분,,Intersect
+math_logic-highlands_normal_complement-spirit,여집합 정령,Normal,1,뒤집힌장판,Mob,Burst,50,Hit,0.8,3,2,,,,,,1,,안과 밖이 뒤바뀌는 장판,,InOut
+math_logic-highlands_normal_subset-bird,부분집합 새,Normal,1,품은탄,Mob,Projectile,50,Hit,0.8,3,0.8,,10,,6,,1,,큰 탄 안에 작은 탄,,Nested
+math_logic-highlands_normal_small-liar-crow,작은 거짓말쟁이 까마귀,Normal,1,작은깃,Mob,Projectile,80,Hit,0.8,3,0.5,,10,,7,,2,,흰 깃만 아픔,,Feathers:5
 math_logic-highlands_normal_small-cantor-dragon,작은 칸토르 용,Normal,1,작은도약,Mob,Leap,80,Hit,0.8,3,1.5,,,,,,1,,
-math_logic-highlands_normal_small-russell-rose,작은 러셀 장미,Normal,1,작은가시,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,2,,나갔다가 돌아옴
-math_logic-highlands_miniboss_liar-crow,거짓말쟁이 까마귀,MiniBoss,1,흰검은깃,Normal,Projectile,120,Hit,1.0,2.5,0.5,,12,,8,,6,,흰 깃은 피해·검은 깃은 안전(규칙 미리 표시)
-math_logic-highlands_miniboss_liar-crow,거짓말쟁이 까마귀,MiniBoss,2,참거짓날갯짓,Strong,Line,240,Hit,1.5,2.5,,6,12,,,,1,,왼쪽/오른쪽 한쪽만 폭발(안전한 쪽 미리 표시)
-math_logic-highlands_miniboss_russell-rose,러셀의 장미,MiniBoss,1,자기찌르기가시,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,나갔다가 돌아와 뒤를 찌름
-math_logic-highlands_miniboss_russell-rose,러셀의 장미,MiniBoss,2,자기를포함하는집합,Strong,Burst,240,Hit,1.5,2.5,4,,,,,,3,Delayed,큰 원 안의 작은 원들이 층별로 터짐(순서를 첫 타 전에 1.5s 표시)
+math_logic-highlands_normal_small-russell-rose,작은 러셀 장미,Normal,1,작은가시,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,2,,나갔다가 돌아옴,,Return
+math_logic-highlands_miniboss_liar-crow,거짓말쟁이 까마귀,MiniBoss,1,흰검은깃,Normal,Projectile,120,Hit,1.0,2.5,0.5,,12,,8,,6,,흰 깃은 피해·검은 깃은 안전(규칙 미리 표시),,Feathers:7
+math_logic-highlands_miniboss_liar-crow,거짓말쟁이 까마귀,MiniBoss,2,참거짓날갯짓,Strong,Line,240,Hit,1.5,2.5,,6,12,,,,1,,왼쪽/오른쪽 한쪽만 폭발(안전한 쪽 미리 표시),,Half
+math_logic-highlands_miniboss_russell-rose,러셀의 장미,MiniBoss,1,자기찌르기가시,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,나갔다가 돌아와 뒤를 찌름,,Return
+math_logic-highlands_miniboss_russell-rose,러셀의 장미,MiniBoss,2,자기를포함하는집합,Strong,Burst,240,Hit,1.5,2.5,4,,,,,,3,Delayed,큰 원 안의 작은 원들이 층별로 터짐(순서를 첫 타 전에 1.5s 표시),,Layers:3
 info_undernet-abyss_normal_virus-spore,바이러스 포자,Normal,1,포자장판,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
 info_undernet-abyss_normal_self-worm,스스로 번지는 웜,Normal,1,갉기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Split,
 info_undernet-abyss_normal_trojan-chest,트로이 상자,Normal,1,기습,Mob,Leap,80,Hit,0.8,3,1.2,,,,,,1,,

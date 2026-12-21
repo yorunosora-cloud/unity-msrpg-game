@@ -24,6 +24,7 @@ public class EnemyAttackDef
     public string     EffectCodes = "";
     public string     Note = "";
     public string     Minion = "";      // Summon 전용: 불러낼 적의 도감 id
+    public string     Pattern = "";     // 모양 조합·개수 규칙(AttackPattern)
 
     public const float ZoneDefaultDuration = 4f;
     public const float BuffDefaultDuration = 5f;

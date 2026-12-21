@@ -28,6 +28,9 @@ public class EnemyAttackRunner : MonoBehaviour
     float _rest;
     bool  _busy;
     readonly List<Enemy> _minions = new();
+    readonly Dictionary<EnemyAttackDef, int> _casts = new();
+    int _bonusShots;                  // Gather로 모은 탄
+    public const int MaxBonusShots = 3;
 
     public bool HasAttacks => Attacks != null && Attacks.Count > 0;
 
@@ -87,6 +90,58 @@ public class EnemyAttackRunner : MonoBehaviour
     IEnumerator Run(EnemyAttackDef a, Transform player)
     {
         _busy = true;
+        _casts.TryGetValue(a, out int cast);
+        _casts[a] = cast + 1;
+        var p = (a.Pattern ?? "").Split(':');
+        float num1 = p.Length > 1 && float.TryParse(p[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float n1) ? n1 : 0f;
+
+        int times = 1;
+        if (p[0] == "Repeat" || p[0] == "Halving") times = Mathf.Max(2, (int)num1);
+        else if (p[0] == "Echo" && num1 > 0f && (cast + 1) % (int)num1 == 0) times = 2;   // n번째마다 한 번 더
+        if (p[0] == "Gather") _bonusShots = Mathf.Min(MaxBonusShots, _bonusShots + 1);
+
+        float warnScale = 1f;
+        float lengthen = p[0] == "Lengthen" ? Mathf.Min(3f, 1f + 0.5f * cast) : 1f;   // 쓸 때마다 길어짐(최대 3배)
+        for (int i = 0; i < times; i++)
+        {
+            yield return RunOnce(a, player, cast, warnScale, lengthen);
+            if (player == null) break;
+            if (p[0] == "Halving") warnScale *= 0.5f;
+        }
+
+        _next++;
+        _rest = a.CooldownSec;
+        _busy = false;
+    }
+
+    IEnumerator RunPattern(EnemyAttackDef a, PatternContext ctx, ISkillTarget attacker)
+    {
+        var steps = AttackPattern.Build(a.Pattern, ctx);
+        steps.Sort((x, y) => x.Delay.CompareTo(y.Delay));
+        bool shots = steps.Exists(s => s.IsShot);
+        if (shots) Telegraph.SpawnLine(ctx.Origin, ctx.Dir, 1.5f, ctx.Warn, 0, attacker);   // 발사 방향 예고
+        var group = new HitGroup();
+        float speed = a.Speed > 0f ? a.Speed : 7f, range = a.Length > 0f ? a.Length : 10f;
+        float time = 0f, end = 0f;
+        foreach (var s in steps)
+        {
+            if (s.Delay > time) { yield return new WaitForSeconds(s.Delay - time); time = s.Delay; }
+            if (s.IsShot)
+                BossProjectile.Spawn(s.From + Vector3.up, s.Dir, speed, s.Harmless ? 0 : ctx.Damage, range * s.RangeScale / speed, attacker,
+                                     s.Harmless ? HitEffect.None : a.Effects, (a.Radius > 0f ? a.Radius : 0.35f) * s.SizeScale,
+                                     a.Trajectory, Random.value < 0.5f ? -1f : 1f, group);
+            else
+            {
+                var spec = s.Spec; spec.Attacker = attacker;
+                Telegraph.Spawn(spec);
+                end = Mathf.Max(end, s.Delay + spec.WarnTime);
+            }
+        }
+        if (end > time) yield return new WaitForSeconds(end - time + 0.05f);
+    }
+
+    IEnumerator RunOnce(EnemyAttackDef a, Transform player, int cast, float warnScale, float lengthen)
+    {
         Vector3 pos = transform.position; pos.y = 0f;
         Vector3 dir = player.position - transform.position; dir.y = 0f;
         dir = dir.sqrMagnitude > 1e-6f ? dir.normalized : transform.forward;
@@ -94,7 +149,7 @@ public class EnemyAttackRunner : MonoBehaviour
         int dmg = a.Damage > 0 ? Scaled(a.Damage) : 0;
         int hits = Mathf.Max(1, a.Hits);
         var fx = a.Effects;
-        float warn = Mathf.Max(0.1f, a.WarnSec) + (a.Has("Delayed") ? EnemyAttackDef.DelayedExtraWarn : 0f);
+        float warn = Mathf.Max(0.1f, (Mathf.Max(0.1f, a.WarnSec) + (a.Has("Delayed") ? EnemyAttackDef.DelayedExtraWarn : 0f)) * warnScale);
         bool grow = a.Has("Grow"), randomPos = a.Has("RandomPos");
         var path = a.Trajectory;
 
@@ -108,10 +163,21 @@ public class EnemyAttackRunner : MonoBehaviour
         Vector3 aimPoint = player.position; aimPoint.y = 0f;
         if (randomPos) aimPoint += ForcedMove.RandomOffset(4f, () => Random.value);
 
+        string name = AttackPattern.NameOf(a.Pattern);
+        if (System.Array.IndexOf(AttackPattern.ShapePatterns, name) >= 0 || System.Array.IndexOf(AttackPattern.ShotPatterns, name) >= 0)
+        {
+            var ctx = new PatternContext { Origin = pos, Target = aimPoint, Dir = dir, Attack = a, Damage = dmg, Warn = warn,
+                                           Cast = cast, BonusShots = _bonusShots, Roll = () => Random.value };
+            if (System.Array.IndexOf(AttackPattern.ShotPatterns, name) >= 0) _bonusShots = 0;
+            yield return RunPattern(a, ctx, _enemy);
+            yield break;
+        }
+        if (a.Form == AttackForm.Projectile) { hits += _bonusShots; _bonusShots = 0; }
+
         switch (a.Form)
         {
             case AttackForm.Strike:
-                Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Sector) { Origin = pos, Direction = dir, Radius = a.TriggerRange, Angle = a.Angle > 0f ? a.Angle : 90f,
+                Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Sector) { Origin = pos, Direction = dir, Radius = a.TriggerRange * lengthen, Angle = a.Angle > 0f ? a.Angle : 90f,
                     WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, Grow = grow, Attacker = _enemy });
                 yield return new WaitForSeconds(warn + 0.05f);
                 break;
@@ -196,10 +262,6 @@ public class EnemyAttackRunner : MonoBehaviour
                 SelfBuff(a);
                 break;
         }
-
-        _next++;
-        _rest = a.CooldownSec;
-        _busy = false;
     }
 
     void Summon(EnemyAttackDef a)
