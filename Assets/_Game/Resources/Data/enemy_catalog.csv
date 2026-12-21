@@ -848,7 +848,7 @@ earthsci_tectonic-mountain-temple_hidden_jojidawin,조지 다윈,EarthSci,지질
 # 국가: 유클리드 평원 / 산술의 탑 / 해석의 바다 / 대수의 숲 / 논리·집합의 고원 / 아크시움
 # 랜드마크: 유클리드 대성당, 힐베르트의 무한 호텔, 뉴턴-라이프니츠 폭포, 페르마의 마지막 서재, 러셀의 역설 탑, 세계수 아크시움
 math_forest-algebra_normal_unknown-vine,미지수 덩굴,Math,대수의 숲,대수의 숲,MidZone,Normal,식물형,Swarm,지상·밀림,Math,70,5,40,채찍질:근접,10,1,,,,대수의 숲에서 스스로도 미지수처럼 형태가 불명확한 덩굴형 몬스터. 여러 마리가 함께 자란다.,
-math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,MiniBoss,용족,Solo,공중,Math,120,7,80,무한도약:이동형; 모순의숨결:원거리,19,3,증명조각:1,,,무한대를 오가는 드래곤형 생물. 논리·집합의 고원에서 목격된다.,
+math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,MiniBoss,용족,Solo,공중,Math,120,7,80,무한도약:이동형; 대각선의숨결:광역,19,2,증명조각:1,,,무한대를 오가는 드래곤형 생물. 논리·집합의 고원에서 목격된다.,
 math_euclid-plains_boss_euclid,유클리드,Math,유클리드 평원,유클리드 대성당,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Euclid
 math_euclid-cathedral_normal_line-postulate,직선 공준 정령,Math,유클리드 평원,유클리드 대성당,Landmark,Normal,공준정령,Solo,전 구역,Math,70,5,40,직선찌르기:근접,10,1,,,,두 점을 잇는 직선(공준 1)이 살아난 정령. 점과 점 사이를 곧게 찌른다.,
 math_euclid-cathedral_normal_extend-postulate,늘이기 공준 정령,Math,유클리드 평원,유클리드 대성당,Landmark,Normal,공준정령,Solo,전 구역,Math,70,5,40,늘이기돌진:근접,10,1,,,,선분은 끝없이 늘일 수 있다(공준 2). 몸을 길게 늘여 달려든다.,
@@ -888,6 +888,18 @@ math_fermat-library_miniboss_margin-bookworm,여백 책벌레,Math,대수의 숲
 math_fermat-library_boss_alkhwarizmi,알콰리즈미,Math,대수의 숲,페르마의 마지막 서재,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·알콰리즈미.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,AlKhwarizmi
 math_fermat-library_boss_galois,갈루아,Math,대수의 숲,페르마의 마지막 서재,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·갈루아.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Galois
 math_fermat-library_boss_fermat,페르마,Math,대수의 숲,페르마의 마지막 서재,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·페르마.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Fermat
+math_logic-highlands_normal_union-beast,합집합 짐승,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Normal,집합생물,Solo,전 구역,Math,70,5,40,합쳐들이받기:근접,10,1,,,,둘이 만나면 하나로 합쳐져 커지는 짐승.,
+math_logic-highlands_normal_intersection-blob,교집합 덩이,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Normal,집합생물,Solo,전 구역,Math,70,5,40,겹침폭발:광역,10,1,,,,두 원이 겹친 부분이 터지는 덩이.,
+math_logic-highlands_normal_complement-spirit,여집합 정령,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Normal,집합생물,Swarm,전 구역,Math,65,4,40,뒤집힌장판:광역,10,1,,,,안과 밖이 뒤바뀐 장판을 까는 정령.,
+math_logic-highlands_normal_subset-bird,부분집합 새,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Normal,집합생물,Swarm,전 구역,Math,65,4,40,품은탄:원거리,10,1,,,,큰 탄 안에 작은 탄을 품어 쏘는 새.,
+math_logic-highlands_normal_small-liar-crow,작은 거짓말쟁이 까마귀,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Normal,역설생물,Solo,불의 방,Math,75,5,45,작은깃:원거리,10,1,,,,거짓말쟁이 까마귀의 작은 버전.,
+math_logic-highlands_normal_small-cantor-dragon,작은 칸토르 용,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Normal,역설생물,Solo,칸토어의 방,Math,85,6,46,작은도약:이동형,11,1,,,,칸토르의 용의 작은 버전.,
+math_logic-highlands_normal_small-russell-rose,작은 러셀 장미,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Normal,역설생물,Solo,러셀의 방,Math,90,6,48,작은가시:선,11,1,,,,러셀의 장미의 작은 버전.,
+math_logic-highlands_miniboss_liar-crow,거짓말쟁이 까마귀,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,MiniBoss,역설생물,Solo,불의 방,Math,110,7,70,흰검은깃:원거리; 참거짓날갯짓:광역,17,2,,,,흰 깃은 아프고 검은 깃은 안전하다. 규칙을 먼저 알려 주는 까마귀.,
+math_logic-highlands_miniboss_russell-rose,러셀의 장미,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,MiniBoss,역설생물,Solo,러셀의 방,Math,140,8,95,자기찌르기가시:선; 자기를포함하는집합:광역,21,3,,,,제 가시로 자신을 찌르는 모순의 장미.,
+math_logic-highlands_boss_boole,불,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·불.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Boole
+math_logic-highlands_boss_cantor,칸토어,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·칸토어.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Cantor
+math_logic-highlands_boss_russell,러셀,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·러셀.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Russell
 
 # ===== Info (정보 — 사이버네시아) =====
 # 국가: 튜링 중앙집권국 / 오픈소스 연합 / 암호화 제국 / 데이터 마이닝 공화국 / 해커 길드

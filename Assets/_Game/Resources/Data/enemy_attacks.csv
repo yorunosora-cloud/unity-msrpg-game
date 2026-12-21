@@ -731,8 +731,8 @@ earthsci_tectonic-mountain-temple_hidden_jaegeo,재거,Hidden,1,화산 관측소
 earthsci_tectonic-mountain-temple_hidden_jojidawin,조지 다윈,Hidden,1,지구를 일그러뜨리는 조석,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
 earthsci_tectonic-mountain-temple_hidden_jojidawin,조지 다윈,Hidden,2,달의 진화 계산,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,,연출: 달이 서서히 멀어지며 장판이 커진다
 math_forest-algebra_normal_unknown-vine,미지수 덩굴,Normal,1,채찍질,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
-math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,1,무한도약,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,1,Teleport,
-math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,2,모순의숨결,Strong,Line,240,Hit,1.5,2.5,,2,14,,,,1,,
+math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,1,무한도약,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,4,,간격이 절반씩 줄어드는 연속 도약
+math_logic-highlands_miniboss_cantor-dragon,칸토르의 용,MiniBoss,2,대각선의숨결,Strong,Burst,240,Hit,1.5,2.5,1.5,,,,,,4,Delayed,바닥 수 격자의 대각선 칸이 순서대로 폭발(순서를 첫 타 전에 1.5s 표시)
 info_turing-tower_normal_read-scanner,읽기 스캐너,Normal,1,위치읽기,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,Delayed,읽었던 위치를 잠시 뒤 공격
 info_turing-tower_normal_write-nib,쓰기 펜촉,Normal,1,기호쓰기,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
 info_turing-tower_normal_move-arrow,이동 화살,Normal,1,칸이동돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
@@ -1132,6 +1132,17 @@ math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,MiniBoss,1,
 math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,MiniBoss,2,자리바꿈거미줄,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Teleport,장판 위치가 서로 바뀜
 math_fermat-library_miniboss_margin-bookworm,여백 책벌레,MiniBoss,1,갉아먹기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,바닥이 앞에서부터 사라짐
 math_fermat-library_miniboss_margin-bookworm,여백 책벌레,MiniBoss,2,미완의증명,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,연쇄 폭발·끊긴 한 칸 안전(순서를 첫 타 전에 1.5s 표시)
+math_logic-highlands_normal_union-beast,합집합 짐승,Normal,1,합쳐들이받기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,둘이 만나면 합쳐져 커짐
+math_logic-highlands_normal_intersection-blob,교집합 덩이,Normal,1,겹침폭발,Mob,Burst,80,Hit,0.8,3,2,,,,,,1,,두 원이 겹친 부분
+math_logic-highlands_normal_complement-spirit,여집합 정령,Normal,1,뒤집힌장판,Mob,Burst,50,Hit,0.8,3,2,,,,,,1,,안과 밖이 뒤바뀌는 장판
+math_logic-highlands_normal_subset-bird,부분집합 새,Normal,1,품은탄,Mob,Projectile,50,Hit,0.8,3,0.8,,10,,6,,1,,큰 탄 안에 작은 탄
+math_logic-highlands_normal_small-liar-crow,작은 거짓말쟁이 까마귀,Normal,1,작은깃,Mob,Projectile,80,Hit,0.8,3,0.5,,10,,7,,2,,흰 깃만 아픔
+math_logic-highlands_normal_small-cantor-dragon,작은 칸토르 용,Normal,1,작은도약,Mob,Leap,80,Hit,0.8,3,1.5,,,,,,1,,
+math_logic-highlands_normal_small-russell-rose,작은 러셀 장미,Normal,1,작은가시,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,2,,나갔다가 돌아옴
+math_logic-highlands_miniboss_liar-crow,거짓말쟁이 까마귀,MiniBoss,1,흰검은깃,Normal,Projectile,120,Hit,1.0,2.5,0.5,,12,,8,,6,,흰 깃은 피해·검은 깃은 안전(규칙 미리 표시)
+math_logic-highlands_miniboss_liar-crow,거짓말쟁이 까마귀,MiniBoss,2,참거짓날갯짓,Strong,Line,240,Hit,1.5,2.5,,6,12,,,,1,,왼쪽/오른쪽 한쪽만 폭발(안전한 쪽 미리 표시)
+math_logic-highlands_miniboss_russell-rose,러셀의 장미,MiniBoss,1,자기찌르기가시,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,나갔다가 돌아와 뒤를 찌름
+math_logic-highlands_miniboss_russell-rose,러셀의 장미,MiniBoss,2,자기를포함하는집합,Strong,Burst,240,Hit,1.5,2.5,4,,,,,,3,Delayed,큰 원 안의 작은 원들이 층별로 터짐(순서를 첫 타 전에 1.5s 표시)
 info_undernet-abyss_normal_virus-spore,바이러스 포자,Normal,1,포자장판,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
 info_undernet-abyss_normal_self-worm,스스로 번지는 웜,Normal,1,갉기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Split,
 info_undernet-abyss_normal_trojan-chest,트로이 상자,Normal,1,기습,Mob,Leap,80,Hit,0.8,3,1.2,,,,,,1,,
