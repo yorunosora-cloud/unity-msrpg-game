@@ -12,6 +12,9 @@ public class EnemyAttackRunner : MonoBehaviour
     public List<EnemyAttackDef> Attacks = new();
     /// <summary>레벨 스케일(21번) 등으로 곱하는 피해 배율. 임포터가 채운다.</summary>
     public float DamageScale = 1f;
+    /// <summary>소환할 하수인의 도감 id(null이면 임시 잡몹). BaseLevel은 하수인 스케일 기준.</summary>
+    public string MinionId;
+    public int    BaseLevel = 1;
     public const int SummonPerCast = 2;
     public const int SummonMax = 4;
 
@@ -150,14 +153,22 @@ public class EnemyAttackRunner : MonoBehaviour
         int room = SummonMax - _minions.Count;
         for (int i = 0; i < Mathf.Min(SummonPerCast, room); i++)
         {
-            var go = new GameObject("Minion");
             float ang = (i + 1) * 120f * Mathf.Deg2Rad;
-            go.transform.position = transform.position + new Vector3(Mathf.Sin(ang), 0f, Mathf.Cos(ang)) * 1.5f;
-            var m = go.AddComponent<Enemy>();
-            m.SetWeakness(_enemy.Weakness);
-            var r = go.AddComponent<EnemyAttackRunner>();
-            r.Attacks.Add(EnemyAttackDef.MinionStrike());
-            r.DamageScale = DamageScale;
+            var at = transform.position + new Vector3(Mathf.Sin(ang), 0f, Mathf.Cos(ang)) * 1.5f;
+            Enemy m;
+            if (!string.IsNullOrEmpty(MinionId) && EnemyCatalog.Get(MinionId) != null)
+                m = EnemyFactory.Spawn(MinionId, at, BaseLevel);
+            else
+            {
+                var go = new GameObject("Minion");
+                go.transform.position = at;
+                m = go.AddComponent<Enemy>();
+                m.SetWeakness(_enemy.Weakness);
+                var r = go.AddComponent<EnemyAttackRunner>();
+                r.Attacks.Add(EnemyAttackDef.MinionStrike());
+                r.DamageScale = DamageScale;
+            }
+            m.NoRespawn = true;   // Start 전에 표시: 리스폰 템플릿에 남지 않는다
             _minions.Add(m);
         }
     }

@@ -151,11 +151,24 @@ public class Enemy : MonoBehaviour, ISkillTarget
     {
         _unit = new EnemyUnit(maxHp, def, weakness, expReward);
         _hpBar?.SetFraction(1f);
-        EnemySpawner.TryRegister(transform.position, weakness);
+        if (!NoRespawn) EnemySpawner.TryRegister(transform.position, weakness, CatalogId, CatalogLevel);
     }
 
     /// <summary>EnemySpawner.RespawnAll()이 런타임 스폰 시 Start 전에 호출해 weakness를 주입한다.</summary>
     public void SetWeakness(Continent w) => weakness = w;
+
+    /// <summary>도감에서 만든 적의 id(직접 배치한 적은 null)와 만들 때의 기준 레벨.</summary>
+    public string CatalogId { get; private set; }
+    public int    CatalogLevel { get; private set; } = 1;
+    /// <summary>true면 리스폰 템플릿에 등록하지 않는다(소환된 하수인).</summary>
+    public bool   NoRespawn { get; set; }
+
+    /// <summary>EnemyFactory가 Start 전에 도감 수치를 주입한다.</summary>
+    public void Configure(string catalogId, int baseLevel, int hp, int defense, Continent weak, int exp)
+    {
+        CatalogId = catalogId; CatalogLevel = baseLevel;
+        maxHp = hp; def = defense; weakness = weak; expReward = exp;
+    }
     public Continent Weakness => weakness;
     public void SetAttackRange(float r) => attackRange = r;
 

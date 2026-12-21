@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 public static class EnemySpawner
 {
-    struct SpawnSpec { public Vector3 Position; public Continent Weakness; }
+    struct SpawnSpec { public Vector3 Position; public Continent Weakness; public string CatalogId; public int Level; }
 
     static readonly List<SpawnSpec> _templates = new();
 
@@ -15,11 +15,11 @@ public static class EnemySpawner
     /// Enemy.Start()가 호출. 동일 위치가 이미 등록돼 있으면 무시
     /// (리스폰 후 재생성된 적이 중복 등록되는 것을 막음).
     /// </summary>
-    public static void TryRegister(Vector3 position, Continent weakness)
+    public static void TryRegister(Vector3 position, Continent weakness, string catalogId = null, int level = 1)
     {
         foreach (var t in _templates)
             if (Vector3.Distance(t.Position, position) < 0.5f) return;
-        _templates.Add(new SpawnSpec { Position = position, Weakness = weakness });
+        _templates.Add(new SpawnSpec { Position = position, Weakness = weakness, CatalogId = catalogId, Level = level });
     }
 
     /// <summary>현재 살아있는 적을 모두 제거하고 등록된 템플릿에서 재생성한다.</summary>
@@ -30,6 +30,7 @@ public static class EnemySpawner
 
         foreach (var t in _templates)
         {
+            if (!string.IsNullOrEmpty(t.CatalogId)) { EnemyFactory.Spawn(t.CatalogId, t.Position, t.Level); continue; }
             var go = new GameObject($"Enemy_{t.Weakness}");
             go.transform.position = t.Position;
             var enemy = go.AddComponent<Enemy>();
