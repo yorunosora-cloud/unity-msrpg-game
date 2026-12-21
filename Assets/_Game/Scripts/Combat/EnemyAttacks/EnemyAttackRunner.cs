@@ -17,6 +17,9 @@ public class EnemyAttackRunner : MonoBehaviour
     /// <summary>자기 자신을 부르는 재귀 소환의 단계(0 = 처음 배치된 적). MaxSummonDepth에서 더는 부르지 않는다.</summary>
     public int SummonDepth;
     public const int MaxSummonDepth = 3;
+    /// <summary>분열로 태어난 개체는 다시 분열하지 않는다.</summary>
+    public bool NoSplit;
+    public const float ExplodeRadius = 2f, HealFraction = 0.2f, StealthSeconds = 3f;
     public const int SummonPerCast = 2;
     public const int SummonMax = 4;
 
@@ -28,7 +31,34 @@ public class EnemyAttackRunner : MonoBehaviour
 
     public bool HasAttacks => Attacks != null && Attacks.Count > 0;
 
-    void Awake() => _enemy = GetComponent<Enemy>();
+    void Awake()
+    {
+        _enemy = GetComponent<Enemy>();
+        _enemy.Died += OnDied;
+    }
+
+    /// <summary>사망 시 효과: Split(절반 체력 2마리) / Explode(자리에서 원형 폭발).</summary>
+    void OnDied()
+    {
+        foreach (var a in Attacks)
+        {
+            if (a.Has("Explode"))
+            {
+                Vector3 at = transform.position; at.y = 0f;
+                Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Circle) { Origin = at, Radius = ExplodeRadius, WarnTime = 1f,
+                    Damage = Mathf.Max(1, Mathf.RoundToInt(a.Damage * DamageScale)), Effects = a.Effects });
+                break;
+            }
+        }
+        if (NoSplit || EnemyCatalog.Get(_enemy.CatalogId) == null || !Attacks.Exists(a => a.Has("Split"))) return;
+        for (int i = -1; i <= 1; i += 2)
+        {
+            var child = EnemyFactory.Spawn(_enemy.CatalogId, transform.position + Vector3.right * i, BaseLevel, 0.5f);
+            child.NoRespawn = true;
+            var r = child.GetComponent<EnemyAttackRunner>();
+            if (r != null) r.NoSplit = true;
+        }
+    }
 
     void Start()
     {
@@ -64,13 +94,25 @@ public class EnemyAttackRunner : MonoBehaviour
         int dmg = a.Damage > 0 ? Scaled(a.Damage) : 0;
         int hits = Mathf.Max(1, a.Hits);
         var fx = a.Effects;
-        float warn = Mathf.Max(0.1f, a.WarnSec);
+        float warn = Mathf.Max(0.1f, a.WarnSec) + (a.Has("Delayed") ? EnemyAttackDef.DelayedExtraWarn : 0f);
+        bool grow = a.Has("Grow"), randomPos = a.Has("RandomPos");
+        var path = a.Trajectory;
+
+        if (a.Has("Teleport"))   // 플레이어 뒤로 순간이동한 뒤 공격
+        {
+            Vector3 behind = player.position + dir * 1.5f;
+            transform.position = new Vector3(behind.x, transform.position.y, behind.z);
+            pos = behind; pos.y = 0f; dir = -dir;
+        }
+        // 지정 위치형 공격의 목표(RandomPos면 플레이어 주변 무작위)
+        Vector3 aimPoint = player.position; aimPoint.y = 0f;
+        if (randomPos) aimPoint += ForcedMove.RandomOffset(4f, () => Random.value);
 
         switch (a.Form)
         {
             case AttackForm.Strike:
                 Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Sector) { Origin = pos, Direction = dir, Radius = a.TriggerRange, Angle = a.Angle > 0f ? a.Angle : 90f,
-                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, Attacker = _enemy });
+                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, Grow = grow, Attacker = _enemy });
                 yield return new WaitForSeconds(warn + 0.05f);
                 break;
 
@@ -78,19 +120,25 @@ public class EnemyAttackRunner : MonoBehaviour
             {
                 float len = a.TriggerRange;
                 Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Line) { Origin = pos, Direction = dir, Length = len, Width = a.Width > 0f ? a.Width : 1.2f,
-                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, Attacker = _enemy });
+                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, Grow = grow, Attacker = _enemy });
                 yield return new WaitForSeconds(warn);
                 Vector3 from = transform.position, to = from + dir * len;
-                for (float t = 0f; t < 0.25f; t += Time.deltaTime) { transform.position = Vector3.Lerp(from, to, t / 0.25f); yield return null; }
+                bool accel = path == TrajectoryKind.Accel;
+                for (float t = 0f; t < 0.25f; t += Time.deltaTime)
+                {
+                    float k = t / 0.25f;
+                    transform.position = Vector3.Lerp(from, to, accel ? k * k : k);
+                    yield return null;
+                }
                 transform.position = to;
                 break;
             }
 
             case AttackForm.Leap:
             {
-                Vector3 target = player.position; target.y = 0f;
+                Vector3 target = aimPoint;
                 Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Circle) { Origin = target, Radius = a.Radius > 0f ? a.Radius : 1.2f,
-                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, DisplaceDistance = 3f, Attacker = _enemy });
+                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, DisplaceDistance = 3f, Grow = grow, Attacker = _enemy });
                 yield return new WaitForSeconds(warn);
                 transform.position = new Vector3(target.x, transform.position.y, target.z);   // 착지
                 break;
@@ -103,9 +151,13 @@ public class EnemyAttackRunner : MonoBehaviour
                 int each = Mathf.Max(1, dmg / hits);
                 for (int i = 0; i < hits; i++)
                 {
-                    Vector3 aim = player.position - transform.position; aim.y = 0f;
+                    Vector3 muzzle = transform.position + Vector3.up;
+                    if (randomPos) muzzle = new Vector3(player.position.x, muzzle.y, player.position.z) + ForcedMove.RandomOffset(5f, () => Random.value);
+                    Vector3 aim = player.position - muzzle; aim.y = 0f;
+                    aim = aim.sqrMagnitude > 1e-6f ? aim.normalized : dir;
                     float spd = a.Speed > 0f ? a.Speed : 7f, range = a.Length > 0f ? a.Length : 10f;
-                    BossProjectile.Spawn(transform.position + Vector3.up, aim.sqrMagnitude > 1e-6f ? aim.normalized : dir, spd, each, range / spd, _enemy, fx, a.Radius > 0f ? a.Radius : 0.35f);
+                    BossProjectile.Spawn(muzzle, aim, spd, each, range / spd, _enemy, fx, a.Radius > 0f ? a.Radius : 0.35f,
+                                         path, Random.value < 0.5f ? -1f : 1f);
                     yield return new WaitForSeconds(0.2f);
                 }
                 break;
@@ -113,20 +165,21 @@ public class EnemyAttackRunner : MonoBehaviour
 
             case AttackForm.Line:
                 Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Line) { Origin = pos, Direction = dir, Length = a.TriggerRange, Width = a.Width > 0f ? a.Width : 0.8f,
-                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, Attacker = _enemy });
+                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, Grow = grow, Attacker = _enemy });
                 yield return new WaitForSeconds(warn + 0.05f);
                 break;
 
             case AttackForm.Burst:
-                Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Circle) { Origin = pos, Radius = a.Radius > 0f ? a.Radius : 1.2f,
-                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, DisplaceDistance = 3f, Attacker = _enemy });
+                Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Circle) { Origin = randomPos ? aimPoint : pos, Radius = a.Radius > 0f ? a.Radius : 1.2f,
+                    WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, DisplaceDistance = 3f, Grow = grow, Attacker = _enemy });
                 yield return new WaitForSeconds(warn + 0.05f);
                 break;
 
             case AttackForm.Zone:
             {
-                Vector3 target = player.position; target.y = 0f;
-                Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Circle) { Origin = target, Radius = a.Radius > 0f ? a.Radius : 1.2f,
+                bool orbit = path == TrajectoryKind.Spiral;
+                Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Circle) { Origin = aimPoint, Radius = a.Radius > 0f ? a.Radius : 1.2f,
+                    Grow = grow, OrbitRadius = orbit ? 3f : 0f,
                     WarnTime = warn, Damage = dmg, ZoneDuration = a.Duration > 0f ? a.Duration : EnemyAttackDef.ZoneDefaultDuration,
                     Effects = fx, DisplaceDistance = 1f, Attacker = _enemy });
                 yield return new WaitForSeconds(warn + 0.05f);   // 장판은 남지만 시전자는 다음 행동 가능
@@ -181,11 +234,22 @@ public class EnemyAttackRunner : MonoBehaviour
         }
     }
 
+    IEnumerator Stealth(float seconds)
+    {
+        var renderers = GetComponentsInChildren<Renderer>();
+        foreach (var r in renderers) if (r != null) r.enabled = false;
+        yield return new WaitForSeconds(seconds);
+        foreach (var r in renderers) if (r != null) r.enabled = true;
+    }
+
     void SelfBuff(EnemyAttackDef a)
     {
         float dur = a.Duration > 0f ? a.Duration : EnemyAttackDef.BuffDefaultDuration;
         bool def = a.Has("DefUp"), spd = a.Has("SpeedUp");
-        if (!def && !spd) def = spd = true;   // 종류 미지정이면 둘 다(방어·속도 +30%)
+        bool heal = a.Has("Heal"), stealth = a.Has("Stealth");
+        if (heal) _enemy.Heal(Mathf.RoundToInt(_enemy.Unit.MaxHp * HealFraction));
+        if (stealth) StartCoroutine(Stealth(a.Duration > 0f ? a.Duration : StealthSeconds));
+        if (!def && !spd && !heal && !stealth) def = spd = true;   // 종류 미지정이면 둘 다(방어·속도 +30%)
         if (def) _enemy.ApplyStatus(new StatusEffect { Id = "self_defup", Kind = StatusKind.StatMod, Stat = StatKind.Def, Value = 1.3f, Duration = dur });
         if (spd) _enemy.ApplyStatus(new StatusEffect { Id = "self_speedup", Kind = StatusKind.StatMod, Stat = StatKind.MoveSpeed, Value = 1.3f, Duration = dur });
     }

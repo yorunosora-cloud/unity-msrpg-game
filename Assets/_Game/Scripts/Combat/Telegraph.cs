@@ -26,6 +26,8 @@ public struct TelegraphSpec
     public HitEffect Effects;
     public float   DisplaceDistance;   // Pull/Push 거리(0이면 3)
     public ISkillTarget Attacker;
+    public bool    Grow;            // 예고 동안 커짐 / 지속 장판은 시간이 지나며 반경 GrowMax배
+    public float   OrbitRadius;     // >0이면 지속 장판이 처음 위치 둘레를 돌며 조여든다
 
     public TelegraphSpec(TelegraphShape shape) : this()
     {
@@ -192,9 +194,22 @@ public class Telegraph : MonoBehaviour
         transform.position = new Vector3(transform.position.x, 0.05f, transform.position.z);
     }
 
+    public const float GrowMax = 1.8f;
+
     IEnumerator Run()
     {
-        yield return new WaitForSeconds(_spec.WarnTime * 0.8f);
+        if (_spec.Grow && _spec.ZoneDuration <= 0f)
+        {
+            // 작게 시작해 예고 끝에 실제 크기가 된다(판정은 실제 크기)
+            Vector3 full = transform.localScale;
+            for (float t = 0f; t < _spec.WarnTime * 0.8f; t += Time.deltaTime)
+            {
+                transform.localScale = full * Mathf.Lerp(0.3f, 1f, t / (_spec.WarnTime * 0.8f));
+                yield return null;
+            }
+            transform.localScale = full;
+        }
+        else yield return new WaitForSeconds(_spec.WarnTime * 0.8f);
         _rend.material.color = FlashColor;
         yield return new WaitForSeconds(_spec.WarnTime * 0.2f);
 
@@ -213,10 +228,27 @@ public class Telegraph : MonoBehaviour
         // 지속 장판: 바닥에 남아 0.5초마다 초당 피해의 절반을 준다
         _rend.material.color = ZoneColor;
         int tick = Mathf.Max(1, Mathf.RoundToInt(_spec.Damage * ZoneTickSeconds));
-        for (float t = 0f; t < _spec.ZoneDuration; t += ZoneTickSeconds)
+        float radius0 = _spec.Radius;
+        Vector3 center0 = _spec.Origin, scale0 = transform.localScale;
+        float elapsed = 0f, nextTick = ZoneTickSeconds;
+        while (nextTick <= _spec.ZoneDuration + 1e-3f)
         {
-            yield return new WaitForSeconds(ZoneTickSeconds);
-            Hit(tick);
+            yield return null;
+            elapsed += Time.deltaTime;
+            float k = Mathf.Clamp01(elapsed / _spec.ZoneDuration);
+            if (_spec.Grow)
+            {
+                float m = Mathf.Lerp(1f, GrowMax, k);
+                _spec.Radius = radius0 * m;
+                transform.localScale = new Vector3(scale0.x * m, scale0.y, scale0.z * m);
+            }
+            if (_spec.OrbitRadius > 0f)
+            {
+                float ang = elapsed * 2f;   // rad/s
+                _spec.Origin = center0 + new Vector3(Mathf.Sin(ang), 0f, Mathf.Cos(ang)) * (_spec.OrbitRadius * (1f - k));
+                transform.position = new Vector3(_spec.Origin.x, 0.05f, _spec.Origin.z);
+            }
+            while (elapsed >= nextTick && nextTick <= _spec.ZoneDuration + 1e-3f) { Hit(tick); nextTick += ZoneTickSeconds; }
         }
         Destroy(gameObject);
     }

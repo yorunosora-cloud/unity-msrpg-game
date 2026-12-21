@@ -391,8 +391,19 @@ public class Enemy : MonoBehaviour, ISkillTarget
 
     // ── 내부 헬퍼 ───────────────────────────────────────────────────────────
 
+    /// <summary>처치된 순간(분열·폭발 등). 리스폰 정리(Destroy)에는 울리지 않는다.</summary>
+    public event System.Action Died;
+
+    public void Heal(int amount)
+    {
+        if (_unit == null) return;
+        _unit.Heal(amount);
+        _hpBar?.SetFraction(_unit.HpFraction);
+    }
+
     void Die()
     {
+        Died?.Invoke();
         // 처치 시 해당 과목 연구 자원 지급 (캐릭터 EXP 직접 지급 X — K 패널에서 자원 소모로 레벨업)
         if (MetaState.IsInitialized)
             MetaState.StudyMaterials.Add(_unit.Weakness, RewardAmount(_unit.ExpReward, LastKillGrade));

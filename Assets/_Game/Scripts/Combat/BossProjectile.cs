@@ -7,12 +7,16 @@ public class BossProjectile : MonoBehaviour
     int     _damage;
     ISkillTarget _attacker;
     HitEffect    _effects;
+    TrajectoryKind _kind;
+    Vector3 _origin;
+    float   _range, _bendSign;
     float   _lifetime;
     float   _elapsed;
 
     public static BossProjectile Spawn(Vector3 pos, Vector3 dir,
                                        float speed, int damage, float lifetime,
-                                       ISkillTarget attacker = null, HitEffect effects = HitEffect.None, float radius = 0.35f)
+                                       ISkillTarget attacker = null, HitEffect effects = HitEffect.None, float radius = 0.35f,
+                                       TrajectoryKind kind = TrajectoryKind.Straight, float bendSign = 1f)
     {
         var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         go.name = "BossProjectile";
@@ -32,14 +36,19 @@ public class BossProjectile : MonoBehaviour
         p._damage   = damage;
         p._attacker = attacker;
         p._effects  = effects;
+        p._kind     = kind;
+        p._origin   = pos;
+        p._range    = speed * lifetime;   // 직선 사거리(타원은 lifetime을 2배로 넘기지 않는다)
+        p._bendSign = bendSign;
+        if (kind == TrajectoryKind.Ellipse) p._lifetime = lifetime * 2f;
         p._lifetime = lifetime;
         return p;
     }
 
     void Update()
     {
-        transform.position += _dir * (_speed * Time.deltaTime);
         _elapsed += Time.deltaTime;
+        transform.position = _origin + Trajectory.Offset(_kind, _dir, _speed, _range, _elapsed, _bendSign);
         if (_elapsed >= _lifetime)
             Destroy(gameObject);
     }

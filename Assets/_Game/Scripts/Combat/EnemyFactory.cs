@@ -15,7 +15,7 @@ public static class EnemyScaling
 public static class EnemyFactory
 {
     /// <param name="baseLevel">기준 레벨(계정 레벨과 진입 하한 중 큰 값). 구역 보정은 여기서 더한다.</param>
-    public static Enemy Spawn(string id, Vector3 position, int baseLevel = 1)
+    public static Enemy Spawn(string id, Vector3 position, int baseLevel = 1, float hpScale = 1f)
     {
         var def = EnemyCatalog.Get(id);
         if (def == null) { Debug.LogError($"[EnemyFactory] 도감에 없는 적: {id}"); return null; }
@@ -25,7 +25,7 @@ public static class EnemyFactory
         var go = new GameObject("Enemy_" + def.id);
         go.transform.position = position;
         var enemy = go.AddComponent<Enemy>();
-        enemy.Configure(def.id, baseLevel, EnemyScaling.Scale(def.maxHp, level), EnemyScaling.Scale(def.def, level),
+        enemy.Configure(def.id, baseLevel, Mathf.Max(1, Mathf.RoundToInt(EnemyScaling.Scale(def.maxHp, level) * hpScale)), EnemyScaling.Scale(def.def, level),
                         def.weakness, EnemyScaling.Scale(def.expReward, level));
 
         var attacks = EnemyCatalog.AttacksOf(def.id);

@@ -46,6 +46,19 @@ public class EnemyAttackDef
         return fx;
     }
 
+    /// <summary>궤적 코드(없으면 직선).</summary>
+    public TrajectoryKind Trajectory
+    {
+        get
+        {
+            foreach (var k in new[] { TrajectoryKind.Accel, TrajectoryKind.Curve, TrajectoryKind.SCurve, TrajectoryKind.Spiral, TrajectoryKind.Ellipse, TrajectoryKind.Bend90 })
+                if (Has(k.ToString())) return k;
+            return TrajectoryKind.Straight;
+        }
+    }
+
+    public const float DelayedExtraWarn = 1f;   // Delayed: 예고 뒤 1초 더 늦게 발동
+
     public bool Has(string code)
     {
         foreach (var raw in (EffectCodes ?? "").Split(';')) if (string.Equals(raw.Trim(), code, StringComparison.OrdinalIgnoreCase)) return true;

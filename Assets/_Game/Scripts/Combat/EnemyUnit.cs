@@ -28,6 +28,15 @@ public class EnemyUnit
     /// 지정된 양의 데미지를 적용합니다.
     /// HP를 0~MaxHp 범위로 클램프하고 실제 깎인 양을 반환합니다.
     /// </summary>
+    /// <summary>회복(죽은 적은 제외). 실제 회복량 반환.</summary>
+    public int Heal(int amount)
+    {
+        if (IsDead || amount <= 0) return 0;
+        int before = Hp;
+        Hp = Mathf.Min(MaxHp, Hp + amount);
+        return Hp - before;
+    }
+
     public int TakeDamage(int amount)
     {
         int before = Hp;
