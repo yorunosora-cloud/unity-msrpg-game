@@ -13,6 +13,12 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class MetaPanelController : MonoBehaviour
 {
+    /// <summary>
+    /// Bootstrap 영구 씬에 하나만 존재. BuildingAction처럼 다른 씬(칸 씬)에서
+    /// 직접 참조를 저장할 수 없는 오브젝트가 런타임에 찾아 쓰는 용도.
+    /// </summary>
+    public static MetaPanelController Instance { get; private set; }
+
     [Header("패널 (기본 비활성)")]
     [SerializeField] GameObject collectionPanel;
     [SerializeField] GameObject inventoryPanel;
@@ -20,6 +26,11 @@ public class MetaPanelController : MonoBehaviour
     [SerializeField] GameObject adminPanel;
     [SerializeField] GameObject gachaPanel;   // 도서관 — E키 상호작용으로만 열림
     [SerializeField] WorldMapPanel worldMapPanel; // M키 — 비활성 패널이라 직접 호출
+
+    void Awake()
+    {
+        Instance = this;
+    }
 
     void Update()
     {

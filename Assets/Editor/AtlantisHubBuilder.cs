@@ -528,15 +528,13 @@ public static class AtlantisHubBuilder
     static void ApplyColor(GameObject g, Color c)
     {
         var r = g.GetComponent<Renderer>(); if (r == null) return;
-        r.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit")) { color = c };
+        r.sharedMaterial = MaterialCache.Get(c);
     }
 
     static void SetEmissive(GameObject g, Color col, Color emit)
     {
         var r = g.GetComponent<Renderer>(); if (r == null) return;
-        var m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-        m.color = col; m.SetColor("_EmissionColor", emit); m.EnableKeyword("_EMISSION");
-        r.sharedMaterial = m;
+        r.sharedMaterial = MaterialCache.GetEmissive(col, emit);
     }
 
     static void WirePortal(Interactable ia, ScenePortal portal, string sceneName, string spawnName = "")

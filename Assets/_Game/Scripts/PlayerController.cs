@@ -24,6 +24,17 @@ public class PlayerController : MonoBehaviour
     DashMotion          _dash;
     float               _groundY;
 
+    /// <summary>즉시 순간이동(CharacterController를 잠시 꺼서 위치를 안전하게 바꾼다).</summary>
+    public void TeleportTo(Vector3 position)
+    {
+        _dash.Cancel();
+        bool was = _cc != null && _cc.enabled;
+        if (was) _cc.enabled = false;
+        transform.position = position;
+        if (was) _cc.enabled = true;
+        _horizVel = Vector3.zero;
+    }
+
     /// <summary>전방 돌진 시작(설계도 18 §8-5 #1). 돌진 중에는 이동 입력으로 인한 수평 이동이 무시된다.</summary>
     public void StartDash(Vector3 direction, float distance, float time)
     {

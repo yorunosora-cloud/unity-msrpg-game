@@ -17,8 +17,47 @@ public class PassiveHost : MonoBehaviour
     readonly List<(CombatCharacter m, Action<PassiveFire> fire, Action act)> _subs = new();
     readonly List<(CombatCharacter m, Action<int, float> rel)> _storeSubs = new();
 
+    // ── 결합(완전비탄성충돌) ──
+
+    sealed class BindState { public Enemy target; public Vector3 offset; public BindTracker timer = new(); public float pulseMult; public CombatCharacter caster; }
+    readonly List<BindState> _binds = new();
+    public int ActiveBinds => _binds.Count;
+
+    public void BeginBind(Enemy target, float seconds, float pulseMult, float interval, CombatCharacter caster)
+    {
+        if (target == null || seconds <= 0f) return;
+        _binds.RemoveAll(b => b.target == target);
+        var d = target.transform.position - transform.position; d.y = 0f;
+        var st = new BindState { target = target, offset = d, pulseMult = pulseMult, caster = caster };
+        st.timer.Begin(seconds, interval > 0f ? interval : 0.5f);
+        _binds.Add(st);
+    }
+
+    /// <summary>결합 진행: 대상이 시전자를 일정 간격으로 따라오고, 펄스마다 피해. Update가 호출한다(테스트는 직접).</summary>
+    public void TickBinds(float dt)
+    {
+        for (int i = _binds.Count - 1; i >= 0; i--)
+        {
+            var b = _binds[i];
+            if (b.target == null || ((IDamageable)b.target).IsDead || b.caster == null || b.caster.IsDowned) { _binds.RemoveAt(i); continue; }
+
+            var p = transform.position + b.offset; p.y = b.target.transform.position.y;
+            b.target.transform.position = p;
+
+            int pulses = b.timer.Tick(dt);
+            for (int k = 0; k < pulses; k++)
+            {
+                var hits = new List<HitInfo>();
+                HitPipeline.Apply(b.target, Mathf.RoundToInt(b.caster.Atk * b.pulseMult), b.caster, 1f, 0f, transform.position,
+                                  "bind", false, CombatCharacter.NewActionId(), hits);
+            }
+            if (b.timer.Done) _binds.RemoveAt(i);
+        }
+    }
+
     void Update()
     {
+        TickBinds(Time.deltaTime);
         if (PlayerRuntime.Party != _party) Rebind(PlayerRuntime.Party);
 
         var active = PlayerRuntime.Active;
@@ -103,6 +142,10 @@ public class PassiveHost : MonoBehaviour
 
         switch (e.type)
         {
+            case SkillEffectType.RandomBlink:
+                ForcedMove.Teleport(transform, transform.position + ForcedMove.RandomOffset(e.value > 0f ? e.value : 3f, SkillExecutor.Roll));
+                break;
+
             case SkillEffectType.Teleport:
                 if (_party != null && _party.Anchor.HasAnchor) TeleportTo(_party.Anchor.StartPosition);
                 break;

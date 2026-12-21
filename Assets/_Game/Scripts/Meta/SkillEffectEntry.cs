@@ -33,6 +33,11 @@ public enum SkillEffectType
     ReverseMove,     // duration = 반전 시간(초). 적 이동방향 반전(적 대상)
     Dispel,          // 대상의 이로운 상태 효과 해제(적 대상)
     RandomizeElement, // 대상의 공격 속성을 무작위 속성으로 바꾼다(적 대상)
+    Converge,        // 자신과 대상이 각각 거리의 절반씩 서로에게 이동(도르래, 적 대상)
+    SelfKnockback,   // value = 거리(m). 가장 가까운 적의 반대 방향으로 자신이 밀려난다(적 대상 범위 기준)
+    Blink,           // value = 최대 거리(m). 전방 순간이동, 장애물 앞에서 멈춤(자신)
+    Bind,            // 결합: duration초 동안 대상을 스턴시켜 끌고 다니며 interval마다 value×공격력 피해(적 대상, 보스·CC 면역 제외)
+    RandomBlink,     // value = 반경(m). 근처 임의 위치로 순간이동(패시브 효과, 부활 위치)
     Taunt,           // duration = 도발 시간(초). 적이 감지 범위와 상관없이 시전자를 추적한다(적 대상, 보스 면역)
     StoreDamage,     // value = 방출 배율, duration = 저장 시간(초), areaRadius = 방출 반경(m). 받은 피해를 모았다가 끝나면 주변에 방출(자신 대상)
 }
@@ -67,6 +72,10 @@ public struct SkillEffectEntry
     public string          branchGroup;          // 같은 그룹에서 행동마다 branchId 하나만 균등 확률로 적용
     public string          branchId;
 
+    public float           interval;             // Bind: 펄스 간격(초, 0이면 0.5)
+    public int             chainCount;           // Damage: 연쇄 총 대상 수(0=연쇄 없음)
+    public int             milestoneChainCount;  // Lv.3 교체값
+    public float           chainRange;           // 연쇄 거리(m, 0이면 3)
     public AttackElement   elementMask;          // DamageTakenMult: 이 공격 속성에만 적용(없으면 전체)
     public bool            elementInvert;        // true면 그 속성이 아닌 공격에만 적용
 

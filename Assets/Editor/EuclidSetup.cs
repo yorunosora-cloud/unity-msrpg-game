@@ -8,11 +8,8 @@ public static class EuclidSetup
     {
         var bossRoot = new GameObject("EuclidBossRoom");
 
-        var floorMat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-        floorMat.color = new Color(0.92f, 0.92f, 0.88f);
-
-        var altarMat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-        altarMat.color = new Color(0.85f, 0.75f, 0.3f);
+        var floorMat = MaterialCache.Get(new Color(0.92f, 0.92f, 0.88f));
+        var altarMat = MaterialCache.Get(new Color(0.85f, 0.75f, 0.3f));
 
         var floor = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         floor.name = "ArenaFloor";

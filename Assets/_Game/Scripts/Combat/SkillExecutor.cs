@@ -104,6 +104,7 @@ public static class SkillExecutor
         public float          range;
         public List<HitInfo>  hits = new();
         public string[]       tags;     // 스킬의 강점 태그
+        public bool           casterMoved;   // 도르래: 시전자 이동은 1회만
         public bool           isBasic;  // 기본기(Q) 행동 — 기본기 위력 배율·OnBasicAttack 카운터
         public List<System.Action> afterNotify = new();   // 적중 집계(카운터 증가) 뒤에 실행할 작업(카운터 소모)
 
@@ -160,6 +161,16 @@ public static class SkillExecutor
             {
                 if (entry.milestoneValue > 0f) { entry.value = entry.milestoneValue; effLevel = level - skill.milestoneLevel + 1; }
                 if (entry.milestoneDuration > 0f) entry.duration = entry.milestoneDuration;
+                if (entry.milestoneChainCount > 0) entry.chainCount = entry.milestoneChainCount;
+            }
+
+            // 시전자 이동 효과(순간이동·자기 넉백)는 대상 적용 경로와 별개로 처리한다
+            if (entry.type == SkillEffectType.Blink) { DoBlink(origin, entry.value); continue; }
+            if (entry.type == SkillEffectType.SelfKnockback)
+            {
+                area ??= CollectInShape(skill, eff, origin);
+                DoSelfKnockback(origin, area, entry.value);
+                continue;
             }
             if (!string.IsNullOrEmpty(entry.branchGroup) && chosenBranch[entry.branchGroup] != (entry.branchId ?? "")) continue;
             bool targetCounter = IsTargetCounter(entry.counterId);
@@ -252,6 +263,54 @@ public static class SkillExecutor
         return 0f;
     }
 
+    /// <summary>첫 대상(가장 가까운 적)에서 시작해, 직전 대상에서 range 안의 가장 가까운 미타격 적으로 이어 count명까지.</summary>
+    static List<ISkillTarget> BuildChain(List<(ISkillTarget t, float d)> area, int count, float range)
+    {
+        var list = new List<ISkillTarget>();
+        if (area == null || area.Count == 0 || count <= 0) return list;
+        list.Add(area[0].t);
+        while (list.Count < count)
+        {
+            var last = list[list.Count - 1];
+            Enemy best = null; float bestD = float.MaxValue;
+            foreach (var en in Enemy.All.ToArray())
+            {
+                if (en == null || list.Contains(en) || !IsAlive(en)) continue;
+                Vector3 d = en.transform.position - last.Transform.position; d.y = 0f;
+                float m = d.magnitude;
+                if (m <= range && m < bestD) { bestD = m; best = en; }
+            }
+            if (best == null) break;
+            list.Add(best);
+        }
+        return list;
+    }
+
+    /// <summary>전방 순간이동. 장애물(콜라이더)이 있으면 그 앞 0.5m에서 멈춘다.</summary>
+    static void DoBlink(Transform origin, float maxDistance)
+    {
+        Vector3 fwd = origin.forward; fwd.y = 0f;
+        if (fwd.sqrMagnitude < 1e-6f) fwd = Vector3.forward;
+        fwd.Normalize();
+        float dist = maxDistance;
+        if (Physics.Raycast(origin.position + Vector3.up * 0.5f, fwd, out var hit, maxDistance))
+            dist = Mathf.Max(0f, hit.distance - 0.5f);
+        ForcedMove.Teleport(origin, origin.position + fwd * dist);
+    }
+
+    /// <summary>가장 가까운 적의 반대 방향으로 자신이 밀려난다(적이 없으면 후방).</summary>
+    static void DoSelfKnockback(Transform origin, List<(ISkillTarget t, float d)> area, float distance)
+    {
+        Vector3 away = -origin.forward;
+        if (area != null && area.Count > 0)
+        {
+            Vector3 d = origin.position - area[0].t.Transform.position; d.y = 0f;
+            if (d.sqrMagnitude > 1e-6f) away = d.normalized;
+        }
+        away.y = 0f;
+        ForcedMove.Move(origin, away.normalized * distance, 0.1f);
+    }
+
     /// <summary>급소: 대상이 조준(정면) 방향 ±halfAngle 안인가.</summary>
     static bool IsCrit(Transform origin, ISkillTarget t, float halfAngle)
     {
@@ -269,9 +328,17 @@ public static class SkillExecutor
     {
         int n = e.targetCap > 0 ? Mathf.Min(e.targetCap, area.Count) : area.Count;
         float baseV = v;
-        for (int i = 0; i < n; i++)
+
+        // 대상 목록: 일반은 형태 안(거리순) 앞에서 n명, 연쇄 피해는 가장 가까운 적에서 이어 붙인다
+        var targets = new List<ISkillTarget>();
+        if (e.type == SkillEffectType.Damage && e.chainCount > 0)
+            targets = BuildChain(area, e.chainCount, e.chainRange > 0f ? e.chainRange : 3f);
+        else
+            for (int k = 0; k < n; k++) targets.Add(area[k].t);
+
+        for (int i = 0; i < targets.Count; i++)
         {
-            var t = area[i].t;
+            var t = targets[i];
             if (!IsAlive(t)) continue;
 
             v = baseV;
@@ -321,6 +388,25 @@ public static class SkillExecutor
                 case SkillEffectType.ReverseMove:
                     t.ApplyStatus(Harmful(skill, e, StatusKind.Reverse, StatKind.Atk, 0f));
                     break;
+                case SkillEffectType.Converge:
+                {
+                    Vector3 to = t.Transform.position - origin.position; to.y = 0f;
+                    float dist = to.magnitude;
+                    if (dist < 0.01f) break;
+                    t.Displace(origin.position, dist * 0.5f, pull: true);
+                    if (!ctx.casterMoved) { ctx.casterMoved = true; ForcedMove.Move(origin, to / dist * (dist * 0.5f), 0.15f); }
+                    break;
+                }
+                case SkillEffectType.Bind:
+                {
+                    if (t is Enemy be && !be.IsCcImmune)
+                    {
+                        var host = origin.GetComponent<PassiveHost>() ?? origin.gameObject.AddComponent<PassiveHost>();
+                        t.ApplyStatus(Harmful(skill, e, StatusKind.Stun, StatKind.Atk, 0f));
+                        host.BeginBind(be, e.duration, e.value, e.interval, caster);
+                    }
+                    break;
+                }
                 case SkillEffectType.Taunt:
                     t.Taunt(e.duration);
                     break;

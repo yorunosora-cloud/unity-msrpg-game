@@ -448,7 +448,7 @@ public static class CharacterCsvBuilder
             "areaRadius", "milestoneValue", "milestoneDuration", "whenForm", "consumeOnHit",
             "counterId", "counterMode", "counterCoeff", "milestoneCounterCoeff", "counterConsume", "requireCounterFull", "counterWindow", "markId",
             "damageBasis", "ignoreDefense", "scaleBy", "scaleCoeff", "scaleCap", "milestoneScaleCap", "critMult", "critHalfAngle", "branchGroup", "branchId",
-            "elementMask", "elementInvert", "ignoreEvasion");
+            "elementMask", "elementInvert", "ignoreEvasion", "interval", "chainCount", "milestoneChainCount", "chainRange");
 
         var by = new Dictionary<string, List<(int order, int idx, SkillEffectEntry e)>>();
         int idx = 0;
@@ -475,11 +475,14 @@ public static class CharacterCsvBuilder
                 milestoneScaleCap = row.Float("milestoneScaleCap"), critMult = row.Float("critMult"), critHalfAngle = row.Float("critHalfAngle"),
                 branchGroup = row.Str("branchGroup"), branchId = row.Str("branchId"),
                 elementMask = ParseElements(row, "elementMask"), elementInvert = row.Bool("elementInvert"), ignoreEvasion = row.Bool("ignoreEvasion"),
+                interval = row.Float("interval"), chainCount = row.Int("chainCount"), milestoneChainCount = row.Int("milestoneChainCount"), chainRange = row.Float("chainRange"),
             };
             if ((e.elementMask != AttackElement.None || e.elementInvert) && e.type != SkillEffectType.DamageTakenMult) { row.Error("elementMask·elementInvert는 type=DamageTakenMult 효과에서만 쓸 수 있습니다"); continue; }
             if (e.elementInvert && e.elementMask == AttackElement.None) { row.Error("elementInvert를 쓰려면 elementMask가 필요합니다"); continue; }
             bool usesDamageColumns = e.damageBasis != DamageBasis.CasterAtk || e.ignoreDefense || e.ignoreEvasion || e.scaleBy != ScaleBy.None || e.critMult > 0f;
             if (usesDamageColumns && e.type != SkillEffectType.Damage) { row.Error("damageBasis·ignoreDefense·scaleBy·critMult는 type=Damage 효과에서만 쓸 수 있습니다"); continue; }
+            if ((e.chainCount > 0 || e.milestoneChainCount > 0 || e.chainRange > 0f) && e.type != SkillEffectType.Damage) { row.Error("chainCount·chainRange는 type=Damage 효과에서만 쓸 수 있습니다"); continue; }
+            if (e.type == SkillEffectType.Bind && (e.duration <= 0f || e.value <= 0f)) { row.Error("Bind에는 duration(>0)과 value(펄스 피해 배율, >0)가 필요합니다"); continue; }
             if (e.critMult > 0f && e.critHalfAngle <= 0f) { row.Error("critMult를 쓰려면 critHalfAngle(>0)이 필요합니다"); continue; }
             if (e.scaleBy != ScaleBy.None && e.scaleCap <= 0f) { row.Error("scaleBy를 쓰려면 scaleCap(>0)이 필요합니다"); continue; }
             if (string.IsNullOrEmpty(e.branchGroup) != string.IsNullOrEmpty(e.branchId)) { row.Error("branchGroup과 branchId는 함께 써야 합니다"); continue; }

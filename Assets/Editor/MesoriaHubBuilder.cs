@@ -1149,7 +1149,9 @@ public static class MesoriaHubBuilder
         var ia = root.AddComponent<Interactable>();
         ia.displayName = display;
         ia.promptText  = prompt;
-        ia.radius      = 10f;
+        // 거리 판정이 건물 중심 피벗 기준이라, 정문 계단(fz+2.2 ≈ 12) 밖에서도
+        // 프롬프트가 뜨도록 반지름을 계단 거리보다 넉넉하게 잡는다.
+        ia.radius      = 16f;
 
         Box(root.transform, "Foundation", new Vector3(0f, -0.4f, 0f), new Vector3(W + 5f, 0.8f, D + 5f), StoneDark);
 
@@ -1237,7 +1239,9 @@ public static class MesoriaHubBuilder
         var ia = root.AddComponent<Interactable>();
         ia.displayName = display;
         ia.promptText  = prompt;
-        ia.radius      = 10f;
+        // 거리 판정이 건물 중심 피벗 기준이라, 정문 계단(fz+2.2 ≈ 12) 밖에서도
+        // 프롬프트가 뜨도록 반지름을 계단 거리보다 넉넉하게 잡는다.
+        ia.radius      = 16f;
 
         Box(root.transform, "Foundation", new Vector3(0f, -0.4f, 0f), new Vector3(W + 5f, 0.8f, D + 5f), StoneDark);
 
@@ -1455,7 +1459,9 @@ public static class MesoriaHubBuilder
         var ia = root.AddComponent<Interactable>();
         ia.displayName = display;
         ia.promptText  = prompt;
-        ia.radius      = 10f;
+        // 거리 판정이 건물 중심 피벗 기준이라, 정문 계단 밖에서도 프롬프트가 뜨도록
+        // 반지름을 계단 거리(fz+2.2 ≈ 13)보다 넉넉하게 잡는다.
+        ia.radius      = 18f;
 
         // ── 기단 + 계단 ──
         Box(root.transform, "Foundation", new Vector3(0f, -0.4f, 0f), new Vector3(W + 6f, 0.8f, D + 6f), StoneDark);
@@ -2442,19 +2448,14 @@ public static class MesoriaHubBuilder
     {
         var r = go.GetComponent<Renderer>();
         if (r == null) return;
-        var mat = new Material(Shader.Find("Universal Render Pipeline/Lit")) { color = c };
-        r.sharedMaterial = mat;
+        r.sharedMaterial = MaterialCache.Get(c);
     }
 
     static void SetEmissive(GameObject go, Color col, Color emit)
     {
         var r = go.GetComponent<Renderer>();
         if (r == null) return;
-        var mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-        mat.color = col;
-        mat.SetColor("_EmissionColor", emit);
-        mat.EnableKeyword("_EMISSION");
-        r.sharedMaterial = mat;
+        r.sharedMaterial = MaterialCache.GetEmissive(col, emit);
     }
 
     // Interactable.onInteract → ScenePortal.Go 를 퍼시스턴트 리스너로 등록한다.

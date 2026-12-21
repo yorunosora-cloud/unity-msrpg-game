@@ -19,18 +19,27 @@ public static class MetaUISetup
     const string CANVAS_NAME   = "MetaCanvas";
 
     [MenuItem("MSRPG/Setup Meta UI")]
-    public static void Run()
+    public static void Run() => Run(SCENE_PATH, openScene: true);
+
+    /// <summary>
+    /// MetaCanvas(재화 HUD·가챠·컬렉션·관리자 패널·지도)를 현재 씬 또는 <paramref name="scenePath"/>에 추가한다.
+    /// <paramref name="openScene"/>=false면 이미 메모리에 열려 있는 씬(예: Bootstrap 구성 중)에 그대로 짓고
+    /// <paramref name="scenePath"/>로 저장만 한다 — BootstrapSetup이 이 경로로 호출한다.
+    /// </summary>
+    public static void Run(string scenePath, bool openScene)
     {
         var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FONT_SDF_PATH);
         EnsureTmpDefaultFont(font);
 
-        // Mesoria 씬 열기
-        if (!System.IO.File.Exists(SCENE_PATH.Replace("Assets", Application.dataPath)))
+        if (openScene)
         {
-            Debug.LogError("[MetaUISetup] Mesoria.unity 씬이 없습니다. 먼저 MSRPG > Setup Mesoria Scene을 실행하세요.");
-            return;
+            if (!System.IO.File.Exists(scenePath.Replace("Assets", Application.dataPath)))
+            {
+                Debug.LogError($"[MetaUISetup] {scenePath} 씬이 없습니다. 먼저 MSRPG > Setup Mesoria Scene을 실행하세요.");
+                return;
+            }
+            EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
         }
-        EditorSceneManager.OpenScene(SCENE_PATH, OpenSceneMode.Single);
 
         // 기존 MetaCanvas 제거 (재실행 안전)
         var existing = GameObject.Find(CANVAS_NAME);
@@ -1246,8 +1255,8 @@ public static class MetaUISetup
         ctrlSo.ApplyModifiedProperties();
 
         // 건물 Interactable 와이어링 (MesoriaHubBuilder가 HubLab · HubLibrary 생성)
-        WireBuilding("HubLab",     controller, "OpenLab");
-        WireBuilding("HubLibrary", controller, "OpenLibrary");
+        WireBuilding("HubLab",     "OpenLab");
+        WireBuilding("HubLibrary", "OpenLibrary");
 
         // 지도 시스템
         BuildMinimap(canvasGO);
@@ -1255,7 +1264,7 @@ public static class MetaUISetup
 
         // 씬 저장
         EditorSceneManager.SaveScene(
-            UnityEngine.SceneManagement.SceneManager.GetActiveScene(), SCENE_PATH);
+            UnityEngine.SceneManagement.SceneManager.GetActiveScene(), scenePath);
         AssetDatabase.Refresh();
 
         Debug.Log("[MSRPG] Meta UI 설정 완료! Mesoria 씬에 MetaCanvas가 추가됐습니다.");
@@ -1264,11 +1273,12 @@ public static class MetaUISetup
     // ── 헬퍼 ──────────────────────────────────────────────────────────────
 
     /// <summary>
-    /// 씬 내 <paramref name="goName"/> GameObject의 Interactable.onInteract 에
-    /// <paramref name="target"/>.<paramref name="methodName"/> 을 퍼시스턴트 리스너로 등록한다.
-    /// SerializedObject로 직접 기록해 씬 저장 시 누락되지 않도록 한다.
+    /// 씬 내 <paramref name="goName"/> GameObject에 BuildingAction을 붙여
+    /// <paramref name="methodName"/>을 기록한다. 실제 MetaPanelController 호출은
+    /// 런타임에 BuildingAction이 MetaPanelController.Instance를 찾아서 한다
+    /// (건물과 UI가 다른 씬에 있을 수 있어 씬 저장 시점의 직접 참조를 쓸 수 없다).
     /// </summary>
-    static void WireBuilding(string goName, MonoBehaviour target, string methodName)
+    static void WireBuilding(string goName, string methodName)
     {
         var go = GameObject.Find(goName);
         if (go == null)
@@ -1282,21 +1292,10 @@ public static class MetaUISetup
             Debug.LogWarning($"[MetaUISetup] '{goName}'에 Interactable 컴포넌트가 없습니다.");
             return;
         }
-        var so    = new SerializedObject(ia);
-        var calls = so.FindProperty("onInteract")
-                      .FindPropertyRelative("m_PersistentCalls")
-                      .FindPropertyRelative("m_Calls");
-        calls.ClearArray();
-        calls.InsertArrayElementAtIndex(0);
-        var call = calls.GetArrayElementAtIndex(0);
-        call.FindPropertyRelative("m_Target").objectReferenceValue = target;
-        call.FindPropertyRelative("m_TargetAssemblyTypeName").stringValue =
-            $"{target.GetType().FullName}, {target.GetType().Assembly.GetName().Name}";
-        call.FindPropertyRelative("m_MethodName").stringValue = methodName;
-        call.FindPropertyRelative("m_Mode").enumValueIndex    = 1; // PersistentListenerMode.Void
-        call.FindPropertyRelative("m_CallState").enumValueIndex = 2; // UnityEventCallState.RuntimeOnly
-        so.ApplyModifiedProperties();
-        Debug.Log($"[MetaUISetup] {goName}.onInteract → {target.GetType().Name}.{methodName} 와이어링 완료");
+        var action = go.GetComponent<BuildingAction>();
+        if (action == null) action = go.AddComponent<BuildingAction>();
+        action.action = methodName;
+        Debug.Log($"[MetaUISetup] {goName} → BuildingAction({methodName}) 부착 완료");
     }
 
     static void EnsureTmpDefaultFont(TMP_FontAsset font)

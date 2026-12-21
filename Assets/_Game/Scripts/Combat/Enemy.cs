@@ -59,6 +59,7 @@ public class Enemy : MonoBehaviour, ISkillTarget
     float _taunt;
     public bool  IsTaunted     => _taunt > 0f;
     public float TauntRemaining => _taunt;
+    public bool  IsCcImmune => ccImmune;
     public void  Taunt(float seconds) { if (!ccImmune && seconds > _taunt) _taunt = seconds; }
     public void  TickTaunt(float dt) { if (_taunt > 0f) _taunt = Mathf.Max(0f, _taunt - dt); }
 
