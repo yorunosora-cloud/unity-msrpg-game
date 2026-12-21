@@ -12,9 +12,11 @@ public class EnemyAttackRunner : MonoBehaviour
     public List<EnemyAttackDef> Attacks = new();
     /// <summary>레벨 스케일(21번) 등으로 곱하는 피해 배율. 임포터가 채운다.</summary>
     public float DamageScale = 1f;
-    /// <summary>소환할 하수인의 도감 id(null이면 임시 잡몹). BaseLevel은 하수인 스케일 기준.</summary>
-    public string MinionId;
-    public int    BaseLevel = 1;
+    /// <summary>하수인 스케일 기준 레벨.</summary>
+    public int BaseLevel = 1;
+    /// <summary>자기 자신을 부르는 재귀 소환의 단계(0 = 처음 배치된 적). MaxSummonDepth에서 더는 부르지 않는다.</summary>
+    public int SummonDepth;
+    public const int MaxSummonDepth = 3;
     public const int SummonPerCast = 2;
     public const int SummonMax = 4;
 
@@ -133,7 +135,7 @@ public class EnemyAttackRunner : MonoBehaviour
 
             case AttackForm.Summon:
                 yield return new WaitForSeconds(warn);
-                Summon();
+                Summon(a);
                 break;
 
             case AttackForm.SelfBuff:
@@ -147,17 +149,23 @@ public class EnemyAttackRunner : MonoBehaviour
         _busy = false;
     }
 
-    void Summon()
+    void Summon(EnemyAttackDef a)
     {
+        bool recursive = !string.IsNullOrEmpty(a.Minion) && a.Minion == _enemy.CatalogId;
+        if (recursive && SummonDepth >= MaxSummonDepth) return;
         _minions.RemoveAll(m => m == null || m.Unit != null && m.Unit.IsDead);
-        int room = SummonMax - _minions.Count;
-        for (int i = 0; i < Mathf.Min(SummonPerCast, room); i++)
+        int room = (recursive ? 1 : SummonMax) - _minions.Count;   // 재귀 소환은 1마리씩(기하급수 방지)
+        for (int i = 0; i < Mathf.Min(recursive ? 1 : SummonPerCast, room); i++)
         {
             float ang = (i + 1) * 120f * Mathf.Deg2Rad;
             var at = transform.position + new Vector3(Mathf.Sin(ang), 0f, Mathf.Cos(ang)) * 1.5f;
             Enemy m;
-            if (!string.IsNullOrEmpty(MinionId) && EnemyCatalog.Get(MinionId) != null)
-                m = EnemyFactory.Spawn(MinionId, at, BaseLevel);
+            if (!string.IsNullOrEmpty(a.Minion) && EnemyCatalog.Get(a.Minion) != null)
+            {
+                m = EnemyFactory.Spawn(a.Minion, at, BaseLevel);
+                var mr = m.GetComponent<EnemyAttackRunner>();
+                if (mr != null && recursive) mr.SummonDepth = SummonDepth + 1;
+            }
             else
             {
                 var go = new GameObject("Minion");

@@ -1,7 +1,7 @@
 ﻿# 잡몹·중간보스 공격 데이터 (1행 = 공격 1건). 기준·코드값 설명: 설계도/24_전투-밸런스-기준.md
 # damage는 Lv1 원본값(DEF 감소 전). damageType: Hit(1회, hits가 2 이상이면 합계) / PerSecond(지속 장판 초당) / None
 # 새 적을 enemy_catalog.csv에 추가하면 여기에도 행을 넣을 것
-enemyId,nameKo,tier,order,attackName,grade,form,damage,damageType,warnSec,cooldownSec,radius,width,length,angle,speed,duration,hits,effects,note
+enemyId,nameKo,tier,order,attackName,grade,form,damage,damageType,warnSec,cooldownSec,radius,width,length,angle,speed,duration,hits,effects,note,minion
 physics_newton-palace_normal_inertia-ox,관성 황소,Normal,1,직선돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,,
 physics_newton-palace_normal_acceleration-carriage,가속도 마차 정령,Normal,1,가속돌진,Mob,Charge,80,Hit,0.8,3,,1.2,6,,,,1,Accel,
 physics_newton-palace_normal_reaction-striker,반작용 마주기,Normal,1,반작용튕김,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Push,맞으면 반대로 튕겨 나간 뒤 되받아침
@@ -195,7 +195,7 @@ chemistry_catalyst-furnace_miniboss_concentration-doll,농도 인형,MiniBoss,1,
 chemistry_catalyst-furnace_miniboss_concentration-doll,농도 인형,MiniBoss,2,연속충돌탄,Strong,Projectile,240,Hit,1.5,2.5,,0.5,14,,8,,4,,
 chemistry_catalyst-furnace_miniboss_temperature-doll,온도 인형,MiniBoss,1,과열,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,SpeedUp,
 chemistry_catalyst-furnace_miniboss_temperature-doll,온도 인형,MiniBoss,2,열장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,
-chemistry_catalyst-furnace_miniboss_surface-doll,표면적 인형,MiniBoss,1,분열,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"2마리, 최대 4마리"
+chemistry_catalyst-furnace_miniboss_surface-doll,표면적 인형,MiniBoss,1,분열,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"2마리, 최대 4마리",chemistry_catalyst-furnace_normal_tiny-surface-doll
 chemistry_catalyst-furnace_miniboss_surface-doll,표면적 인형,MiniBoss,2,동시접촉,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
 chemistry_catalyst-furnace_hidden_bilhelmi,빌헬미,Hidden,1,설탕 분해의 속도를 처음 식으로 나타냄,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,연출: 시간이 지나며 줄어드는 장판
 chemistry_catalyst-furnace_hidden_guldeubereugeu,굴드베르그,Hidden,1,질량 작용 법칙,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 앞뒤 힘이 같아질 때까지 오가는 두 폭발
@@ -318,7 +318,7 @@ biology_evolution-garden_miniboss_hoard-fruit-beetle,열매지기 갑충,MiniBos
 biology_evolution-garden_miniboss_hoard-fruit-beetle,열매지기 갑충,MiniBoss,2,저장방어,Normal,SelfBuff,0,None,1.0,2.5,,,,,,5,1,Heal;DefUp,
 biology_evolution-garden_miniboss_surge-vine-beast,뻗어나는 덩굴나무,MiniBoss,1,덩굴돌진,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Grow,
 biology_evolution-garden_miniboss_surge-vine-beast,뻗어나는 덩굴나무,MiniBoss,2,성장폭발,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Grow,
-biology_evolution-garden_miniboss_blossom-spore-mother,꽃피는 포자 어미,MiniBoss,1,포자살포,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"포자새끼 소환 · 2마리, 최대 4마리"
+biology_evolution-garden_miniboss_blossom-spore-mother,꽃피는 포자 어미,MiniBoss,1,포자살포,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"포자새끼 소환 · 2마리, 최대 4마리",biology_evolution-garden_normal_spore-sproutling
 biology_evolution-garden_miniboss_blossom-spore-mother,꽃피는 포자 어미,MiniBoss,2,개화폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,
 biology_evolution-garden_hidden_ariseutotelreseu,아리스토텔레스,Hidden,1,동물을 특징으로 나눔,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
 biology_evolution-garden_hidden_ariseutotelreseu,아리스토텔레스,Hidden,2,해부 관찰,Strong,Strike,300,Hit,1.75,3,,,4,120,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
@@ -363,7 +363,7 @@ biology_ecosystem-arena_normal_mycelium-shard,균사조각,Normal,1,균사점착
 biology_ecosystem-arena_miniboss_trap-vine,포식 덩굴,MiniBoss,1,덩굴조임,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,Slow,
 biology_ecosystem-arena_miniboss_trap-vine,포식 덩굴,MiniBoss,2,소화통삼키기,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Pull,
 biology_ecosystem-arena_miniboss_pack-hunter-wolf,군집 사냥 이리,MiniBoss,1,추격돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,
-biology_ecosystem-arena_miniboss_pack-hunter-wolf,군집 사냥 이리,MiniBoss,2,포효소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"새끼이리 소환 · 2마리, 최대 4마리"
+biology_ecosystem-arena_miniboss_pack-hunter-wolf,군집 사냥 이리,MiniBoss,2,포효소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"새끼이리 소환 · 2마리, 최대 4마리",biology_ecosystem-arena_normal_wolf-pup
 biology_ecosystem-arena_miniboss_mycelium-decomposer,균사 분해체,MiniBoss,1,균사점령,Normal,Zone,80,PerSecond,1.0,2.5,2,,,,,4,1,,
 biology_ecosystem-arena_miniboss_mycelium-decomposer,균사 분해체,MiniBoss,2,부패확산,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Slow,분해 디버프: 장판을 벗어난 뒤에도 4초 지속 피해
 biology_ecosystem-arena_hidden_raunkiereu,라운키에르,Hidden,1,겨울눈 위치로 본 식물 생활형,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,"연출: 눈 높이마다 층진 장판, 낮은 눈일수록 오래 남는다"
@@ -404,7 +404,7 @@ biology_mendel-library_miniboss_wrinkled-pea-giant,주름 완두 거수,MiniBoss
 biology_mendel-library_miniboss_white-eye-fly,흰 눈 초파리,MiniBoss,1,흰눈섬광,Normal,Burst,160,Hit,1.0,2.5,1.8,,,,,,1,Blind,
 biology_mendel-library_miniboss_white-eye-fly,흰 눈 초파리,MiniBoss,2,연관돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,,두 개체가 연결되어 함께 돌진
 biology_mendel-library_miniboss_crumpled-green-mutant,주름 초록 완두괴물,MiniBoss,1,형질전이,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Teleport,
-biology_mendel-library_miniboss_crumpled-green-mutant,주름 초록 완두괴물,MiniBoss,2,변이증식,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"2마리, 최대 4마리"
+biology_mendel-library_miniboss_crumpled-green-mutant,주름 초록 완두괴물,MiniBoss,2,변이증식,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"2마리, 최대 4마리",biology_mendel-library_normal_crumpled-kernel
 biology_mendel-library_hidden_korenseu,코렌스,Hidden,1,멘델 법칙 재발견,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 묻혀 있던 법칙이 땅에서 터져 나온다
 biology_mendel-library_hidden_korenseu,코렌스,Hidden,2,세포질 유전,Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,,연출: 핵 밖의 어머니 쪽에서만 이어 터진다
 biology_mendel-library_hidden_chereumakeu,체르마크,Hidden,1,완두 실험의 재발견,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 완두 알이 3대1로 갈라져 터진다
@@ -559,7 +559,7 @@ earthsci_tornado-plains_miniboss_hadley-guardian,해들리의 파수꾼,MiniBoss
 earthsci_tornado-plains_miniboss_ferrel-wanderer,페렐의 방랑자,MiniBoss,1,휘는돌풍,Normal,Projectile,160,Hit,1.0,2.5,,0.5,14,,8,,1,Curve,전향력 · 오른쪽으로 휘어 날아감
 earthsci_tornado-plains_miniboss_ferrel-wanderer,페렐의 방랑자,MiniBoss,2,기압소용돌이,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,Push,장판 안에서 회전 방향(반시계)으로 밀려남
 earthsci_tornado-plains_miniboss_rossby-wyrm,로스비의 이무기,MiniBoss,1,S자돌진,Strong,Charge,240,Hit,1.5,2.5,,3,10,,,,1,SCurve,
-earthsci_tornado-plains_miniboss_rossby-wyrm,로스비의 이무기,MiniBoss,2,무녀기소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"바람무녀기 소환 · 2마리, 최대 4마리"
+earthsci_tornado-plains_miniboss_rossby-wyrm,로스비의 이무기,MiniBoss,2,무녀기소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,"바람무녀기 소환 · 2마리, 최대 4마리",earthsci_tornado-plains_normal_wind-wyrmling
 earthsci_tornado-plains_hidden_torichelri,토리첼리,Hidden,1,기압계,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
 earthsci_tornado-plains_hidden_torichelri,토리첼리,Hidden,2,바람은 공기 무게 차이,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
 earthsci_tornado-plains_hidden_paseukal,파스칼,Hidden,1,높이에 따른 기압,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,연출: 높이 올라갈수록 약해지는 기압 장판
@@ -811,6 +811,8 @@ info_algorithm-core_normal_bias-miner,편향 광부,Normal,1,편향사격,Mob,Pr
 info_algorithm-core_normal_number-worker,번호 블록 일꾼,Normal,1,순번돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,,
 info_algorithm-core_normal_search-worker,탐색 일꾼,Normal,1,탐색폭발,Mob,Burst,50,Hit,0.8,3,1.2,,,,,,1,,
 info_algorithm-core_normal_clone-worker,복제 일꾼,Normal,1,복제돌진,Mob,Charge,50,Hit,0.8,3,,1.2,6,,,,1,Split,한 번만 분열
+info_algorithm-core_normal_recursion-worker,재귀 일꾼,Normal,1,작은타격,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,,
+info_algorithm-core_normal_recursion-worker,재귀 일꾼,Normal,2,재귀 호출,Mob,Summon,0,None,0.8,3,,,,,,,1,,자기와 같은 일꾼 1마리 · 3단계에서 멈춤,info_algorithm-core_normal_recursion-worker
 info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,1,버블 정렬,Normal,Line,120,Hit,1.0,2.5,,0.8,8,,,,1,,5종 순환·24번 예외(개별 피해 낮춤)
 info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,2,퀵 정렬,Normal,Line,120,Hit,1.0,2.5,,0.8,8,,,,1,,5종 순환·24번 예외(개별 피해 낮춤)
 info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,3,합병 정렬,Normal,Charge,120,Hit,1.0,2.5,,2,10,,,,1,,5종 순환·24번 예외(개별 피해 낮춤)
@@ -819,7 +821,7 @@ info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,5,삽입 �
 info_algorithm-core_miniboss_sort-overseer,정렬 감독관,MiniBoss,6,정렬 완료 내리치기,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,마지막 번호 자리가 안전
 info_algorithm-core_miniboss_search-overseer,탐색 감독관,MiniBoss,1,이진 탐색,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,범위를 반씩 좁힘
 info_algorithm-core_miniboss_search-overseer,탐색 감독관,MiniBoss,2,순차 탐색,Strong,Leap,240,Hit,1.5,2.5,3,,,,,,1,,
-info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,MiniBoss,1,재귀 호출,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,3단계에서 멈춤
+info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,MiniBoss,1,재귀 호출,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,3단계에서 멈춤,info_algorithm-core_normal_recursion-worker
 info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,MiniBoss,2,연쇄 폭발,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,반경이 절반씩 감소
 info_algorithm-core_hidden_alkwarijeumi,알콰리즈미,Hidden,1,절차로 푸는 셈법,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,연출: 정해진 순서로 한 단계씩 옮겨 가는 직선
 info_algorithm-core_hidden_honeo,호너,Hidden,1,다항식 근의 근사 해법 발표(호너법),Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 근을 점점 더 가깝게 찾아가는 폭발
@@ -1154,7 +1156,7 @@ info_undernet-abyss_miniboss_phishing,피셔,MiniBoss,1,낚아채기,Normal,Line
 info_undernet-abyss_miniboss_phishing,피셔,MiniBoss,2,가짜 미끼,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,가짜 중계기·가짜 회복 아이템 기믹
 info_undernet-abyss_miniboss_ransomware,자물쇠지기,MiniBoss,1,암호화 타격,Normal,Strike,160,Hit,1.0,2.5,,,2.5,120,,,1,,
 info_undernet-abyss_miniboss_ransomware,자물쇠지기,MiniBoss,2,스킬 인질,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,맞으면 스킬 하나 잠금·백업 장치로 복구
-info_undernet-abyss_miniboss_ddos,디도스 떼,MiniBoss,1,좀비 소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,조종 신호선을 끊으면 정지
+info_undernet-abyss_miniboss_ddos,디도스 떼,MiniBoss,1,좀비 소환,Normal,Summon,0,None,1.0,2.5,,,,,,,1,,조종 신호선을 끊으면 정지,info_undernet-abyss_normal_zombie-machine
 info_undernet-abyss_miniboss_ddos,디도스 떼,MiniBoss,2,요청 폭주,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Slow,
 info_undernet-abyss_hidden_kaisareu,카이사르,Hidden,1,글자 밀기 암호,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 글자 세 칸 밀린 암호 폭발
 info_undernet-abyss_hidden_kereukeuhopeuseu,케르크호프스,Hidden,1,공개돼도 안전한 설계,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 열쇠만 숨겨지면 장치가 공개돼도 막히는 폭발

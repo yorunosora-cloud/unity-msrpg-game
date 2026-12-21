@@ -23,6 +23,7 @@ public class EnemyAttackDef
     public int        Hits = 1;
     public string     EffectCodes = "";
     public string     Note = "";
+    public string     Minion = "";      // Summon 전용: 불러낼 적의 도감 id
 
     public const float ZoneDefaultDuration = 4f;
     public const float BuffDefaultDuration = 5f;

@@ -35,6 +35,30 @@ public class EnemyCatalogTests
         Assert.IsEmpty(orphan, string.Join(", ", orphan.Take(10)));
     }
 
+    [Test] public void EverySummon_NamesAnExistingMinion()
+    {
+        var bad = EnemyCatalog.All.SelectMany(e => EnemyCatalog.AttacksOf(e.id).Where(a => a.Form == AttackForm.Summon)
+                                              .Where(a => EnemyCatalog.Get(a.Minion) == null).Select(a => e.id)).ToList();
+        Assert.IsEmpty(bad, string.Join(", ", bad));
+    }
+
+    [UnityTest] public IEnumerator RecursiveSummon_StopsAtDepthThree()
+    {
+        var player = new GameObject("P"); player.tag = "Player"; player.transform.position = new Vector3(0, 0, 3f);
+        var worker = EnemyCatalog.All.First(e => e.nameKo == "재귀 일꾼");
+        var first = EnemyFactory.Spawn(worker.id, Vector3.zero);
+        foreach (var a in EnemyCatalog.AttacksOf(worker.id)) Assert.IsNotNull(a);
+        var runner = first.GetComponent<EnemyAttackRunner>();
+        runner.SummonDepth = EnemyAttackRunner.MaxSummonDepth;
+        runner.Attacks.RemoveAll(a => a.Form != AttackForm.Summon);
+        yield return new WaitForSeconds(1.2f);
+        Assert.AreEqual(1, Enemy.All.Count, "3단계에서는 더 부르지 않는다");
+        runner.SummonDepth = EnemyAttackRunner.MaxSummonDepth - 1;
+        yield return new WaitForSeconds(5f);
+        Assert.AreEqual(2, Enemy.All.Count, "한 단계 앞에서는 1마리만 부른다");
+        Object.DestroyImmediate(player);
+    }
+
     [Test] public void Scaling_FollowsLinear8Percent()
     {
         Assert.AreEqual(100, EnemyScaling.Scale(100, 1));

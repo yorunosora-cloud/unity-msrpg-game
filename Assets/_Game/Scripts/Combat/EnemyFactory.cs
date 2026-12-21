@@ -1,4 +1,3 @@
-using System.Linq;
 using UnityEngine;
 
 /// <summary>설계도 21 §4-4 레벨 스케일: 적 수치 = Lv1 값 × (1 + (L−1) × 0.08), 구역 보정은 급별.</summary>
@@ -35,13 +34,8 @@ public static class EnemyFactory
             var runner = go.AddComponent<EnemyAttackRunner>();
             runner.Attacks.AddRange(attacks);
             runner.DamageScale = EnemyScaling.Factor(level);
-            runner.MinionId = MinionOf(def);
             runner.BaseLevel = baseLevel;
         }
         return enemy;
     }
-
-    /// <summary>소환 하수인: 같은 지역의 첫 번째 잡몹(없으면 null → 임시 하수인).</summary>
-    public static string MinionOf(EnemyDef summoner)
-        => EnemyCatalog.ByRegion(summoner.region).FirstOrDefault(e => e.tier == EnemyTier.Normal)?.id;
 }

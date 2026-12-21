@@ -982,6 +982,7 @@ info_algorithm-core_normal_bias-miner,편향 광부,Info,데이터 마이닝 공
 info_algorithm-core_normal_number-worker,번호 블록 일꾼,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Normal,감독관일꾼,Swarm,지상·입력층,Info,75,5,45,순번돌진:근접,10,1,,,,번호 순서대로 줄지어 돌진하는 일꾼.,
 info_algorithm-core_normal_search-worker,탐색 일꾼,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Normal,감독관일꾼,Swarm,지상·은닉층,Info,85,6,46,탐색폭발:광역,11,1,,,,칸을 훑으며 다가와 터지는 일꾼.,
 info_algorithm-core_normal_clone-worker,복제 일꾼,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Normal,감독관일꾼,Swarm,지상·출력층,Info,90,6,48,복제돌진:근접,11,1,,,,쓰러지면 작은 일꾼 둘로 갈라진다.,
+info_algorithm-core_normal_recursion-worker,재귀 일꾼,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,Normal,감독관일꾼,Swarm,지상·출력층,Info,90,6,48,재귀호출:소환,11,1,,,,재귀 감독관이 불러내는 작은 일꾼. 자기와 같은 일꾼을 다시 부르며 3단계에서 멈춘다.,
 info_algorithm-core_miniboss_sort-overseer,정렬 감독관,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,MiniBoss,감독관,Solo,지상·입력층,Info,110,7,70,5종 정렬:장판; 정렬 완료 내리치기:광역,17,2,,,,번호 블록 일꾼을 부리는 감독관. 여러 정렬 방식으로 공격한다.,
 info_algorithm-core_miniboss_search-overseer,탐색 감독관,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,MiniBoss,감독관,Solo,지상·은닉층,Info,120,7,80,이진 탐색:광역; 순차 탐색:광역,19,2,,,,범위를 반씩 좁혀 오는 감독관.,
 info_algorithm-core_miniboss_recursion-overseer,재귀 감독관,Info,데이터 마이닝 공화국,알고리즘 코어,Landmark,MiniBoss,감독관,Solo,지상·출력층,Info,140,8,95,재귀 호출:근접; 연쇄 폭발:광역,21,2,,,,일꾼이 일꾼을 다시 부르게 하는 감독관.,
