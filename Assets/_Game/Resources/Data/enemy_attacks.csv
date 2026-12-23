@@ -1186,3 +1186,177 @@ info_undernet-abyss_hidden_timeosimei,티머시 메이,Hidden,1,암호 기술로
 info_undernet-abyss_hidden_halpini,할 피니,Hidden,1,재사용 작업 증명,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,연출: 어려운 수수께끼를 풀어야 도장이 찍혀 터진다
 info_undernet-abyss_hidden_halpini,할 피니,Hidden,2,첫 거래 수신,Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,,연출: 첫 거래가 건네지는 순간 터지는 폭발
 info_undernet-abyss_hidden_sasamaen,사사맨,Hidden,1,익명 전송 도구 유지·개발,Normal,Projectile,200,Hit,1.25,3,,0.8,14,,8,,1,,연출: 여러 손을 거쳐 보낸 편지 탄
+math_euclid-cathedral_hidden_talreseu,탈레스,Hidden,1,닮음으로 재는 높이 — 그림자 길이만큼 뻗는 띠,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_talreseu,탈레스,Hidden,2,지름을 낀 원주각은 직각 — 반원 둘레에서 직각으로 모이는 선,Strong,Line,300,Hit,1.75,3,,2.3,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_hipasoseu,히파소스,Hidden,1,대각선은 한 변과 함께 잴 수 없음(전해지는 이야기) — 끝없이 쪼개지는 대각선 장판,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_hipokeurateseu,히포크라테스,Hidden,1,초승달의 구적 — 초승달 모양으로 남는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_teaitetoseu,테아이테토스,Hidden,1,정다면체는 다섯 — 다섯 방향으로 순서대로 터지는 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_teaitetoseu,테아이테토스,Hidden,2,무리수의 분류 — 길이가 점점 달라지는 직선,Strong,Line,300,Hit,1.75,3,,2.3,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_heron,헤론,Hidden,1,세 변으로 구하는 넓이 — 세 선이 만든 삼각형 안이 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_menelraoseu,메넬라오스,Hidden,1,구면 삼각형 — 둥글게 휘는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_menelraoseu,메넬라오스,Hidden,2,한 직선이 세 변을 자를 때의 비 — 삼각형을 가로지르는 선,Strong,Line,300,Hit,1.75,3,,2.3,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_cheba,체바,Hidden,1,한 점에서 만나는 세 선 — 세 방향 직선이 한 점에서 겹침,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_peutolremaioseu,프톨레마이오스,Hidden,1,원에 내접한 사각형의 정리 — 대각선 두 줄이 교차,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_peutolremaioseu,프톨레마이오스,Hidden,2,현의 표 — 각도에 따라 길이가 달라지는 선,Strong,Line,300,Hit,1.75,3,,2.3,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_apolroniuseu,아폴로니우스,Hidden,1,타원 — 두 초점을 감싸는 고리,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_apolroniuseu,아폴로니우스,Hidden,2,포물선 — 던져져 떨어지는 탄,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_apolroniuseu,아폴로니우스,Hidden,3,쌍곡선 — 양옆으로 벌어지는 두 갈래,Strong,Line,300,Hit,1.75,3,,2.3,14,,,,1,Push,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_menaikeumoseu,메나이크모스,Hidden,1,원뿔 곡선으로 정육면체 두 배 문제 풀기 — 두 곡선이 만나는 점의 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_orem,오렘,Hidden,1,변화를 그림으로 — 높이 순서대로 솟는 막대 장판,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_paseukal,파스칼,Hidden,1,신비의 육각형 — 육각형의 맞변이 만나는 세 점을 잇는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_dejareugeu,데자르그,Hidden,1,사영 기하의 삼각형 정리 — 한 점에서 뻗는 선들,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_mongju,몽주,Hidden,1,화법 기하 — 바닥과 벽에 함께 비치는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_pongseulre,퐁슬레,Hidden,1,닫힘 정리 — 두 원 사이를 튕기며 도는 돌진,Normal,Charge,200,Hit,1.25,3,,2.5,11,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_moebiuseu,뫼비우스,Hidden,1,뫼비우스 띠 — 한 바퀴 돌면 안팎이 바뀌는 고리,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,Reverse,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_anyesi,아녜시,Hidden,1,아녜시의 곡선 — 가운데가 솟은 언덕 모양의 연속 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_areukimedeseu,아르키메데스,Hidden,1,96각형으로 좁힌 원주율 — 안팎에서 죄어드는 고리,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,Pull,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_hipatia,히파티아,Hidden,1,원뿔 곡선과 원론의 주석 — 책장처럼 차례로 펼쳐지는 띠,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_sakeri,사케리,Hidden,1,사케리 사각형 — 위쪽 각이 달라 벌어지는 두 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_peulreipeeo,플레이페어,Hidden,1,평행선 공준의 다른 표현 — 나란히 지나가는 두 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_robachepseuki,로바쳅스키,Hidden,1,쌍곡 기하 — 안장 모양으로 벌어지는 여러 갈래 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,Push,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_boyeoi,보여이,Hidden,1,새로운 비유클리드 공간 — 휘어지며 날아오는 탄,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_riman,리만,Hidden,1,타원 기하 — 곧은 길이 다시 만나는 고리 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,Pull,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_belteurami,벨트라미,Hidden,1,가짜 구 모형 — 나팔처럼 좁아지며 당기는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,Pull,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_keulrain,클라인,Hidden,1,변환으로 분류한 기하 — 장판이 회전·이동·확대,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_keulrain,클라인,Hidden,2,클라인 병 — 안과 밖이 이어진 고리,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,Reverse,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_puaengkare,푸앵카레,Hidden,1,원판 모형 — 가장자리로 갈수록 작아지는 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_bangchel,방첼,Hidden,1,각의 삼등분 작도 불가능 — 셋으로 갈라지려다 어긋나는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_euclid-cathedral_hidden_rindeman,린데만,Hidden,1,원주율은 초월수 — 원이 정사각형이 되지 못하고 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_yukeulrideu,유클리드,Hidden,1,소수는 무한하다 — 잡을수록 새 장판이 하나 더 생김,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_yukeulrideu,유클리드,Hidden,2,최대공약수 호제법 — 번갈아 빼며 좁아지는 띠,Strong,Line,300,Hit,1.75,3,,2.3,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_mereusen,메르센,Hidden,1,메르센 소수 — 두 배씩 커지는 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_rwika,뤼카,Hidden,1,큰 소수 판정 — 순서대로 검사하듯 훑는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_rwika,뤼카,Hidden,2,하노이 탑 — 작은 원판부터 차례로 내려앉음,Strong,Leap,300,Hit,1.75,3,3.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_jereumaeng,제르맹,Hidden,1,제르맹 소수 — 짝을 이루어 터지는 두 원,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_goldeubaheu,골드바흐,Hidden,1,골드바흐의 추측 — 두 갈래 탄이 한 점에서 합쳐짐,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_chebisyopeu,체비쇼프,Hidden,1,n과 2n 사이의 소수 — 두 고리 사이에 반드시 생기는 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_adamareu,아다마르,Hidden,1,소수 정리 — 멀수록 드문드문해지는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_binogeuradopeu,비노그라도프,Hidden,1,세 소수의 합 — 세 방향 탄이 모임,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_sonja,손자,Hidden,1,나머지로 수 맞히기 — 세 주기의 장판이 겹치는 곳이 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_jinguso,진구소,Hidden,1,연립 합동식의 일반 해법 — 주기가 다른 고리,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_basye,바셰,Hidden,1,정수 일차방정식 — 두 길이를 번갈아 내딛는 도약,Normal,Leap,200,Hit,1.25,3,3.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_oilreo,오일러,Hidden,1,피 함수 — 서로소 번호만 터지는 고리,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_oilreo,오일러,Hidden,2,쾨니히스베르크의 다리 — 다리를 한 번씩 건너는 돌진,Strong,Charge,300,Hit,1.75,3,,3.5,11,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_rageurangju,라그랑주,Hidden,1,네 제곱수 정리 — 정사각형 넷이 차례로 내려앉음,Normal,Leap,200,Hit,1.25,3,3.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_rageurangju,라그랑주,Hidden,2,윌슨 정리의 증명 — 차례로 곱해 가는 연쇄 폭발,Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_reujangdeureu,르장드르,Hidden,1,르장드르 기호 — 밝은 칸과 어두운 칸이 번갈아 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_dirikeulre,디리클레,Hidden,1,비둘기집 원리 — 칸보다 많은 탄이 쏟아져 겹침,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_dirikeulre,디리클레,Hidden,2,등차수열 속 소수 — 일정한 간격의 폭발,Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_yakobi,야코비,Hidden,1,야코비 기호 — 넓어진 체크무늬 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_aijensyutain,아이젠슈타인,Hidden,1,격자점으로 본 상호 법칙 — 격자 점이 차례로 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_ramanujan,라마누잔,Hidden,1,분할수 — 점점 많은 조각으로 갈라지는 탄,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_ramanujan,라마누잔,Hidden,2,1729 — 두 방식의 세제곱 합이 겹치는 이중 폭발,Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_galrilrei,갈릴레이,Hidden,1,제곱수와의 짝짓기 — 두 줄이 하나씩 짝지어 터짐,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_bolchano,볼차노,Hidden,1,무한의 역설 — 거울처럼 끝없이 겹치는 고리,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_dedekinteu,데데킨트,Hidden,1,절단 — 바닥을 둘로 가르는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_dedekinteu,데데킨트,Hidden,2,무한 집합의 정의 — 자기 일부와 겹쳐지는 장판,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_peano,페아노,Hidden,1,자연수의 공리 — 0·1·2 순서로 늘어나는 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_peano,페아노,Hidden,2,공간을 채우는 곡선 — 바닥을 빈틈없이 메우는 선,Strong,Line,300,Hit,1.75,3,,2.3,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_koheu,코흐,Hidden,1,눈송이 곡선 — 가장자리가 잘게 갈라지며 번짐,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_hauseudoreupeu,하우스도르프,Hidden,1,정수가 아닌 차원 — 점점 잘게 부서지는 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_hilbert-hotel_hidden_pon-noiman,폰 노이만,Hidden,1,빈 집합으로 만든 순서수 — 겹겹이 늘어나는 고리,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_diopantoseu,디오판토스,Hidden,1,부정 방정식 — 조건에 맞는 칸만 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_diopantoseu,디오판토스,Hidden,2,미지수의 약자 표기 — 기호가 날아드는 탄,Strong,Projectile,300,Hit,1.75,3,1.2,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_beuramagupta,브라마굽타,Hidden,1,0과 음수의 셈 규칙 — 색이 뒤바뀌는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,Reverse,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_beuramagupta,브라마굽타,Hidden,2,제곱수 방정식의 합성법 — 두 답을 합쳐 커지는 폭발,Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_baseukara,바스카라,Hidden,1,순환법 — 돌며 좁혀 오는 돌진,Normal,Charge,200,Hit,1.25,3,,2.5,11,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_omareu-haiyam,오마르 하이얌,Hidden,1,원뿔 곡선으로 푼 삼차 방정식 — 원과 포물선이 겹친 점의 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_pibonachi,피보나치,Hidden,1,토끼 수열 — 1·1·2·3·5로 늘어나는 탄,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_del-pero,델 페로,Hidden,1,이차항 없는 삼차 방정식 — 숨었다가 솟는 뿌리,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_tareutalria,타르탈리아,Hidden,1,삼차 방정식 해법 — 세 뿌리가 차례로 솟음,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_tareutalria,타르탈리아,Hidden,2,포탄의 궤적 — 45도에서 가장 멀리 나는 탄,Strong,Projectile,300,Hit,1.75,3,1.2,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_kareudano,카르다노,Hidden,1,해법의 공개 — 책장이 흩어지듯 퍼지는 탄,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_kareudano,카르다노,Hidden,2,주사위 확률 — 예고 셋 중 무작위 폭발(안전 칸 표시),Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,RandomPos,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_perari,페라리,Hidden,1,사차 방정식 해법 — 네 갈래 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_bombelri,봄벨리,Hidden,1,허수의 셈 규칙 — 90도씩 꺾이는 탄,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_bieteu,비에트,Hidden,1,문자 계수 — 값이 바뀌며 길이가 변하는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_bieteu,비에트,Hidden,2,근과 계수의 관계 — 두 뿌리의 합과 곱이 겹쳐 터짐,Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_rekodeu,레코드,Hidden,1,등호 — 나란한 두 줄이 함께 지나감,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_haerieot,해리엇,Hidden,1,부등호 — 큰 쪽으로 벌어지는 쐐기 베기,Normal,Strike,200,Hit,1.25,3,,,3,120,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_rageurangju,라그랑주,Hidden,1,근의 치환 — 장판 자리가 서로 뒤바뀜,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_rupini,루피니,Hidden,1,오차 방정식 해법 불가(불완전한 증명) — 다섯 방향 중 하나가 빈 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_abel,아벨,Hidden,1,오차 방정식의 일반 해법 불가 — 막다른 벽처럼 솟는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_kosi,코시,Hidden,1,치환의 셈 — 두 줄이 엇갈리며 지나감,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_joreudang,조르당,Hidden,1,치환군의 체계 — 겹쳐 쌓이는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_keilri,케일리,Hidden,1,군의 연산표 — 바둑판 칸이 규칙대로 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_keilri,케일리,Hidden,2,행렬 대수 — 장판이 늘어나고 기울어짐,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_haemilteon,해밀턴,Hidden,1,사원수 — 도는 순서에 따라 다른 곳이 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_silbeseuteo,실베스터,Hidden,1,행렬이라는 이름 — 직사각형 장판,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_geuraseuman,그라스만,Hidden,1,바깥곱 — 두 선이 만든 평행사변형 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_noeteo,뇌터,Hidden,1,대칭과 보존 — 사라진 장판이 반대편에 같은 크기로 생김,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_noeteo,뇌터,Hidden,2,환의 아이디얼 이론 — 안으로 겹쳐 드는 고리,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,Pull,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_areutin,아르틴,Hidden,1,땋임 군 — 엇갈려 꼬이는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_paseukal,파스칼,Hidden,1,판돈 나누기 — 남은 확률만큼 넓어지는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_paseukal,파스칼,Hidden,2,수삼각형 — 위 두 수를 더해 퍼지는 폭발,Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_hawiheonseu,하위헌스,Hidden,1,기댓값 — 한가운데로 모이는 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_yakopeu-bereunui,야코프 베르누이,Hidden,1,큰 수의 법칙 — 흩어지다 한곳에 몰리는 탄,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_deumuabeureu,드무아브르,Hidden,1,정규 근사 — 종 모양으로 쏟아지는 구슬,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_beijeu,베이즈,Hidden,1,역확률 — 맞은 뒤 위험 구역이 좁혀지는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_rapeulraseu,라플라스,Hidden,1,확률의 해석 이론 — 여러 원이 겹칠수록 센 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_oilreo,오일러,Hidden,1,지수 3의 경우 — 세제곱 상자가 내려앉음,Normal,Leap,200,Hit,1.25,3,3.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_jereumaeng,제르맹,Hidden,1,마지막 정리의 부분 결과 — 여러 칸이 한 번에 막히는 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_fermat-library_hidden_kumeo,쿠머,Hidden,1,정규 소수의 증명 — 빈틈을 메우며 번지는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_ariseutotelreseu,아리스토텔레스,Hidden,1,삼단 논법 — 두 장판이 겹친 뒤 세 번째가 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_ariseutotelreseu,아리스토텔레스,Hidden,2,모순은 함께 참일 수 없음 — 마주 본 두 선 중 하나만 터짐,Strong,Line,300,Hit,1.75,3,,2.3,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_keurisiposeu,크리시포스,Hidden,1,명제 논리의 추론 규칙 — 조건이 이어지는 연쇄 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_raipeunicheu,라이프니츠,Hidden,1,보편 기호법 — 기호가 날아드는 탄,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_raipeunicheu,라이프니츠,Hidden,2,이진법 — 0과 1의 칸이 번갈아 폭발,Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_deumoreugan,드모르간,Hidden,1,드모르간 법칙 — 안전한 곳과 위험한 곳이 뒤바뀜,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Reverse,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_ben,벤,Hidden,1,벤 다이어그램 — 세 원의 겹친 부분이 차례로 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_jebeonseu,제번스,Hidden,1,논리 기계 — 건반 순서대로 훑는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_ruiseu-kaereol,루이스 캐럴,Hidden,1,논리 놀이판 — 격자 칸이 조건대로 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,RandomPos,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_peoseu,퍼스,Hidden,1,한 가지 연산으로 모든 논리 — 한 점에서 모양이 갈라짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_syaeneon,섀넌,Hidden,1,불 대수 회로 — 직렬·병렬로 달라지는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_jenon,제논,Hidden,1,아킬레우스와 거북 — 반씩 좁혀 오는 도약,Normal,Leap,200,Hit,1.25,3,3.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_jenon,제논,Hidden,2,화살의 역설 — 멈췄다 날아가는 탄,Strong,Projectile,300,Hit,1.75,3,1.2,,14,,8,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_syuroedeo,슈뢰더,Hidden,1,양쪽 단사의 정리 — 안팎에서 동시에 조여 오는 고리,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,Pull,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_bereunsyutain,베른슈타인,Hidden,1,증명의 완성 — 사슬처럼 이어지는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_koenihi,쾨니히,Hidden,1,기수 부등식 — 점점 커지는 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_chereumelro,체르멜로,Hidden,1,선택 공리와 정렬 — 칸마다 하나씩 골라 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,RandomPos,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_peurengkel,프렝켈,Hidden,1,치환 공리 — 모양이 옮겨 비치는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_choreun,초른,Hidden,1,초른의 보조정리 — 가장 높은 곳에서 내려찍기,Normal,Leap,200,Hit,1.25,3,3.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_hauseudoreupeu,하우스도르프,Hidden,1,최대 사슬 원리 — 가장 긴 직선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_bereunaiseu,베르나이스,Hidden,1,모임과 집합의 구분 — 큰 원과 작은 원이 다르게 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_peurege,프레게,Hidden,1,술어 논리 — 가지처럼 갈라지는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_hwaiteuhedeu,화이트헤드,Hidden,1,『수학의 원리』 공저 — 길게 펼쳐지는 띠,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_beuraueo,브라우어,Hidden,1,직관주의 — 예고는 있으나 늦게 정해지는 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_beuraueo,브라우어,Hidden,2,부동점 정리 — 저어도 한 점은 제자리,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,Pull,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_raemji,램지,Hidden,1,램지 정리 — 같은 색 삼각형이 반드시 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_biteugensyutain,비트겐슈타인,Hidden,1,진리표 — 네 칸이 표대로 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_poseuteu,포스트,Hidden,1,명제 논리의 완전성 — 빈틈없이 훑는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_genchen,겐첸,Hidden,1,자연 연역 — 가정 장판이 생겼다 사라지며 터짐,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_tareuseuki,타르스키,Hidden,1,진리의 정의 — 비춰진 자리가 함께 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_goedel,괴델,Hidden,1,불완전성 — 뒤늦게 예고가 나타난 뒤 터지는 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_goedel,괴델,Hidden,2,완전성 정리 — 모든 칸이 빠짐없이 차례로,Strong,Line,300,Hit,1.75,3,,2.3,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_cheochi,처치,Hidden,1,람다 계산 — 모양이 모양을 낳는 탄,Normal,Projectile,200,Hit,1.25,3,0.8,,14,,8,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_tyuring,튜링,Hidden,1,정지 문제 — 테이프를 따라 가다 멈추는 돌진,Normal,Charge,200,Hit,1.25,3,,2.5,11,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_logic-highlands_hidden_henkin,헨킨,Hidden,1,완전성의 새 증명 — 이름 붙은 점들이 채워지는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_pereuma,페르마,Hidden,1,접선과 최대·최소 — 가장 높은 곳의 내려찍기,Normal,Leap,200,Hit,1.25,3,3.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_baero,배로,Hidden,1,접선과 넓이의 역관계 — 선과 장판이 번갈아,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_wolriseu,월리스,Hidden,1,월리스의 곱 — 커졌다 작아지며 모이는 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_jeimseu-geuregori,제임스 그레고리,Hidden,1,역탄젠트 급수 — 부호가 번갈아 도는 고리,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_teilreo,테일러,Hidden,1,테일러 급수 — 차수가 오를수록 곡선에 붙는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_maekeulrorin,매클로린,Hidden,1,원점에서의 전개 — 가운데부터 넓어지는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_rol,롤,Hidden,1,롤의 정리 — 두 점 사이 한 곳의 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_rageurangju,라그랑주,Hidden,1,평균값 정리와 프라임 표기 — 현과 나란한 두 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_yohan-bereunui,요한 베르누이,Hidden,1,최속 강하선 — 휘어 내려오는 돌진,Normal,Charge,200,Hit,1.25,3,,2.5,11,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_ropital,로피탈,Hidden,1,부정형의 규칙(베르누이의 결과를 책으로 알림) — 위아래에서 함께 조이는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_bolchano,볼차노,Hidden,1,중간값 정리 — 바닥을 가로지르며 반드시 지나는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_kosi,코시,Hidden,1,극한의 엄밀화 — 고리가 한 점으로 조여 듦,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,Pull,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_baieosyuteuraseu,바이어슈트라스,Hidden,1,입실론-델타 — 허용 폭만큼 남는 띠,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_baieosyuteuraseu,바이어슈트라스,Hidden,2,어디서도 미분할 수 없는 함수 — 들쭉날쭉 이어지는 폭발,Strong,Burst,300,Hit,1.75,3,3.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_eudoksoseu,에우독소스,Hidden,1,착출법 — 남은 빈틈이 차례로 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_areukimedeseu,아르키메데스,Hidden,1,포물선의 넓이 — 점점 작은 삼각 장판,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_yuhwi,유휘,Hidden,1,할원술 — 곱절로 늘어나는 조각,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_jochungji,조충지,Hidden,1,정밀한 원주율 — 아주 좁고 정확한 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_madeuhaba,마드하바,Hidden,1,사인·코사인 급수 — 물결치는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_kabalrieri,카발리에리,Hidden,1,불가분량의 원리 — 얇은 띠가 층층이,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_torichelri,토리첼리,Hidden,1,무한히 긴 입체의 유한한 부피 — 길게 뻗지만 점점 가늘어지는 선,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_seki-dakakajeu,세키 다카카즈,Hidden,1,원의 셈과 행렬식 — 격자 칸의 폭발,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_yakopeu-bereunui,야코프 베르누이,Hidden,1,로그 나선 — 나선으로 퍼지는 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_oilreo,오일러,Hidden,1,바젤 문제 — 작아지는 원이 모임,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_oilreo,오일러,Hidden,2,자연상수 e — 지수로 커지는 고리,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_purie,푸리에,Hidden,1,푸리에 급수 — 여러 물결이 겹친 장판,Normal,Zone,80,PerSecond,1.25,3,2.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_purie,푸리에,Hidden,2,열의 전달 — 뜨거운 곳에서 번짐,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_riman,리만,Hidden,1,리만 적분 — 막대 장판이 차례로,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_sea-analysis_hidden_reubegeu,르베그,Hidden,1,르베그 적분 — 같은 높이끼리 한 번에 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
