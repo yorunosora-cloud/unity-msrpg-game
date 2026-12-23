@@ -31,6 +31,7 @@ public class EnemyAttackRunner : MonoBehaviour
     readonly Dictionary<EnemyAttackDef, int> _casts = new();
     int _bonusShots;                  // Gather로 모은 탄
     public const int MaxBonusShots = 3;
+    public const float LandingGap = 0.9f;
     public const float PartnerRange = 10f, MergeRange = 1.5f, CounterRecoil = 1f;
     HitGroup _group;                  // 협공 중 둘이 공유하는 피해 묶음
     bool _merged;
@@ -286,7 +287,14 @@ public class EnemyAttackRunner : MonoBehaviour
                 Telegraph.Spawn(new TelegraphSpec(TelegraphShape.Circle) { Origin = target, Radius = a.Radius > 0f ? a.Radius : 1.2f,
                     WarnTime = warn, Damage = dmg, Hits = hits, Effects = fx, DisplaceDistance = 3f, Grow = grow, Attacker = _enemy });
                 yield return new WaitForSeconds(warn);
-                transform.position = new Vector3(target.x, transform.position.y, target.z);   // 착지
+                // 착지: 플레이어 위에 겹치지 않게 살짝 앞에 내려앉는다
+                Vector3 landing = target;
+                if (player != null)
+                {
+                    Vector3 gap = target - player.position; gap.y = 0f;
+                    if (gap.magnitude < LandingGap) landing = new Vector3(player.position.x, 0f, player.position.z) - dir * LandingGap;
+                }
+                transform.position = new Vector3(landing.x, transform.position.y, landing.z);
                 break;
             }
 

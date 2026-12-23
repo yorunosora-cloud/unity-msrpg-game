@@ -86,7 +86,9 @@ public static class AttackPattern
             => steps.Add(new PatternStep { IsShot = true, From = from, Dir = d, Delay = delay, SizeScale = size, Harmless = harmless, RangeScale = range });
         void Fan(int n, float angle)
         {
-            for (int i = 0; i < n; i++) Shot(c.Origin, n == 1 ? dir : Turn(dir, -angle * 0.5f + angle * i / (n - 1)));
+            // 짝수 개면 반 칸 돌려 한 발은 항상 목표를 향하게 한다(가만히 서 있으면 맞는다)
+            float step = n > 1 ? angle / (n - 1) : 0f, shift = n % 2 == 0 ? step * 0.5f : 0f;
+            for (int i = 0; i < n; i++) Shot(c.Origin, n == 1 ? dir : Turn(dir, -angle * 0.5f + step * i + shift));
         }
 
         switch (p[0])

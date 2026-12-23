@@ -89,3 +89,17 @@ public class AttackPatternTests
         Assert.AreEqual(100, hp - c.Hp, "두 선이 겹치는 자리에서도 한 번만");
     }
 }
+
+/// <summary>부채꼴 탄은 개수가 짝수여도 한 발이 목표를 향한다.</summary>
+public class FanAimTests
+{
+    [NUnit.Framework.Test] public void EvenCount_StillAimsAtTarget()
+    {
+        foreach (var pattern in new[] { "Fan:2:90", "Fan:3:60", "Counts:4" })
+        {
+            var steps = AttackPattern.Build(pattern, new PatternContext
+            { Origin = UnityEngine.Vector3.zero, Dir = UnityEngine.Vector3.forward, Attack = new EnemyAttackDef { Form = AttackForm.Projectile }, Warn = 1f });
+            NUnit.Framework.Assert.IsTrue(steps.Exists(s => UnityEngine.Vector3.Angle(s.Dir, UnityEngine.Vector3.forward) < 0.5f), pattern);
+        }
+    }
+}

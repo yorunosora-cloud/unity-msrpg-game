@@ -16,6 +16,15 @@ public class FollowCamera : MonoBehaviour
         _fixedRotation = Quaternion.LookRotation((Vector3.up * lookHeight - offset).normalized);
     }
 
+    /// <summary>코드로 만든 카메라의 대상·거리 설정.</summary>
+    public void Configure(Transform followTarget, Vector3 followOffset)
+    {
+        target = followTarget;
+        offset = followOffset;
+        _fixedRotation = Quaternion.LookRotation((Vector3.up * lookHeight - offset).normalized);
+        if (target != null) transform.SetPositionAndRotation(target.position + offset, _fixedRotation);
+    }
+
     void LateUpdate()
     {
         if (target == null) return;

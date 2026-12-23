@@ -145,9 +145,13 @@ public class Telegraph : MonoBehaviour
 
     TelegraphSpec _spec;
     Renderer _rend;
-    static readonly Color BaseColor  = new(1f, 0.15f, 0.1f, 0.45f);
-    static readonly Color FlashColor = new(1f, 0.15f, 0.1f, 0.95f);
-    static readonly Color ZoneColor  = new(0.9f, 0.2f, 0.1f, 0.35f);
+    // 재질이 불투명이라 알파 대신 색으로 구분한다
+    static readonly Color BaseColor    = new(0.75f, 0.22f, 0.15f);   // 예고
+    static readonly Color FlashColor   = new(1f, 0.75f, 0.1f);       // 곧 터짐
+    static readonly Color ZoneColor    = new(0.55f, 0.12f, 0.45f);   // 남아 있는 장판
+    static readonly Color PreviewColor = new(0.62f, 0.62f, 0.45f);   // 피해 없는 순서·방향 안내
+
+    bool IsPreview => _spec.Damage <= 0 && _spec.Effects == HitEffect.None;
 
     void OnEnable()  => All.Add(this);
     void OnDisable() => All.Remove(this);
@@ -259,9 +263,10 @@ public class Telegraph : MonoBehaviour
     void SetupMaterial()
     {
         _rend = GetComponent<Renderer>();
-        var mat = new Material(Shader.Find("Universal Render Pipeline/Lit")) { color = BaseColor };
+        var mat = new Material(Shader.Find("Universal Render Pipeline/Lit")) { color = IsPreview ? PreviewColor : BaseColor };
         _rend.material = mat;
-        transform.position = new Vector3(transform.position.x, 0.05f, transform.position.z);
+        // 안내는 실제 예고보다 살짝 아래에 깔아 겹쳐도 실제 색이 보이게 한다
+        transform.position = new Vector3(transform.position.x, IsPreview ? 0.03f : 0.05f, transform.position.z);
     }
 
     public const float GrowMax = 1.8f;
@@ -287,7 +292,7 @@ public class Telegraph : MonoBehaviour
             transform.localScale = full;
         }
         else yield return new WaitForSeconds(_spec.WarnTime * 0.8f);
-        _rend.material.color = FlashColor;
+        if (!IsPreview) _rend.material.color = FlashColor;
         yield return new WaitForSeconds(_spec.WarnTime * 0.2f);
 
         if (_spec.ZoneDuration <= 0f)
