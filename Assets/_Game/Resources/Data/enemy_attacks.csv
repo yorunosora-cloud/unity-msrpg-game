@@ -1145,6 +1145,16 @@ math_logic-highlands_miniboss_liar-crow,거짓말쟁이 까마귀,MiniBoss,1,흰
 math_logic-highlands_miniboss_liar-crow,거짓말쟁이 까마귀,MiniBoss,2,참거짓날갯짓,Strong,Line,240,Hit,1.5,2.5,,6,12,,,,1,,왼쪽/오른쪽 한쪽만 폭발(안전한 쪽 미리 표시),,Half
 math_logic-highlands_miniboss_russell-rose,러셀의 장미,MiniBoss,1,자기찌르기가시,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,나갔다가 돌아와 뒤를 찌름,,Return
 math_logic-highlands_miniboss_russell-rose,러셀의 장미,MiniBoss,2,자기를포함하는집합,Strong,Burst,240,Hit,1.5,2.5,4,,,,,,3,Delayed,큰 원 안의 작은 원들이 층별로 터짐(순서를 첫 타 전에 1.5s 표시),,Layers:3
+math_sea-analysis_normal_half-step-frog,반걸음 개구리,Normal,1,반씩뛰기,Mob,Leap,80,Hit,0.8,3,1.5,,,,,,3,,뛰는 거리가 반씩 줄어듦
+math_sea-analysis_normal_pebble-crab,조약돌 게,Normal,1,집게치기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+math_sea-analysis_normal_swing-dragonfly,흔들 잠자리,Normal,1,모여드는바람,Mob,Projectile,50,Hit,0.8,3,0.5,,10,,7,,2,,좌우에서 한 점으로
+math_sea-analysis_normal_spray-bird,물보라 새,Normal,1,빨라지는물방울,Mob,Projectile,50,Hit,0.8,3,0.5,,10,,7,,3,,점점 빠르게
+math_sea-analysis_normal_small-stream-salmon,작은 물살 연어,Normal,1,작은도약,Mob,Leap,80,Hit,0.8,3,1.5,,,,,,1,,
+math_sea-analysis_normal_small-droplet-turtle,작은 물방울 거북,Normal,1,작은물방울,Mob,Burst,80,Hit,0.8,3,2,,,,,,1,,
+math_sea-analysis_miniboss_stream-salmon,물살 연어,MiniBoss,1,순간도약,Normal,Projectile,160,Hit,1.0,2.5,0.6,,12,,9,,1,,곡선을 따라 뛰며 접선 방향으로 발사
+math_sea-analysis_miniboss_stream-salmon,물살 연어,MiniBoss,2,가속돌진,Strong,Charge,240,Hit,1.5,2.5,,2,14,,,,1,,점점 빨라짐
+math_sea-analysis_miniboss_droplet-turtle,물방울 거북,MiniBoss,1,물방울쌓기,Normal,Burst,160,Hit,1.0,2.5,3,,,,,,1,Delayed,작은 원이 쌓여 커진 뒤 터짐
+math_sea-analysis_miniboss_droplet-turtle,물방울 거북,MiniBoss,2,넘치는물,Strong,Line,240,Hit,1.5,2.5,,2,12,,,,4,Delayed,계단 모양 직사각형이 차례로(순서를 첫 타 전에 1.5s 표시)
 info_undernet-abyss_normal_virus-spore,바이러스 포자,Normal,1,포자장판,Mob,Zone,80,PerSecond,0.8,3,1.2,,,,,4,1,,
 info_undernet-abyss_normal_self-worm,스스로 번지는 웜,Normal,1,갉기,Mob,Strike,50,Hit,0.8,3,,,1.5,90,,,1,Split,
 info_undernet-abyss_normal_trojan-chest,트로이 상자,Normal,1,기습,Mob,Leap,80,Hit,0.8,3,1.2,,,,,,1,,

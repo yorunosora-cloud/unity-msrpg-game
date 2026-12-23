@@ -900,6 +900,16 @@ math_logic-highlands_miniboss_russell-rose,러셀의 장미,Math,논리·집합�
 math_logic-highlands_boss_boole,불,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·불.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Boole
 math_logic-highlands_boss_cantor,칸토어,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·칸토어.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Cantor
 math_logic-highlands_boss_russell,러셀,Math,논리·집합의 고원,러셀의 역설 탑,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·러셀.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Russell
+math_sea-analysis_normal_half-step-frog,반걸음 개구리,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,Normal,수열생물,Solo,전 구역,Math,70,5,40,반씩뛰기:이동형,10,1,,,,남은 거리의 반씩 다가오는 개구리.,
+math_sea-analysis_normal_pebble-crab,조약돌 게,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,Normal,수열생물,Solo,전 구역,Math,70,5,40,집게치기:근접,10,1,,,,쪼개도 쪼개도 더 작은 조약돌이 되는 게.,
+math_sea-analysis_normal_swing-dragonfly,흔들 잠자리,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,Normal,수열생물,Swarm,전 구역,Math,65,4,40,모여드는바람:원거리,10,1,,,,좌우로 흔들리다 한 점에 모이는 잠자리.,
+math_sea-analysis_normal_spray-bird,물보라 새,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,Normal,수열생물,Swarm,전 구역,Math,65,4,40,빨라지는물방울:원거리,10,1,,,,점점 빨라지며 물방울을 뿌리는 새.,
+math_sea-analysis_normal_small-stream-salmon,작은 물살 연어,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,Normal,폭포생물,Solo,왼쪽 갈래,Math,85,6,46,작은도약:이동형,11,1,,,,물살 연어의 작은 버전.,
+math_sea-analysis_normal_small-droplet-turtle,작은 물방울 거북,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,Normal,폭포생물,Solo,오른쪽 갈래,Math,85,6,46,작은물방울:광역,11,1,,,,물방울 거북의 작은 버전.,
+math_sea-analysis_miniboss_stream-salmon,물살 연어,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,MiniBoss,폭포생물,Solo,왼쪽 갈래,Math,120,7,80,순간도약:원거리; 가속돌진:이동형,19,2,,,,떨어지는 물살을 거슬러 뛰는 거대한 연어.,
+math_sea-analysis_miniboss_droplet-turtle,물방울 거북,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,MiniBoss,폭포생물,Solo,오른쪽 갈래,Math,120,7,80,물방울쌓기:광역; 넘치는물:광역,19,2,,,,등에 물방울이 쌓일수록 커지는 거북.,
+math_sea-analysis_boss_newton,뉴턴,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·수학-뉴턴.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,NewtonMath
+math_sea-analysis_boss_leibniz,라이프니츠,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·라이프니츠.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Leibniz
 
 # ===== Info (정보 — 사이버네시아) =====
 # 국가: 튜링 중앙집권국 / 오픈소스 연합 / 암호화 제국 / 데이터 마이닝 공화국 / 해커 길드
