@@ -86,6 +86,28 @@ public class BoxCharacterBuilder : MonoBehaviour
     bool  _anticipating;
     float _takeoffSpeed;
 
+    /// <summary>박스 몸의 부모(달리기 반동·웅크림이 적용됨). 모델은 이 아래에 붙인다.</summary>
+    public Transform Root => _characterRoot;
+
+    /// <summary>지금 자세(몸통 기준 누적 회전). 외부 모델이 같은 동작을 따라 할 때 쓴다.</summary>
+    public void ReadPose(out Quaternion hipL, out Quaternion kneeL, out Quaternion hipR, out Quaternion kneeR,
+                         out Quaternion shoulderL, out Quaternion elbowL, out Quaternion shoulderR, out Quaternion elbowR)
+    {
+        hipL = _hipPivotL.localRotation; kneeL = hipL * _kneePivotL.localRotation;
+        hipR = _hipPivotR.localRotation; kneeR = hipR * _kneePivotR.localRotation;
+        shoulderL = _shoulderPivotL.localRotation; elbowL = shoulderL * _elbowPivotL.localRotation;
+        shoulderR = _shoulderPivotR.localRotation; elbowR = shoulderR * _elbowPivotR.localRotation;
+    }
+
+    /// <summary>모델이 있을 때 박스 몸을 숨긴다.</summary>
+    public void SetBoxVisible(bool visible)
+    {
+        foreach (var pivot in new[] { _hipPivotL, _hipPivotR, _shoulderPivotL, _shoulderPivotR })
+            foreach (var r in pivot.GetComponentsInChildren<Renderer>(true)) r.enabled = visible;
+        foreach (var part in new[] { "Torso", "Head" })
+            _characterRoot.Find(part).GetComponent<Renderer>().enabled = visible;
+    }
+
     /// <summary>PlayerCombat Q키 평타 — 오른팔 앞으로 휘두르기.</summary>
     public void PlayAttack()
     {

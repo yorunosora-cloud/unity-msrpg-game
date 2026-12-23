@@ -163,5 +163,8 @@ public class PartyController : MonoBehaviour
     {
         if (_party?.Active == null) return;
         _builder?.SetBodyTint(_party.Active.TintColor);
+        if (_builder == null) return;
+        if (!TryGetComponent(out CharacterModelView view)) view = gameObject.AddComponent<CharacterModelView>();
+        view.Show(_party.Active.Id);
     }
 }
