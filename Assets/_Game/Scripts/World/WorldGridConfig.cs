@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// 월드 그리드 셀 스트리밍 설정 (설계도 01/20). CellSplitter가 빌드 시점에
-/// existingCells·terrainRegions를 채우고, WorldStreamer가 런타임에 읽기만 한다.
+/// existingCells를 채우고, WorldStreamer가 런타임에 읽기만 한다.
 /// </summary>
 [CreateAssetMenu(menuName = "MSRPG/World Grid Config", fileName = "WorldGridConfig")]
 public class WorldGridConfig : ScriptableObject
@@ -17,16 +17,13 @@ public class WorldGridConfig : ScriptableObject
     [Header("존재하는 칸 (CellSplitter가 채움)")]
     public List<Vector2Int> existingCells = new List<Vector2Int>();
 
-    [System.Serializable]
-    public struct TerrainRegion
-    {
-        public string sceneName;
-        public Vector2 center;      // XZ
-        public Vector2 halfExtent;  // XZ
-    }
+    [Header("항상 불러 두는 씬 (CellSplitter가 채움)")]
+    public string alwaysScene = "World_Always";
 
-    [Header("구역 지형 (CellSplitter가 채움)")]
-    public List<TerrainRegion> terrainRegions = new List<TerrainRegion>();
+    [Header("먼 풍경")]
+    public float fogStart = 120f;
+    public float fogEnd = 200f;               // loadRadius × cellSize 이하
+    public float silhouetteDistance = 200f;
 
     HashSet<Vector2Int> _cellLookup;
 
@@ -61,13 +58,5 @@ public class WorldGridConfig : ScriptableObject
             var cell = new Vector2Int(center.x + dx, center.y + dz);
             if (CellExists(cell)) yield return cell;
         }
-    }
-
-    /// <summary>플레이어가 이 지형 구역의 로드 범위(halfExtent + margin) 안에 있는지.</summary>
-    public bool IsInsideTerrainRegion(TerrainRegion region, Vector3 worldPos, float margin)
-    {
-        float dx = Mathf.Abs(worldPos.x - region.center.x);
-        float dz = Mathf.Abs(worldPos.z - region.center.y);
-        return dx <= region.halfExtent.x + margin && dz <= region.halfExtent.y + margin;
     }
 }

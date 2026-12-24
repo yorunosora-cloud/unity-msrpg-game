@@ -1,137 +1,117 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Bootstrap 영구 씬에 배치. 플레이어 주변 그리드 셀만 애디티브로 로드/언로드한다
-/// (마인크래프트 청크 로딩과 같은 방식). 설계도 01/20.
+/// 플레이어 주변 칸만 불러온다(설계도 01/27). 한 번에 씬 하나만 처리하고,
+/// 가까운 칸부터 불러온 뒤 먼 칸을 내린다.
 /// </summary>
 public class WorldStreamer : MonoBehaviour
 {
     [SerializeField] WorldGridConfig config;
 
+    ICellLoader _loader = new SceneCellLoader();
     Transform _player;
-    Vector2Int _lastCell;
-    bool _hasLastCell;
+    bool _busy, _alwaysLoaded;
+    readonly HashSet<Vector2Int> _loaded = new HashSet<Vector2Int>();
+    Vector3 _lastPos;
 
-    readonly HashSet<Vector2Int> _loadedCells = new HashSet<Vector2Int>();
-    readonly HashSet<Vector2Int> _pendingLoadCells = new HashSet<Vector2Int>();
-    readonly HashSet<Vector2Int> _pendingUnloadCells = new HashSet<Vector2Int>();
+    public bool AlwaysLoaded => _alwaysLoaded;
+    public int LoadedCellCount => _loaded.Count;
 
-    readonly HashSet<string> _loadedTerrain = new HashSet<string>();
-    readonly HashSet<string> _pendingTerrain = new HashSet<string>();
+    /// <summary>불러올 범위에 아직 없는 씬이 있으면 true.</summary>
+    public bool IsLoading => !_alwaysLoaded || Next(_lastPos, config.loadRadius) != null;
 
-    /// <summary>로드/언로드 작업이 진행 중인 동안 true. 포탈 도착 직후 입력 보류에 사용.</summary>
-    public bool IsLoading => _pendingLoadCells.Count > 0 || _pendingUnloadCells.Count > 0 || _pendingTerrain.Count > 0;
+    /// <summary>발밑 3×3칸이 다 있으면 true. 아니면 조작을 멈춘다.</summary>
+    public bool IsAreaReady(Vector3 pos) => _alwaysLoaded && Next(pos, 1) == null;
 
-    void Start()
+    public void Init(WorldGridConfig cfg, ICellLoader loader)
     {
-        var playerGo = GameObject.FindGameObjectWithTag("Player");
-        if (playerGo != null) _player = playerGo.transform;
-        ForceRefresh();
+        config = cfg;
+        _loader = loader;
     }
 
     void Update()
     {
-        if (_player == null) return;
-        var cell = config.WorldToCell(_player.position);
-        if (_hasLastCell && cell == _lastCell) return;
-        _lastCell = cell;
-        _hasLastCell = true;
-        Refresh(cell);
-    }
-
-    /// <summary>플레이어 위치를 즉시 다시 계산해서 셀을 갱신한다 (순간이동 직후 등).</summary>
-    public void ForceRefresh()
-    {
         if (_player == null)
         {
-            var playerGo = GameObject.FindGameObjectWithTag("Player");
-            if (playerGo != null) _player = playerGo.transform;
+            var go = GameObject.FindGameObjectWithTag("Player");
+            if (go == null) return;
+            _player = go.transform;
         }
-        if (_player == null) return;
-        _lastCell = config.WorldToCell(_player.position);
-        _hasLastCell = true;
-        Refresh(_lastCell);
+        Tick(_player.position);
     }
 
-    void Refresh(Vector2Int center)
+    public void Tick(Vector3 playerPos)
     {
-        var needed = new HashSet<Vector2Int>(config.CellsInRadius(center, config.loadRadius));
+        _lastPos = playerPos;
+        if (_busy) return;
 
-        foreach (var cell in needed)
+        if (!_alwaysLoaded)
         {
-            if (_loadedCells.Contains(cell) || _pendingLoadCells.Contains(cell)) continue;
-            _pendingLoadCells.Add(cell);
-            string sceneName = WorldGridConfig.CellSceneName(cell);
-            var op = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-            if (op == null) { _pendingLoadCells.Remove(cell); continue; }
-            op.completed += _ => OnCellLoaded(cell, sceneName);
+            Begin(config.alwaysScene, true, () => _alwaysLoaded = true);
+            return;
         }
 
-        // unloadRadius 밖은 언로드 후보 (히스테리시스: loadRadius보다 넓게 유지)
-        var toUnload = new List<Vector2Int>();
-        foreach (var cell in _loadedCells)
+        var next = Next(playerPos, config.loadRadius);
+        if (next != null)
         {
-            int dx = Mathf.Abs(cell.x - center.x), dz = Mathf.Abs(cell.y - center.y);
-            if (Mathf.Max(dx, dz) > config.unloadRadius) toUnload.Add(cell);
+            var cell = next.Value;
+            Begin(WorldGridConfig.CellSceneName(cell), true, () => _loaded.Add(cell));
+            return;
         }
-        foreach (var cell in toUnload)
-            TryUnloadCell(cell);
 
-        RefreshTerrain(center);
-    }
-
-    void TryUnloadCell(Vector2Int cell)
-    {
-        if (_pendingUnloadCells.Contains(cell)) return;
-        string sceneName = WorldGridConfig.CellSceneName(cell);
-
-        // 전투 중인 적이 있는 셀은 언로드 보류
-        foreach (var enemy in Enemy.All)
-            if (enemy != null && enemy.gameObject.scene.name == sceneName) return;
-
-        _pendingUnloadCells.Add(cell);
-        var op = SceneManager.UnloadSceneAsync(sceneName);
-        if (op == null) { _pendingUnloadCells.Remove(cell); _loadedCells.Remove(cell); LandmarkSilhouette.SetVisible(cell, true); return; }
-        op.completed += _ =>
+        var far = Farthest(playerPos);
+        if (far != null)
         {
-            _pendingUnloadCells.Remove(cell);
-            _loadedCells.Remove(cell);
-            LandmarkSilhouette.SetVisible(cell, true);
-        };
-    }
-
-    void OnCellLoaded(Vector2Int cell, string sceneName)
-    {
-        _pendingLoadCells.Remove(cell);
-        _loadedCells.Add(cell);
-        LandmarkSilhouette.SetVisible(cell, false);
-    }
-
-    void RefreshTerrain(Vector2Int center)
-    {
-        var worldPos = _player.position;
-        foreach (var region in config.terrainRegions)
-        {
-            bool needed = config.IsInsideTerrainRegion(region, worldPos, margin: config.cellSize);
-            bool loaded = _loadedTerrain.Contains(region.sceneName);
-            if (needed && !loaded && !_pendingTerrain.Contains(region.sceneName))
-            {
-                _pendingTerrain.Add(region.sceneName);
-                var op = SceneManager.LoadSceneAsync(region.sceneName, LoadSceneMode.Additive);
-                if (op == null) { _pendingTerrain.Remove(region.sceneName); continue; }
-                string name = region.sceneName;
-                op.completed += _ => { _pendingTerrain.Remove(name); _loadedTerrain.Add(name); };
-            }
-            else if (!needed && loaded && !_pendingTerrain.Contains(region.sceneName))
-            {
-                _pendingTerrain.Add(region.sceneName);
-                var op = SceneManager.UnloadSceneAsync(region.sceneName);
-                if (op == null) { _pendingTerrain.Remove(region.sceneName); _loadedTerrain.Remove(region.sceneName); continue; }
-                string name = region.sceneName;
-                op.completed += _ => { _pendingTerrain.Remove(name); _loadedTerrain.Remove(name); };
-            }
+            var cell = far.Value;
+            Begin(WorldGridConfig.CellSceneName(cell), false, () => _loaded.Remove(cell));
         }
+    }
+
+    void Begin(string scene, bool load, System.Action apply)
+    {
+        _busy = true;
+        System.Action done = () => { apply(); _busy = false; };
+        bool started = load ? _loader.Load(scene, done) : _loader.Unload(scene, done);
+        if (!started)
+        {
+            Debug.LogError($"[WorldStreamer] 씬 {(load ? "불러오기" : "내리기")} 실패: {scene} (Build Settings 확인)");
+            done();   // 같은 씬을 매 프레임 다시 시도하지 않는다
+        }
+    }
+
+    Vector2Int? Next(Vector3 pos, int radius)
+    {
+        var center = config.WorldToCell(pos);
+        Vector2Int? best = null;
+        float bestDist = float.MaxValue;
+        foreach (var cell in config.CellsInRadius(center, radius))
+        {
+            if (_loaded.Contains(cell)) continue;
+            float d = (cell - center).sqrMagnitude;
+            if (d < bestDist) { bestDist = d; best = cell; }
+        }
+        return best;
+    }
+
+    Vector2Int? Farthest(Vector3 pos)
+    {
+        var center = config.WorldToCell(pos);
+        Vector2Int? best = null;
+        int bestDist = config.unloadRadius;
+        foreach (var cell in _loaded)
+        {
+            int d = Mathf.Max(Mathf.Abs(cell.x - center.x), Mathf.Abs(cell.y - center.y));
+            if (d > bestDist && !HasEnemy(cell)) { bestDist = d; best = cell; }
+        }
+        return best;
+    }
+
+    static bool HasEnemy(Vector2Int cell)
+    {
+        string scene = WorldGridConfig.CellSceneName(cell);
+        foreach (var e in Enemy.All)
+            if (e != null && e.gameObject.scene.name == scene) return true;
+        return false;
     }
 }
