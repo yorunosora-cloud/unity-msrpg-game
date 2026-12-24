@@ -1360,6 +1360,10 @@ math_sea-analysis_hidden_purie,푸리에,Hidden,1,푸리에 급수 — 여러 �
 math_sea-analysis_hidden_purie,푸리에,Hidden,2,열의 전달 — 뜨거운 곳에서 번짐,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
 math_sea-analysis_hidden_riman,리만,Hidden,1,리만 적분 — 막대 장판이 차례로,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
 math_sea-analysis_hidden_reubegeu,르베그,Hidden,1,르베그 적분 — 같은 높이끼리 한 번에 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_axiom-tree_normal_forall,포올,Normal,1,사방치기,Mob,Burst,80,Hit,0.8,3,2.5,,,,,,1,,
+math_axiom-tree_normal_qed,큐이디,Normal,1,내려찍기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
+math_axiom-tree_normal_exists,이그지스트,Normal,1,어딘가의탄,Mob,Projectile,50,Hit,0.8,3,0.5,,10,,7,,1,RandomPos,표시는 모두 미리 보임
+math_axiom-tree_normal_therefore,데어포,Normal,1,결론,Mob,Burst,50,Hit,0.8,3,1.5,,,,,,3,Delayed,아래 두 점(근거)이 먼저 터지고 두 선이 만나는 셋째 점(결론)이 크게
 math_axiom-tree_normal_small-lotus,작은 안개 연꽃,Normal,1,작은번지는고리,Mob,Burst,80,Hit,0.8,3,3,,,,,,1,,
 math_axiom-tree_normal_small-rose,작은 안개 장미,Normal,1,작은돌아오는가시,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,,
 math_axiom-tree_normal_small-vine,작은 안개 덩굴,Normal,1,작은세갈래채찍,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,,
