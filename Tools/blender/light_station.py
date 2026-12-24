@@ -137,7 +137,7 @@ carriage(-18, 46); carriage(-18, 64); carriage(18, 104, 0.07); carriage(0, 126)
 
 # ═════ 반원 철골 지붕 (선로 위의 대공간) ═════
 SR, SP = 32.0, 10.0                                  # 반지름, 아치가 휘기 시작하는 높이
-ys = [14 + 12*i for i in range(11) if 14 + 12*i != 74]   # 정문 앞(74)은 아치를 뺀다
+ys = [14 + 12*i for i in range(-3, 14) if 14 + 12*i != 74]   # 정문 앞(74)은 아치를 뺀다
 for y in ys:
     tube('rib_out', arch_pts(0, y, 0, SP, SR), 0.55, IRON, 8)
     tube('rib_in', arch_pts(0, y, 0, SP, SR - 2.6), 0.3, RUST, 6)
@@ -174,7 +174,7 @@ for end in (ys[0], ys[-1]):
         tube('fan', [(0, end, SP), (-SR*math.cos(t), end, SP + SR*math.sin(t))], 0.22, RUST, 5)
 
 # 승강장 (가운데 길)
-for x, w, y0, y1 in ((0.0, 12.0, 14.0, TY - TR - 2.0), (0.0, 12.0, TY + TR + 2.0, 134.0), (-26.0, 9.0, 13.0, 135.0), (26.0, 9.0, 13.0, 135.0)):
+for x, w, y0, y1 in ((0.0, 12.0, 14.0, TY - TR - 2.0), (0.0, 12.0, TY + TR + 2.0, 134.0), (-26.0, 9.0, ys[0] - 1.0, ys[-1] + 1.0), (26.0, 9.0, ys[0] - 1.0, ys[-1] + 1.0)):
     rbox('platform', (x, (y0 + y1)/2, 1.0), (w, y1 - y0, 2.0), SHADE, 0.15)
     for sx in (-1, 1): rbox('edge', (x + sx*(w/2 - 0.3), (y0 + y1)/2, 2.05), (0.5, y1 - y0, 0.12), BRASS)
     for y in range(int(y0) + 5, int(y1) - 3, 8): rbox('seam', (x, y, 2.03), (w - 1.0, 0.25, 0.05), IRON)
@@ -344,7 +344,7 @@ for k in range(1, 4):                                # 퍼져 나가는 전파 �
 
 # ═════ 선로 위의 철탑과 빛줄기 ═════
 track_start = mark()
-for y in (-78, -38, 150, 190, 230):
+for y in (-90, -50, 192, 222, 248):
     for sx in (-1, 1): pylon(sx*36, y, 30.0, 3.6)
     tube('wire', [(-36 + 72*i/20, y, 30.0 - 3.0*math.sin(math.pi*i/20)) for i in range(21)], 0.14, IRON, 4)
 for k, x in enumerate((-18, 0, 18)):
@@ -380,7 +380,7 @@ transform(track_start, TURN)
 
 args = sys.argv[sys.argv.index('--')+1:]
 export_and_render('LightSpeedStation', args[0], args[1], [
-    ('quarter', (240, -300, 210), (0, 38, 4)),
+    ('quarter', (260, -330, 230), (0, 38, 4)),
     ('ground', (38, -118, 12), (-3, 0, 25), 30),
     ('entrance', (0.0, -12.4, 9.0), (0, 44, 9), 20),
     ('inside', (-30.0, 16.0, 15.0), (8, 48, 5), 20)], lens=55, ground='#8A9368')
