@@ -7,13 +7,14 @@ from common import *
 from mathutils import Vector, Matrix
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-WHITE = mat('WhiteMetal', '#E9EDF0', 0.35, 0.35); SILVER = mat('Silver', '#AEB7BF', 0.3, 0.7); DARK = mat('Gunmetal', '#3A424B', 0.4, 0.6)
-TAPE = mat('Tape', '#232A33', 0.45, 0.3); PAVE = mat('Pave', '#7D858D')
+WHITE = mat('BlackMetal', '#14161D', 0.3, 0.6); SILVER = mat('BlackSteel', '#23262F', 0.3, 0.7); DARK = mat('Void', '#07080C', 0.5, 0.4)
+TAPE = mat('Tape', '#0C0E14', 0.45, 0.3); PAVE = mat('Pave', '#181B23', 0.35, 0.3)
 def glow(n, c, k):
     m = mat(n, c, 0.2); b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Emission Color'].default_value = srgb(c); b.inputs['Emission Strength'].default_value = k
     return m
-CYAN = glow('Cyan', '#29D7E8', 1.2); CYAN_D = glow('CyanGlass', '#1C8DA0', 0.35); MAG = glow('Magenta', '#E0279A', 1.6); LIT = glow('LitCell', '#BFF8FF', 1.0)
+CYAN = glow('NeonBlue', '#1E8CFF', 2.2); CYAN_D = glow('BlueGlass', '#1450C8', 0.6); MAG = glow('NeonPink', '#FF2E9A', 2.2); LIT = glow('LitCell', '#FFC4EA', 1.6)
+PINK_D = glow('PinkGlass', '#B0186E', 0.6)
 r = random.Random(7)
 
 def polar(rad, deg, z=0.0): return Vector((rad*math.cos(math.radians(deg)), rad*math.sin(math.radians(deg)), z))
@@ -28,10 +29,12 @@ tiers = [(0, 24.0, 40), (40, 22.0, 40), (80, 20.0, 40), (120, 18.0, 36), (156, 1
 for z, rad, h in tiers:
     lathe('core', (0, 0, z), [(rad, 0), (rad - 1.0, h)], WHITE, 48)
     lathe('band', (0, 0, z + h - 1.4), [(rad - 0.2, 0), (rad + 0.9, 0.5), (rad + 0.9, 1.4), (rad - 1.2, 1.9)], SILVER, 48, False)
-    lathe('band_light', (0, 0, z + h - 0.7), [(rad + 1.0, 0), (rad + 1.0, 0.45)], CYAN, 48, False)
+    lathe('band_light', (0, 0, z + h - 0.7), [(rad + 1.0, 0), (rad + 1.0, 0.45)], MAG, 48, False)
+    lathe('band_light2', (0, 0, z + h - 2.0), [(rad + 0.3, 0), (rad + 0.3, 0.35)], CYAN, 48, False)
     for i in range(24):                       # 세로 창 줄
         deg = 15*i + 7
-        rbox('slit', polar(rad - 0.45, deg, z + h/2), math.radians(deg), (0.6, 1.1, h - 7), CYAN_D)
+        rbox('slit', polar(rad - 0.45, deg, z + h/2), math.radians(deg), (0.6, 1.1, h - 7), CYAN_D if i % 3 else PINK_D)
+        if i % 4 == 0: rbox('neon_v', polar(rad + 0.55, deg + 7.5, z + h/2 - 1), math.radians(deg + 7.5), (0.25, 0.3, h - 3), CYAN if i % 8 == 0 else MAG)
         rbox('fin', polar(rad - 0.2, deg + 7.5, z + h/2 - 1), math.radians(deg + 7.5), (1.4, 0.5, h - 2), SILVER)
 
 # ── 감시 렌즈: 탑의 머리 ──
@@ -58,10 +61,10 @@ def cell(f0, f1, digit, lit=False, width=8.4):
     c = (c0 + c1)/2; t = (c1 - c0).normalized(); n = (n0 + n1).normalized(); n = (n - t*n.dot(t)).normalized(); w = n.cross(t)
     M = Matrix((t, w, n)).transposed().to_4x4(); M.translation = c + n*0.9
     cu = bpy.data.curves.new('d', 'FONT'); cu.body = digit; cu.size = 5.6; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.resolution_u = 2; cu.extrude = 0.08
-    cu.materials.append(DARK if lit else CYAN)
+    cu.materials.append(DARK if lit else (MAG if digit == '1' else CYAN))
     o = bpy.data.objects.new('d', cu); bpy.context.collection.objects.link(o); o.matrix_world = M
     for s in (-1, 1):                         # 가장자리 네온선
-        tube('edge', [tuple(c0 + n0.cross(t0).normalized()*s*(width/2 - 0.35) + n0*0.8), tuple(c1 + n1.cross(t1).normalized()*s*(width/2 - 0.35) + n1*0.8)], 0.18, CYAN)
+        tube('edge', [tuple(c0 + n0.cross(t0).normalized()*s*(width/2 - 0.35) + n0*0.8), tuple(c1 + n1.cross(t1).normalized()*s*(width/2 - 0.35) + n1*0.8)], 0.24, MAG if s > 0 else CYAN)
 
 def rad_at(z): return 31.0 - 8.0*min(1.0, max(0.0, (z - 14)/160))
 Z0, PITCH, TURNS = 14.0, 24.0, 6.75
@@ -134,9 +137,9 @@ for deg in (270, 30, 150):
     L([(23, 0), (23, 1.5)], 0, PAVE)
     L([(20, 0), (20, 1.4), (19, 2.0)], 1.5, WHITE)
     L([(15.5, 0), (15.5, 7.0)], 3.5, TAPE)                # 감긴 테이프(벽)
-    for k in range(4): L([(15.8, 0), (15.8, 0.25)], 4.6 + 1.5*k, CYAN)
+    for k in range(4): L([(15.8, 0), (15.8, 0.25)], 4.6 + 1.5*k, CYAN if k % 2 == 0 else MAG)
     L([(19, 0), (20, 0.6), (20, 2.0)], 10.5, WHITE)
-    L([(21.0, 0), (21.0, 0.4)], 11.6, CYAN)
+    L([(21.0, 0), (21.0, 0.4)], 11.6, MAG); L([(20.3, 0), (20.3, 0.35)], 10.6, CYAN)
     L([(6.5, 0), (6.5, 2.5), (5.5, 3.0), (2.0, 3.4)], 12.5, SILVER)
     for k in range(3):                                    # 릴의 구멍 3개
         q = p + polar(12.0, 120*k + deg)
@@ -145,12 +148,13 @@ for deg in (270, 30, 150):
     inward = polar(1, deg + 180)
     door = p + inward*(-15.7) if deg == 270 else p + inward*15.7
     rbox('door', door + Vector((0, 0, 6.5)), math.radians(deg), (0.6, 6.5, 6.0), CYAN_D)
-    rbox('door_frame_t', door + Vector((0, 0, 9.9)), math.radians(deg), (1.4, 8.5, 0.8), WHITE)
-    for s in (-1, 1): rbox('door_frame_s', door + polar(s*3.8, deg + 90, 6.5), math.radians(deg), (1.4, 0.8, 7.4), WHITE)
+    rbox('door_frame_t', door + Vector((0, 0, 9.9)), math.radians(deg), (1.4, 8.5, 0.8), MAG)
+    for s in (-1, 1): rbox('door_frame_s', door + polar(s*3.8, deg + 90, 6.5), math.radians(deg), (1.4, 0.8, 7.4), CYAN)
     a0, a1 = 23.0, 58.0                                   # 중앙 탑으로 가는 통로
     rbox('corridor', polar((a0 + a1)/2, deg, 4.2), math.radians(deg), (a1 - a0 + 3, 7.0, 5.4), WHITE, 0.3)
     for s in (-1, 1):
         rbox('corr_light', polar((a0 + a1)/2, deg, 5.0) + polar(s*3.55, deg + 90), math.radians(deg), (a1 - a0, 0.15, 1.6), CYAN_D)
+        rbox('corr_neon', polar((a0 + a1)/2, deg, 6.95) + polar(s*3.4, deg + 90), math.radians(deg), (a1 - a0, 0.35, 0.3), MAG)
 
 # ── 광장 ──
 lathe('plaza', (0, 0, 0), [(40, 0), (40, 0.5), (36, 0.9)], PAVE, 64, False)
@@ -161,10 +165,10 @@ for i in range(7):
     for s in (-1, 1):
         y = -105 - i*9
         box('pylon', (s*8.5, y, 3.0), (1.2, 1.2, 6.0), WHITE, 0.2)
-        box('pylon_eye', (s*8.5, y, 6.4), (1.3, 1.3, 0.7), CYAN)
+        box('pylon_eye', (s*8.5, y, 6.4), (1.3, 1.3, 0.7), CYAN if i % 2 == 0 else MAG)
 
 args = sys.argv[sys.argv.index('--')+1:]
 export_and_render('TuringTower', args[0], args[1], [
     ('quarter', (215, -385, 190), (-18, -12, 88)),
     ('front', (-20, -470, 90), (-20, 0, 98)),
-    ('ground', (38, -188, 6), (-12, -20, 72))], lens=55, ground='#5C646C')
+    ('ground', (38, -188, 6), (-12, -20, 72))], lens=55, ground='#0D0F16', night=True)

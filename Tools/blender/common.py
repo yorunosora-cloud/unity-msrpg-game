@@ -105,7 +105,7 @@ def curved_roof(name, z, half_w, half_d, top_w, top_d, height, lift, tile, under
     obj(f'{name}_cap', [(x, y, z + height) for x, y in top[:4]], [(0,1,2,3)], tile)
 
 
-def export_and_render(model_name, fbx, shots, views, lens=55, ground='#7FA65A'):
+def export_and_render(model_name, fbx, shots, views, lens=55, ground='#7FA65A', night=False):
     """장면 전체를 하나로 합쳐 FBX로 내보내고 미리보기 PNG를 그린다. views = [(이름, 카메라 위치, 바라볼 곳)]"""
     import os
     os.makedirs(os.path.dirname(fbx), exist_ok=True); os.makedirs(shots, exist_ok=True)
@@ -125,12 +125,22 @@ def export_and_render(model_name, fbx, shots, views, lens=55, ground='#7FA65A'):
     sun.rotation_euler = (math.radians(50), 0, math.radians(-35))
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
     bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = srgb('#AFCFF0'); bg.inputs['Strength'].default_value = 0.85
+    if night:                                     # 어두운 밤하늘 + 약한 달빛
+        sun.data.energy = 0.45; sun.data.color = (0.45, 0.55, 1.0)
+        bg.inputs['Color'].default_value = srgb('#0B0E22'); bg.inputs['Strength'].default_value = 0.9
     box('ground', (0, 0, -0.06), (400, 400, 0.1), mat('Ground', ground))
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
     cam.data.lens = lens
     sc.render.engine = 'CYCLES'; sc.cycles.samples = 20; sc.cycles.use_denoising = True
     sc.view_settings.view_transform = 'Standard'
     sc.render.resolution_x, sc.render.resolution_y = 900, 900
+    if night:                                     # 네온이 번지는 효과(미리보기 전용)
+        tree = bpy.data.node_groups.new('bloom', 'CompositorNodeTree'); sc.compositing_node_group = tree
+        tree.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+        layers = tree.nodes.new('CompositorNodeRLayers'); glare = tree.nodes.new('CompositorNodeGlare'); out = tree.nodes.new('NodeGroupOutput')
+        glare.inputs['Type'].default_value = 'Bloom'; glare.inputs['Threshold'].default_value = 0.6
+        glare.inputs['Strength'].default_value = 0.8; glare.inputs['Size'].default_value = 0.5
+        tree.links.new(layers.outputs['Image'], glare.inputs['Image']); tree.links.new(glare.outputs['Image'], out.inputs['Image'])
     for name, pos, look in views:
         cam.location = pos
         cam.rotation_euler = (Vector(look) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
