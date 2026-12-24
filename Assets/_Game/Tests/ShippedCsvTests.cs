@@ -89,10 +89,10 @@ public class ShippedCsvTests
             Assert.AreEqual(Continent.Physics, c.continent, id);
         }
         Check("vektor_sr", 2000, 38, 7, 22, 15, Rarity.SR, CharacterRole.Dealer);
-        Check("velocia_sr", 2000, 27, 10, 28, 15, Rarity.SR, CharacterRole.Dealer);
-        Check("axel_sr", 2000, 42, 10, 13, 15, Rarity.SR, CharacterRole.Dealer);
+        Check("velocia_sr", 2000, 27, 10, 32, 15, Rarity.SR, CharacterRole.Dealer);
+        Check("axel_sr", 2000, 42, 10, 20, 15, Rarity.SR, CharacterRole.Dealer);
         Check("momenta_sr", 2000, 20, 20, 20, 20, Rarity.SR, CharacterRole.AllRounder);
-        Check("impulsa_sr", 2000, 35, 10, 20, 15, Rarity.SR, CharacterRole.Dealer);
+        Check("impulsa_sr", 2000, 40, 10, 20, 15, Rarity.SR, CharacterRole.Dealer);
     }
 
     [Test]
@@ -171,8 +171,8 @@ public class ShippedCsvTests
         Check("pressia_r", 1700, 30, 9, 17, 13, Rarity.R, CharacterRole.Dealer, "newton-empire");
         Check("gyra_sr", 2000, 35, 10, 20, 15, Rarity.SR, CharacterRole.Dealer, "newton-empire");
         Check("worka_r", 2975, 9, 26, 9, 13, Rarity.R, CharacterRole.Tanker, "newton-empire");
-        Check("spasia_sr", 3500, 10, 30, 10, 15, Rarity.SR, CharacterRole.Tanker, "newton-empire");
-        Check("magneau_sr", 1700, 13, 13, 17, 26, Rarity.R, CharacterRole.Supporter, "maxwell-duchy");
+        Check("spasia_sr", 3500, 10, 30, 14, 15, Rarity.SR, CharacterRole.Tanker, "newton-empire");
+        Check("magneau_sr", 1700, 13, 16, 17, 26, Rarity.R, CharacterRole.Supporter, "maxwell-duchy");
     }
 
     [Test]
@@ -238,7 +238,7 @@ public class ShippedCsvTests
         var c = Char("thermia_r");
         Assert.AreEqual(2, c.forms.Length);
         var hot = c.forms.Single(f => f.formId == "Hot"); var cold = c.forms.Single(f => f.formId == "Cold");
-        Assert.IsTrue(hot.isDefault); Assert.AreEqual(CharacterRole.Dealer, hot.role); Assert.AreEqual(30, hot.baseStats.atk);
+        Assert.IsTrue(hot.isDefault); Assert.AreEqual(CharacterRole.Dealer, hot.role); Assert.AreEqual(33, hot.baseStats.atk);
         Assert.AreEqual(CharacterRole.Supporter, cold.role); Assert.AreEqual(26, cold.baseStats.mp);
         Assert.AreEqual(hot.baseStats.hp, cold.baseStats.hp, "hp는 폼 공통");
         Assert.AreEqual(2, c.autoRules.Length);
@@ -267,7 +267,7 @@ public class ShippedCsvTests
     public void Batch3_Elektra_Stats_Tags_AndAccumulationPassive()
     {
         var c = Char("elektra_sr");
-        Assert.AreEqual((1700, 30, 7, 19, 13), (c.baseStats.hp, c.baseStats.atk, c.baseStats.def, c.baseStats.spd, c.baseStats.mp));
+        Assert.AreEqual((1700, 32, 7, 21, 13), (c.baseStats.hp, c.baseStats.atk, c.baseStats.def, c.baseStats.spd, c.baseStats.mp));
         Assert.AreEqual("maxwell-duchy", c.country);
         Assert.AreEqual(0, Skill("elektra_s1").slot, "방전이 Q(슬롯 재배치 반영)");
         Assert.AreEqual(1, Skill("elektra_s0").slot, "축전은 슬롯 1 패시브");
@@ -286,8 +286,8 @@ public class ShippedCsvTests
     public void Batch4_Sisters_StatsAndCountry()
     {
         var con = Char("conduca_r"); var ins = Char("insulia_r");
-        Assert.AreEqual((1700, 30, 9, 17, 13, CharacterRole.Dealer, "maxwell-duchy"), (con.baseStats.hp, con.baseStats.atk, con.baseStats.def, con.baseStats.spd, con.baseStats.mp, con.role, con.country));
-        Assert.AreEqual((2975, 9, 26, 9, 13, CharacterRole.Tanker, "maxwell-duchy"), (ins.baseStats.hp, ins.baseStats.atk, ins.baseStats.def, ins.baseStats.spd, ins.baseStats.mp, ins.role, ins.country));
+        Assert.AreEqual((1700, 30, 9, 17, 17, CharacterRole.Dealer, "maxwell-duchy"), (con.baseStats.hp, con.baseStats.atk, con.baseStats.def, con.baseStats.spd, con.baseStats.mp, con.role, con.country));
+        Assert.AreEqual((2975, 9, 30, 9, 13, CharacterRole.Tanker, "maxwell-duchy"), (ins.baseStats.hp, ins.baseStats.atk, ins.baseStats.def, ins.baseStats.spd, ins.baseStats.mp, ins.role, ins.country));
     }
 
     [Test]
@@ -549,7 +549,7 @@ public class ShippedCsvTests
     {
         var c = Char("gluon_ur");
         Assert.AreEqual((Rarity.UR, CharacterRole.AllRounder, "quantum-revolution-army"), (c.rarity, c.role, c.country));
-        Assert.AreEqual((2700, 27, 22, 32, 27), (c.baseStats.hp, c.baseStats.atk, c.baseStats.def, c.baseStats.spd, c.baseStats.mp));
+        Assert.AreEqual((2700, 27, 26, 32, 27), (c.baseStats.hp, c.baseStats.atk, c.baseStats.def, c.baseStats.spd, c.baseStats.mp));
         Assert.AreEqual("StoryFlag:newtonia_quantum_revolution_appeared", c.acquireCondition);
         CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4, 5, 6 }, c.skills.Select(sk => sk.slot).OrderBy(x => x));
         Assert.AreEqual(2f, Skill("gluon_s6").buffDuration);
@@ -634,7 +634,7 @@ public class ShippedCsvTests
         Assert.AreEqual(Gender.Male, c.gender);
         Assert.AreEqual("newton-empire", c.country);
         Assert.AreEqual(2975, c.baseStats.hp);
-        Assert.AreEqual(9, c.baseStats.atk);
+        Assert.AreEqual(14, c.baseStats.atk);
         Assert.AreEqual(26, c.baseStats.def);
         Assert.AreEqual(9, c.baseStats.spd);
         Assert.AreEqual(13, c.baseStats.mp);
@@ -846,7 +846,7 @@ public class ShippedCsvTests
     public void Massio_FormsAutoRulesAndSlotsMatchDoc()
     {
         var c = Char("massio_inersha_r");
-        Assert.AreEqual(2975, c.forms.Single(f => f.formId == "Mass").baseStats.hp);
+        Assert.AreEqual(3300, c.forms.Single(f => f.formId == "Mass").baseStats.hp);
         Assert.AreEqual(1700, c.forms.Single(f => f.formId == "Inertia").baseStats.hp, "hp는 폼별 독립");
         Assert.IsTrue(c.forms.Single(f => f.formId == "Mass").isDefault);
         Assert.AreEqual(2, c.autoRules.Length);
