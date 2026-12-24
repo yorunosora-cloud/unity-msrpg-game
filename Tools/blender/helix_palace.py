@@ -155,7 +155,7 @@ for sx in (-32, 32):
 hall(0, 33, 9.0 - 2.8, 22, 9, 5.0)
 hall(0, -26, Z0, 17, 7, 4.6)                  # 정문(두 탑으로 들어가는 문)
 
-# ── 정상: 두 탑이 합류하는 프랭클린 전각 + 사진 51번의 X ──
+# ── 정상: 두 탑이 합류하는 프랭클린 전각 ──
 TOP = Z0 + HEIGHT
 lathe('summit_deck', (0, 0, TOP + 1.6), [(R - 1, 0), (R + 4.6, 1.2), (R + 4.6, 2.4), (R + 3.6, 2.6)], STONE, 40, False)
 lathe('summit_light', (0, 0, TOP + 2.3), [(R + 4.7, 0), (R + 4.7, 0.5)], HELIX, 40, False)
@@ -164,21 +164,6 @@ for i in range(20):
     box('summit_post', ((R + 3.6)*math.cos(a), (R + 3.6)*math.sin(a), TOP + 5.0), (0.6, 0.6, 1.8), RED)
 tube('summit_rail', [((R + 3.6)*math.cos(i/40*6.2832), (R + 3.6)*math.sin(i/40*6.2832), TOP + 5.9) for i in range(41)], 0.22, GOLDM)
 hall(0, 3, TOP + 4.2, 17, 12, 6.0, True)
-CY, CZ = -13.5, TOP + 27.0
-def ring(r, th, material):
-    tube('photo_ring', [(r*math.cos(t/48*6.2832), CY, CZ + r*math.sin(t/48*6.2832)) for t in range(49)], th, material)
-lathe_pts = [(9.0*math.cos(t/48*6.2832), CY + 0.35, CZ + 9.0*math.sin(t/48*6.2832)) for t in range(48)]
-obj('photo_disc', lathe_pts, [tuple(range(48))], mat('Film', '#1F2A33', 0.5))
-ring(9.0, 0.6, GOLDM); ring(9.9, 0.25, HELIX)
-for arm in (45, 135, 225, 315):                      # X자 반점 4줄
-    a = math.radians(arm)
-    for k in range(1, 5):
-        rr = 1.5*k; s = 0.45 + 0.13*k
-        o = radial_box('spot', (rr*math.cos(a), CY - 0.05, CZ + rr*math.sin(a)), 0, (s*1.9, 0.3, s*0.75), WIN)
-for sz in (-1, 1):                                   # 위아래 진한 호
-    tube('arc', [(7.4*math.cos(math.radians(90*sz + t)), CY - 0.05, CZ + 7.4*math.sin(math.radians(90*sz + t))) for t in range(-28, 29, 7)], 0.55, WIN)
-for sx in (-6, 6): tube('photo_leg', [(sx, CY, TOP + 4.2), (sx*0.8, CY, CZ - 7.0)], 0.4, GOLDM)
-
 # ── 공장 굴뚝(헬릭스 제국의 첨단 산업) ──
 for x, y, h in ((-43, 30, 30), (-37, 36, 22), (43, 30, 30), (37, 36, 22)):
     lathe('chimney', (x, y, 0), [(2.2, 0), (1.6, h), (2.0, h + 0.4), (2.0, h + 1.4)], METAL, 12)
@@ -187,6 +172,6 @@ for x, y, h in ((-43, 30, 30), (-37, 36, 22), (43, 30, 30), (37, 36, 22)):
 
 args = sys.argv[sys.argv.index('--')+1:]
 export_and_render('HelixPalace', args[0], args[1], [
-    ('quarter', (172, -270, 70), (0, -4, 84)),
-    ('front', (0, -330, 68), (0, 0, 84)),
+    ('quarter', (160, -252, 66), (0, -4, 76)),
+    ('front', (0, -305, 64), (0, 0, 76)),
     ('ground', (24, -96, 3), (-2, 0, 56))], lens=55, ground='#7FA65A')
