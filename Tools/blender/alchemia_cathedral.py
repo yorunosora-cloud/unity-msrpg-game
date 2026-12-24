@@ -86,121 +86,123 @@ def gothic_window(cx, y, z, w, spring, material, depth=-1):
     tube('mull', [(cx, y + depth*0.19, z), (cx, y + depth*0.19, z + spring + w*0.8)], 0.035, DARK)
     tube('transom', [(cx - w/2, y + depth*0.19, z + spring), (cx + w/2, y + depth*0.19, z + spring)], 0.035, DARK)
 
-FY = -0.6                       # 정면 벽의 앞면
-CW, CH = 0.92, 0.82
-TABLE_W = 18 * CW
-BASE = 1.0
-TABLE_TOP = BASE + 5.2 + 9.3 * CH
+# ── 건물: 18족 = 18개의 탑, 원소 한 칸 = 한 층. 란타넘·악티늄족은 아래 2층 회랑. ──
+CW, CH, GAP = 4.8, 6.0, 0.35
+PH = 5.2                                  # 회랑 한 층 높이
+POD = 2*PH + 1.6                          # 회랑(기단) 높이
+STEEL = mat('DarkStone', '#8B867F'); NIGHT = mat('Interior', '#2A2530')
 
-# 기단과 계단
-box('plinth', (0, 4.5, 0.35), (TABLE_W + 3.6, 14.5, 0.7), DARK, 0.08)
-box('plinth2', (0, 4.5, 0.85), (TABLE_W + 2.6, 13.6, 0.3), STONE, 0.06)
-for i in range(5):
-    box('step', (0, -2.75 - 0.36*(4-i), 0.1*(i+1)), (8.5, 0.38, 0.2*(i+1)), LIGHT, 0.03)
+def colx(c): return -9*CW + CW*(c + 0.5)
 
-# 정면 벽
-box('facade', (0, 0.1, (BASE + TABLE_TOP)/2), (TABLE_W + 1.0, 1.4, TABLE_TOP - BASE), STONE, 0.05)
-for z in (BASE + 4.7, TABLE_TOP):
-    box('cornice', (0, FY - 0.1, z), (TABLE_W + 1.4, 0.5, 0.26), LIGHT, 0.04)
-    for i in range(-19, 20): box('dentil', (i*0.45, FY - 0.14, z - 0.22), (0.2, 0.34, 0.18), DARK)
+def arch_face(cx, y, z, w, spring, material, frame, fw=0.45):
+    prism('aframe', pointed(cx, z - 0.05, w + 2*fw, spring + 0.05, 4), y - 0.45, y, frame)
+    prism('aglass', pointed(cx, z, w, spring, 4), y - 0.52, y - 0.30, material)
 
-# 원소 격자
-top_row_z = TABLE_TOP - 0.62
+def pinnacle(x, y, z, r, h, material=GOLD):
+    box('pbase', (x, y, z + 0.6), (r*1.9, r*1.9, 1.2), LIGHT)
+    lathe('pcone', (x, y, z + 1.2), [(r*1.15, 0), (0.05, h)], material, 4, False)
+    lathe('porb', (x, y, z + 1.1 + h), [(0.04, 0), (r*0.45, r*0.45), (0.04, r*0.9)], GOLD, 6)
+
+FRONT = -5.0                              # 주 건물 앞면
+occupied = {}
 for z in range(1, 119):
     col, row = cell(z)
-    x = -TABLE_W/2 + CW*(col + 0.5)
-    h = top_row_z - row*CH
-    box('slot', (x, FY - 0.04, h), (CW*0.94, 0.1, CH*0.94), LIGHT, 0.015)
-    box('tile', (x, FY - 0.10, h), (CW*0.80, 0.08, CH*0.80), CAT[category(z)], 0.02)
-    text(SYM[z-1], (x, FY - 0.155, h - 0.02), 0.34, INK)
+    if row > 7: continue
+    occupied.setdefault(col, []).append((int(row), z))
 
-# 문 3개
-for cx, w, spring in ((0, 2.6, 2.2), (-5.4, 1.7, 1.7), (5.4, 1.7, 1.7)):
-    for k in range(3):                               # 겹겹이 들어가는 문틀
-        prism('portal', pointed(cx, BASE, w + 0.9 - k*0.3, spring + 0.1), FY - 0.62 + k*0.16, FY - 0.48 + k*0.16, (LIGHT, DARK, LIGHT)[k])
-    prism('door', pointed(cx, BASE, w, spring), FY - 0.66, FY - 0.30, WOOD)
-    tube('seam', [(cx, FY - 0.68, BASE), (cx, FY - 0.68, BASE + spring + w*0.8)], 0.04, GOLD)
-    for hz in (0.5, 1.4):
-        tube('band', [(cx - w/2 + 0.08, FY - 0.68, BASE + hz), (cx + w/2 - 0.08, FY - 0.68, BASE + hz)], 0.05, SILVER)
-for cx in (-7.6, -2.9, 2.9, 7.6):
-    gothic_window(cx, FY, BASE + 1.0, 0.8, 1.7, CAT['trans'] if abs(cx) > 5 else CAT['noble'])
+for col, cells in occupied.items():
+    x = colx(col)
+    levels = len(cells)
+    for row, z in cells:
+        base = POD + (6 - row)*CH
+        mid = base + CH/2
+        box('cell', (x, 0, mid), (CW - GAP, 10.0, CH), STONE)
+        box('band', (x, -0.05, base + CH - 0.2), (CW - GAP + 0.3, 10.5, 0.4), LIGHT)
+        arch_face(x, FRONT, base + 0.45, 2.5, 1.55, CAT[category(z)], LIGHT, 0.35)
+        tube('mull', [(x, FRONT - 0.56, base + 0.5), (x, FRONT - 0.56, base + 3.9)], 0.06, DARK)
+        box('name', (x, FRONT - 0.2, base + CH - 1.05), (2.6, 0.3, 1.2), LIGHT)
+        text(SYM[z-1], (x, FRONT - 0.37, base + CH - 1.07), 1.15, INK)
+    top = POD + (6 - min(r for r, _ in cells))*CH + CH
+    for s in (-1, 1):                     # 탑 모서리 기둥
+        box('pilaster', (x + s*(CW - GAP)/2, FRONT - 0.1, (POD + top)/2), (0.42, 0.8, top - POD), STEEL)
+        pinnacle(x + s*(CW/2 - 0.55), FRONT + 0.5, top, 0.42, 2.6)
+    obj('roof', [(x - 2.0, FRONT + 0.6, top), (x + 2.0, FRONT + 0.6, top), (x, FRONT + 0.6, top + 3.0),
+                 (x - 2.0, 4.8, top), (x + 2.0, 4.8, top), (x, 4.8, top + 3.0)],
+        [(0, 1, 2), (5, 4, 3), (0, 2, 5, 3), (2, 1, 4, 5)], ROOF)
+    tube('ridge', [(x, FRONT + 0.5, top + 3.05), (x, 4.9, top + 3.05)], 0.14, GOLD)
 
-# 장미창 박공
-GZ = TABLE_TOP + 0.1
-prism('gable', [(-3.6, GZ), (3.6, GZ), (0, GZ + 4.6)], FY - 0.05, 0.7, STONE)
-for a, b in (((-3.75, GZ), (0, GZ + 4.8)), ((3.75, GZ), (0, GZ + 4.8))):
-    tube('coping', [(a[0], FY - 0.1, a[1]), (b[0], FY - 0.1, b[1])], 0.14, GOLD)
-RC = (0, FY - 0.12, GZ + 1.75)
-def ring(r, th, material, y=RC[1]):
-    tube('ring', [(r*math.cos(t*math.pi/16), y, RC[2] + r*math.sin(t*math.pi/16)) for t in range(33)], th, material)
-cats = ['alkali', 'earth', 'trans', 'halogen', 'noble', 'post', 'nonmetal', 'rare']
-for i, c in enumerate(cats):
-    a0, a1 = 2*math.pi*i/8, 2*math.pi*(i+1)/8
-    pts = [(0, RC[2])] + [(1.2*math.cos(a0 + (a1-a0)*k/4), RC[2] + 1.2*math.sin(a0 + (a1-a0)*k/4)) for k in range(5)]
-    prism('petal', pts, FY - 0.14, FY - 0.06, CAT[c])
-    tube('spoke', [(0, FY - 0.17, RC[2]), (1.2*math.cos(a0), FY - 0.17, RC[2] + 1.2*math.sin(a0))], 0.04, DARK)
-ring(1.3, 0.13, LIGHT); ring(0.35, 0.09, GOLD, FY - 0.18)
+# 양 끝(1족·18족)과 가운데 문 위의 대첨탑
+for col in (0, 17):
+    top = POD + 7*CH
+    lathe('great_drum', (colx(col), 0, top), [(2.1, 0), (2.1, 5.0), (2.6, 5.4), (2.6, 6.0)], LIGHT, 8, False)
+    lathe('great_cone', (colx(col), 0, top + 6.0), [(2.3, 0), (1.1, 6.0), (0.08, 13.0)], ROOF, 8, False)
+    lathe('great_orb', (colx(col), 0, top + 18.8), [(0.08, 0), (0.7, 0.7), (0.08, 1.4)], GOLD, 8)
 
-# 첨탑 8개: 7색 뒤 8번째가 첫 색(옥타브)
-SPIRE = [CAT[c] for c in ('alkali', 'earth', 'post', 'halogen', 'nonmetal', 'noble', 'rare', 'alkali')]
-def spire(x, y, base, shaft, r, cone, material):
-    box('pier', (x, y, (BASE + base)/2), (r*2.1, r*2.1, base - BASE), STONE, 0.05)
-    lathe('drum', (x, y, base), [(r*1.15, 0), (r*1.15, 0.2), (r*0.92, 0.3), (r*0.92, shaft), (r*1.2, shaft + 0.12), (r*1.2, shaft + 0.3)], LIGHT, 8, False)
-    for i in range(4):
-        a = i*math.pi/2; n = Vector((math.cos(a), math.sin(a), 0))
-        c = Vector((x, y, base + shaft*0.55)) + n*(r*0.9)
-        box('slit', c, (0.12 + abs(n.y)*0.18, 0.12 + abs(n.x)*0.18, shaft*0.55), INK)
-    top = base + shaft + 0.3
-    lathe('cone', (x, y, top), [(r*1.05, 0), (r*0.55, cone*0.45), (0.04, cone)], material, 8, False)
-    for i in range(4):
-        a = i*math.pi/2 + math.pi/4
-        lathe('pinnacle', (x + r*1.1*math.cos(a), y + r*1.1*math.sin(a), top - 0.1), [(0.13, 0), (0.02, 0.85)], GOLD, 6, False)
-    lathe('orb', (x, y, top + cone - 0.05), [(0.03, 0), (0.17, 0.16), (0.03, 0.34)], GOLD, 8)
-    tube('rod', [(x, y, top + cone), (x, y, top + cone + 0.55)], 0.03, GOLD)
-xs = [-9.0, -6.6, -4.45, -2.25, 2.25, 4.45, 6.6, 9.0]
-heights = [(TABLE_TOP + 1.0, 2.6, 0.72, 4.6), (TABLE_TOP, 1.4, 0.55, 3.2), (TABLE_TOP, 2.0, 0.55, 3.6), (TABLE_TOP + 0.6, 2.8, 0.62, 4.4)]
-for i, x in enumerate(xs):
-    b, s, r, c = heights[i] if i < 4 else heights[7 - i]
-    spire(x, 0.25, b, s, r, c, SPIRE[i])
+# 회랑(기단): 란타넘족(위)·악티늄족(아래)
+PFRONT = -11.0
+box('podium', (0, -0.5, POD/2), (18*CW + 1.0, 19.0, POD - 0.6), STEEL)
+box('terrace', (0, -0.8, POD - 0.3), (18*CW + 2.4, 20.6, 0.6), LIGHT)
+for i in range(-60, 61): box('rail_post', (i*0.72, PFRONT - 0.05, POD + 0.45), (0.22, 0.22, 0.9), LIGHT)
+tube('rail', [(-43.6, PFRONT - 0.05, POD + 0.95), (43.6, PFRONT - 0.05, POD + 0.95)], 0.16, GOLD)
+for z in range(57, 104):
+    col, row = cell(z)
+    if row < 7: continue
+    x = colx(col)
+    base = 0.6 + (PH if row < 8 else 0.0)
+    arch_face(x, PFRONT + 0.5, base + 0.1, 2.7, 1.5, NIGHT, LIGHT, 0.3)
+    box('lamp', (x, PFRONT - 0.04, base + 1.9), (1.5, 0.1, 1.5), CAT['rare'])
+    text(SYM[z-1], (x, PFRONT - 0.11, base + 1.88), 0.95, INK)
+for c in range(2, 18):
+    lathe('colonnette', (colx(c) - CW/2, PFRONT - 0.2, 0.6), [(0.45, 0), (0.34, 0.5), (0.34, 2*PH - 0.6), (0.55, 2*PH)], LIGHT, 8, False)
+box('mid_band', (colx(9), PFRONT + 0.1, 0.6 + PH - 0.15), (15*CW + 0.8, 1.0, 0.35), GOLD)
+# 회랑 양옆의 정문
+for c, w in ((0.5, 5.4), (17, 2.8)):
+    x = colx(c)
+    arch_face(x, PFRONT + 0.5, 0.6, w, 4.2 if w > 4 else 3.4, mat('Door', '#4A2E22'), LIGHT, 0.9)
+    tube('seam', [(x, PFRONT - 0.06, 0.6), (x, PFRONT - 0.06, 0.6 + (4.2 if w > 4 else 3.4) + w*0.8)], 0.1, GOLD)
 
-# 본당(뒤쪽)
-NZ = 9.2
-box('nave', (0, 6.0, (BASE + NZ)/2), (11.0, 10.6, NZ - BASE), STONE, 0.05)
-prism('nave_roof', [(-6.0, NZ), (6.0, NZ), (0, NZ + 4.6)], 0.7, 11.6, ROOF)
-tube('ridge', [(0, 0.7, NZ + 4.65), (0, 11.6, NZ + 4.65)], 0.16, GOLD)
+# 옆·뒤 버팀벽
 for s in (-1, 1):
-    box('aisle', (s*6.9, 6.0, BASE + 2.4), (2.8, 10.2, 4.8), STONE, 0.05)
-    v = [(s*5.5, 0.9, 7.6), (s*8.6, 0.9, 5.7), (s*8.6, 11.1, 5.7), (s*5.5, 11.1, 7.6)]
-    obj('aisle_roof', v, [(0, 1, 2, 3) if s > 0 else (3, 2, 1, 0)], ROOF)
-    for i, y in enumerate((2.4, 4.8, 7.2, 9.6)):
-        x = s*8.3
-        frame_c = (CAT['alkali'], CAT['halogen'], CAT['noble'], CAT['earth'])[i]
-        pts = pointed(y, BASE + 1.0, 1.0, 1.7)
-        v = [(x + s*0.04, py, pz) for py, pz in pts]
-        obj('side_glass', v, [tuple(range(len(v))) if s > 0 else tuple(range(len(v)-1, -1, -1))], frame_c)
-        tube('side_frame', v + [v[0]], 0.09, LIGHT)
-        by = y + 1.2
-        box('buttress', (s*8.75, by, BASE + 2.2), (0.9, 0.55, 4.4), DARK, 0.05)
-        lathe('buttress_cap', (s*8.75, by, BASE + 4.4), [(0.35, 0), (0.02, 1.1)], LIGHT, 4, False)
-        tube('flyer', [(s*8.75, by, BASE + 4.4), (s*7.2, by, BASE + 7.0), (s*5.4, by, BASE + 7.6)], 0.17, LIGHT)
+    for i, y in enumerate((-3.5, 1.0, 5.0)):
+        x = s*(9*CW + 2.0)
+        box('butt', (x, y, 11.0 - i), (2.0, 1.3, 22.0 - 2*i), STEEL)
+        pinnacle(x, y, 22.0 - 2*i, 0.75, 4.0, LIGHT)
+        tube('flyer', [(x, y, 21.0 - 2*i), (s*(9*CW + 0.6), y, 27.0), (s*(9*CW - 0.3), y, 29.0)], 0.4, LIGHT)
 
-# 진입로와 주기율표 결정수
-box('path', (0, -9.0, 0.02), (5.0, 11.0, 0.04), LIGHT)
+# 광장, 옥타브 첨탑 8개(7색 뒤 8번째가 첫 색), 결정수
+box('plaza', (0, -40, 0.15), (120, 62, 0.3), DARK)
+box('way', (0, -40, 0.34), (16, 62, 0.1), LIGHT)
+box('way_line', (0, -40, 0.42), (1.2, 62, 0.06), GOLD)
+octave = ('alkali', 'earth', 'post', 'halogen', 'nonmetal', 'noble', 'rare', 'alkali')
+for i, c in enumerate(octave):
+    s = -1 if i < 4 else 1
+    y = -18 - 13*(i if i < 4 else 7 - i)
+    x = s*49
+    box('oct_base', (x, y, 1.5), (5.2, 5.2, 3.0), STEEL)
+    lathe('oct_shaft', (x, y, 3.0), [(1.9, 0), (1.55, 11.0), (2.1, 11.5), (2.1, 12.2)], LIGHT, 8, False)
+    for k in range(4):
+        a = k*math.pi/2; n = Vector((math.cos(a), math.sin(a), 0))
+        box('oct_glass', Vector((x, y, 9.0)) + n*1.62, (0.3 + abs(n.y)*0.8, 0.3 + abs(n.x)*0.8, 6.0), CAT[c])
+    lathe('oct_cone', (x, y, 15.2), [(2.0, 0), (0.9, 5.0), (0.06, 10.5)], CAT[c], 8, False)
+    lathe('oct_orb', (x, y, 25.5), [(0.06, 0), (0.55, 0.55), (0.06, 1.1)], GOLD, 8)
+
 def crystal(p, h, r, material):
-    lathe('crystal', p, [(r*0.55, 0), (r, h*0.55), (0.02, h)], material, 6, False)
+    lathe('crystal', p, [(r*0.55, 0), (r, h*0.55), (0.03, h)], material, 6, False)
+kinds = ['alkali', 'earth', 'trans', 'halogen', 'noble', 'post', 'nonmetal', 'rare']
 for s in (-1, 1):
-    for j, y in enumerate((-5.6, -8.8, -12.0)):
-        x = s*3.7
-        lathe('crystal_base', (x, y, 0), [(0.75, 0), (0.55, 0.3)], DARK, 8, False)
-        lathe('trunk', (x, y, 0.3), [(0.2, 0), (0.12, 1.3)], SILVER, 6, False)
-        c = CAT[cats[(j*2 + (s > 0)) % 8]]
-        crystal((x, y, 1.5), 1.9, 0.42, c)
-        for k in range(5):
-            a = k*2*math.pi/5 + j
-            crystal((x + 0.45*math.cos(a), y + 0.45*math.sin(a), 1.25 + 0.2*(k % 2)), 0.9, 0.2, c)
+    for j, y in enumerate((-20, -33, -46, -59)):
+        x = s*12.5
+        lathe('cbase', (x, y, 0.3), [(1.9, 0), (1.3, 0.8)], STEEL, 8, False)
+        lathe('ctrunk', (x, y, 1.1), [(0.5, 0), (0.3, 3.0)], SILVER, 6, False)
+        c = CAT[kinds[(j*2 + (s > 0)) % 8]]
+        crystal((x, y, 3.6), 4.6, 1.0, c)
+        for k in range(4):
+            a = k*math.pi/2 + j
+            crystal((x + 1.1*math.cos(a), y + 1.1*math.sin(a), 3.0 + 0.4*(k % 2)), 2.2, 0.5, c)
 
 args = sys.argv[sys.argv.index('--')+1:]
+
 export_and_render('AlchemiaCathedral', args[0], args[1], [
-    ('quarter', (30, -44, 17), (0, 1, 8.5)),
-    ('front', (0, -54, 11), (0, 0, 9)),
-    ('close', (3, -23, 8), (-1, 0, 9))], lens=58, ground='#8E9A78')
+    ('quarter', (78, -122, 24), (-3, -6, 25)),
+    ('front', (0, -175, 26), (0, 0, 30)),
+    ('ground', (13, -76, 2.0), (-4, 0, 25))], lens=42, ground='#7E8872')
