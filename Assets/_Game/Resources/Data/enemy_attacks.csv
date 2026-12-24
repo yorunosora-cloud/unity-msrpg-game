@@ -1128,8 +1128,8 @@ math_fermat-library_normal_equal-dragonfly,등호 잠자리,Normal,1,양변공�
 math_fermat-library_normal_small-unknown-vine,작은 미지수 덩굴,Normal,1,작은x채찍,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
 math_fermat-library_normal_small-symmetry-flower,작은 대칭 거미꽃,Normal,1,작은거울실,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,2,,좌우 대칭 두 줄,,Parallel:2
 math_fermat-library_normal_small-margin-worm,작은 여백 책벌레,Normal,1,작은갉아먹기,Mob,Strike,80,Hit,0.8,3,,,1.5,90,,,1,,
-math_fermat-library_miniboss_unknown-vine-lord,미지수 덩굴수,MiniBoss,1,x채찍,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,적힌 x값만큼 뻗음,,Variable
-math_fermat-library_miniboss_unknown-vine-lord,미지수 덩굴수,MiniBoss,2,해의뿌리,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,방정식의 해 위치에서 솟음(순서를 첫 타 전에 1.5s 표시),,Pair
+math_fermat-library_miniboss_unknown-vine-lord,미지수 덩굴나무,MiniBoss,1,x채찍,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,적힌 x값만큼 뻗음,,Variable
+math_fermat-library_miniboss_unknown-vine-lord,미지수 덩굴나무,MiniBoss,2,해의뿌리,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,방정식의 해 위치에서 솟음(순서를 첫 타 전에 1.5s 표시),,Pair
 math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,MiniBoss,1,거울실,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,좌우 대칭 두 줄,,Parallel:2
 math_fermat-library_miniboss_symmetry-spider-flower,대칭 거미꽃,MiniBoss,2,자리바꿈거미줄,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,,장판 위치가 서로 바뀜,,Swap
 math_fermat-library_miniboss_margin-bookworm,여백 책벌레,MiniBoss,1,갉아먹기,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,바닥이 앞에서부터 사라짐,,Chain:5
@@ -1367,8 +1367,8 @@ math_axiom-tree_normal_therefore,데어포,Normal,1,결론,Mob,Burst,50,Hit,0.8,
 math_axiom-tree_normal_small-lotus,작은 안개 연꽃,Normal,1,작은번지는고리,Mob,Burst,80,Hit,0.8,3,3,,,,,,1,,
 math_axiom-tree_normal_small-rose,작은 안개 장미,Normal,1,작은돌아오는가시,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,,
 math_axiom-tree_normal_small-vine,작은 안개 덩굴,Normal,1,작은세갈래채찍,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,,
-math_axiom-tree_normal_small-sunflower,작은 안개 나선화,Normal,1,작은늘어나는씨앗,Mob,Projectile,80,Hit,0.8,3,0.5,,12,,8,,1,,
-math_axiom-tree_normal_small-line-tree,작은 안개 직선목,Normal,1,작은곧은가지,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,,
+math_axiom-tree_normal_small-sunflower,작은 안개 해바라기,Normal,1,작은늘어나는씨앗,Mob,Projectile,80,Hit,0.8,3,0.5,,12,,8,,1,,
+math_axiom-tree_normal_small-line-tree,작은 안개 곧은나무,Normal,1,작은곧은가지,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,,
 math_axiom-tree_normal_small-dragon,작은 안개 용,Normal,1,작은반감도약,Mob,Leap,80,Hit,0.8,3,1.8,,,,,,1,,
 math_axiom-tree_miniboss_lotus,안개 연꽃,MiniBoss,1,번지는고리,Normal,Burst,160,Hit,1.0,2.5,3,,,,,,1,,형태가 이어져 커지는 고리
 math_axiom-tree_miniboss_lotus,안개 연꽃,MiniBoss,2,접선꽃잎,Strong,Projectile,120,Hit,1.5,2.5,0.5,,14,,8,,6,,꽃잎이 접선 방향으로
@@ -1376,9 +1376,9 @@ math_axiom-tree_miniboss_rose,안개 장미,MiniBoss,1,돌아오는가시,Normal
 math_axiom-tree_miniboss_rose,안개 장미,MiniBoss,2,품은꽃,Strong,Burst,240,Hit,1.5,2.5,4,,,,,,3,Delayed,자기 안에 자기를 품은 꽃이 층별로(순서를 첫 타 전에 1.5s 표시)
 math_axiom-tree_miniboss_vine,안개 덩굴,MiniBoss,1,세갈래채찍,Normal,Line,160,Hit,1.0,2.5,,1.5,12,,,,3,,x·y·z 세 갈래
 math_axiom-tree_miniboss_vine,안개 덩굴,MiniBoss,2,미지수뿌리,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,물음표 자리에서 솟음
-math_axiom-tree_miniboss_sunflower,안개 나선화,MiniBoss,1,늘어나는씨앗,Normal,Projectile,120,Hit,1.0,2.5,0.5,,12,,8,,5,,1·1·2·3·5개로
-math_axiom-tree_miniboss_sunflower,안개 나선화,MiniBoss,2,나선장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,나선으로 퍼짐
-math_axiom-tree_miniboss_line-tree,안개 직선목,MiniBoss,1,곧은가지,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,
-math_axiom-tree_miniboss_line-tree,안개 직선목,MiniBoss,2,격자뿌리,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,4,Delayed,격자 칸이 차례로(순서를 첫 타 전에 1.5s 표시)
+math_axiom-tree_miniboss_sunflower,안개 해바라기,MiniBoss,1,늘어나는씨앗,Normal,Projectile,120,Hit,1.0,2.5,0.5,,12,,8,,5,,1·1·2·3·5개로
+math_axiom-tree_miniboss_sunflower,안개 해바라기,MiniBoss,2,나선장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,나선으로 퍼짐
+math_axiom-tree_miniboss_line-tree,안개 곧은나무,MiniBoss,1,곧은가지,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,
+math_axiom-tree_miniboss_line-tree,안개 곧은나무,MiniBoss,2,격자뿌리,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,4,Delayed,격자 칸이 차례로(순서를 첫 타 전에 1.5s 표시)
 math_axiom-tree_miniboss_dragon,안개 용,MiniBoss,1,반감도약,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,4,,간격이 절반씩 줄어듦
 math_axiom-tree_miniboss_dragon,안개 용,MiniBoss,2,대각선숨결,Strong,Burst,240,Hit,1.5,2.5,1.5,,,,,,4,Delayed,대각선 칸이 순서대로(순서를 첫 타 전에 1.5s 표시)
