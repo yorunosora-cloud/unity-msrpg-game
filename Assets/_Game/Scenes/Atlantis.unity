@@ -48063,7 +48063,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d09b994f431943046b140118bf786612, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MSRPG::ScenePortal
-  targetScene: Mesoria
+  targetScene: Bootstrap
   targetSpawnName: MathPortalSpawn
 --- !u!114 &1340524043
 MonoBehaviour:

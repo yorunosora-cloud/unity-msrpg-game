@@ -30,7 +30,7 @@ public class AuthUI : MonoBehaviour
 
     [Header("공용")]
     [SerializeField] TMP_Text statusText;
-    [SerializeField] string   gameSceneName = "Mesoria";
+    [SerializeField] string   gameSceneName = "Bootstrap";
 
     bool _isRegistering;
 

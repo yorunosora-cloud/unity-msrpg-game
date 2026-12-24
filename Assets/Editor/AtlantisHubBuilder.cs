@@ -262,7 +262,7 @@ public static class AtlantisHubBuilder
         ia.radius      = 30f;
 
         var sp = pg.AddComponent<ScenePortal>();
-        WirePortal(ia, sp, "Mesoria", "MathPortalSpawn");
+        WirePortal(ia, sp, "Bootstrap", "MathPortalSpawn");
 
         // 패드: Cyl radius=6 (메조리아와 동일 수준)
         var pad = Cyl(pg.transform, "Pad", V(0,0.15f,0), V(6,0.15f,6), MathGold);

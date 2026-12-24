@@ -87,12 +87,8 @@ public static class WebGLBuild
 
         try
         {
-            var scenes = new[]
-            {
-                "Assets/_Game/Scenes/Login.unity",
-                "Assets/_Game/Scenes/Mesoria.unity",
-                "Assets/_Game/Scenes/Atlantis.unity"
-            };
+            var scenes = System.Array.ConvertAll(
+                System.Array.FindAll(EditorBuildSettings.scenes, s => s.enabled), s => s.path);
 
             var options = new BuildPlayerOptions
             {

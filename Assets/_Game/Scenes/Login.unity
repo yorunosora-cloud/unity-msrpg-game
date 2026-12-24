@@ -1702,7 +1702,7 @@ MonoBehaviour:
   registerPasswordInput: {fileID: 2145385198}
   registerButton: {fileID: 640069846}
   statusText: {fileID: 1774369660}
-  gameSceneName: Mesoria
+  gameSceneName: Bootstrap
 --- !u!114 &839788636
 MonoBehaviour:
   m_ObjectHideFlags: 0
