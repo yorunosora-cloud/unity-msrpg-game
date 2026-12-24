@@ -150,6 +150,26 @@ public class WorldStreamingTests
         UnityEngine.Object.DestroyImmediate(s.gameObject);
     }
 
+    [UnityTest] public System.Collections.IEnumerator LoadingScreenBlocksRightAfterTeleport()
+    {
+        var player = new GameObject("p") { tag = "Player" };
+        player.transform.position = new Vector3(50, 0, 50);
+        var (s, f) = Make();
+        var screen = s.gameObject.AddComponent<LoadingScreen>();
+        for (int i = 0; i < 100 && (i < 2 || screen.Blocking); i++) { yield return null; f.Finish(); }
+        Assert.IsFalse(screen.Blocking);
+        Assert.IsFalse(UIManager.IsAnyPanelOpen);
+
+        player.transform.position = new Vector3(550, 0, 50);   // Tick 전
+        screen.Refresh();
+        Assert.IsTrue(screen.Blocking);
+        Assert.IsTrue(UIManager.IsAnyPanelOpen);
+
+        UnityEngine.Object.DestroyImmediate(s.gameObject);
+        UnityEngine.Object.DestroyImmediate(player);
+        Assert.IsFalse(UIManager.IsAnyPanelOpen);
+    }
+
     [Test] public void RangeCheckUsesGivenPositionNotLastTick()
     {
         var (s, f) = Make();

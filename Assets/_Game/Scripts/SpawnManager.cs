@@ -23,6 +23,10 @@ public class SpawnManager : MonoBehaviour
         // 한 프레임 대기: 다른 모든 Start() / Awake() 가 끝난 뒤 이동
         yield return null;
 
+        // 도착 지점은 World_Always 씬에 있다
+        var streamer = FindFirstObjectByType<WorldStreamer>();
+        while (streamer != null && !streamer.AlwaysLoaded) yield return null;
+
         var spawnGO = GameObject.Find(spawnName);
         if (spawnGO == null)
         {
