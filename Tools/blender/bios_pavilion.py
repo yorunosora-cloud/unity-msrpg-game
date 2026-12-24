@@ -5,7 +5,7 @@ from common import *
 from mathutils import Vector
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-SCALE = 3.0 / 2.7        # 정문 높이(2.7m)를 캐릭터 2m의 1.5배인 3.0m로
+SCALE = 4.0 / 2.7        # 정문 높이(2.7m)를 4m(캐릭터 2m의 2배)로
 STONE = mat('Stone', '#E6E0D0'); STONE2 = mat('StoneShade', '#C4BCA8')
 RED = mat('Lacquer', '#A8362C', 0.6); WOOD = mat('DarkWood', '#5A3A28')
 JADE = mat('JadeTile', '#2F8F6E', 0.45); UNDER = mat('Eave', '#3B5E4C')
