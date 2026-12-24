@@ -21,10 +21,33 @@ public static class CellSplitter
     static readonly HashSet<string> Containers = new HashSet<string>
         { "HubPaveBase", "HubRoadNetwork", "HubFillerBuildings" };
 
+    const string BACKUP = "Assets/_Game/Scenes/World_backup";
+
     [MenuItem("MSRPG/World/Build Region")]
     public static void Run()
     {
-        AssetDatabase.DeleteAsset(WORLD_DIR);
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+
+        // 도중에 실패하면 이전 칸 씬을 되돌린다
+        AssetDatabase.DeleteAsset(BACKUP);
+        bool had = AssetDatabase.IsValidFolder(WORLD_DIR);
+        if (had) AssetDatabase.MoveAsset(WORLD_DIR, BACKUP);
+        try { Split(); }
+        catch
+        {
+            if (had)
+            {
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                AssetDatabase.DeleteAsset(WORLD_DIR);
+                AssetDatabase.MoveAsset(BACKUP, WORLD_DIR);
+            }
+            throw;
+        }
+        AssetDatabase.DeleteAsset(BACKUP);
+    }
+
+    static void Split()
+    {
         System.IO.Directory.CreateDirectory(WORLD_DIR);
         System.IO.Directory.CreateDirectory("Assets/_Game/Resources/World");
         System.IO.Directory.CreateDirectory("Assets/_Game/Materials");
