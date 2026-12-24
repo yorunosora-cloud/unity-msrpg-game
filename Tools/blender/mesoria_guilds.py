@@ -7,6 +7,7 @@ from common import *
 from mathutils import Vector, Matrix
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
+SCALE = 1.5              # 전체 배율(정문 6m)
 CREAM = mat('Cream', '#E8DCC0'); SAND = mat('SandStone', '#C9B68F'); GOLD = mat('MesoriaGold', '#C8A840', 0.35, 0.7)
 DOOR = mat('Door', '#4A2E22'); WOOD = mat('Wood', '#7A5232'); IRON = mat('Iron', '#4D5560', 0.4, 0.7); PAVE = mat('Pave', '#B8AA8C')
 def glow(n, c, k=0.6):
@@ -35,8 +36,9 @@ def door(y, accent, z=0.9, ny=-1):
     """정문: 문 높이 4m(사람 2m의 2배)."""
     arch(0, y, z, 2.6, 2.7, DOOR, accent, 0.4, ny)
     box('seam', (0, y + ny*0.24, z + 2.0), (0.08, 0.06, 4.0), GOLD)
-    for i in range(3):
-        box('step', (0, y + ny*(0.5 + 0.5*(2 - i)), z/3*(i + 1)/2), (5.0, 0.55, z/3*(i + 1)), CREAM, 0.04)
+    for i in range(4):                       # 기단(1.35m)을 0.27m씩 5번에 오른다
+        h = z*(i + 1)/5
+        box('step', (0, y + ny*(1.0 + 0.35*(3 - i) + 0.175), h/2), (5.0, 0.36, h), CREAM, 0.02)
 
 def base(w, d):
     box('plinth', (0, 0, 0.45), (w + 2.0, d + 2.0, 0.9), SAND, 0.1)
@@ -300,6 +302,7 @@ for name, build in GUILDS:
     bpy.ops.object.join()
     m = bpy.context.view_layer.objects.active; m.name = name
     sc.cursor.location = (0, 0, 0); bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
+    m.scale = (SCALE, SCALE, SCALE); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     m.data.calc_loop_triangles()
     print('GUILD', name, len(m.data.loop_triangles), tuple(round(d, 1) for d in m.dimensions))
     bpy.ops.export_scene.fbx(filepath=os.path.join(out, name + '.fbx'), use_selection=True, apply_scale_options='FBX_SCALE_ALL',
@@ -309,7 +312,7 @@ for name, build in GUILDS:
 
 # 미리보기: 앞줄 4채, 뒷줄 3채
 for i, m in enumerate(models):
-    m.location = ((i - 1.5)*25, -12, 0) if i < 4 else ((i - 5)*27, 24, 0)
+    m.location = ((i - 1.5)*25*SCALE, -12*SCALE, 0) if i < 4 else ((i - 5)*27*SCALE, 24*SCALE, 0)
 export_and_render('MesoriaGuilds', os.path.join(shots, 'lineup.fbx'), shots, [
-    ('front', (0, -150, 58), (0, 2, 7)),
-    ('quarter', (78, -112, 62), (-2, 2, 6))], lens=62, ground='#8B9A70')
+    ('front', (0, -150*SCALE, 58*SCALE), (0, 2*SCALE, 7*SCALE)),
+    ('quarter', (78*SCALE, -112*SCALE, 62*SCALE), (-2*SCALE, 2*SCALE, 6*SCALE))], lens=62, ground='#8B9A70')
