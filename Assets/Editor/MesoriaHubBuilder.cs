@@ -2305,7 +2305,7 @@ public static class MesoriaHubBuilder
     }
 
     // ── 15. 조명 ─────────────────────────────────────────────────────────────
-    static void AdjustLighting()
+    internal static void AdjustLighting()
     {
         var sun = Object.FindFirstObjectByType<Light>();
         if (sun == null) return;

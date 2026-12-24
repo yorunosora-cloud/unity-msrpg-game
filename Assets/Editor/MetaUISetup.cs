@@ -1255,8 +1255,7 @@ public static class MetaUISetup
         ctrlSo.ApplyModifiedProperties();
 
         // 건물 Interactable 와이어링 (MesoriaHubBuilder가 HubLab · HubLibrary 생성)
-        WireBuilding("HubLab",     "OpenLab");
-        WireBuilding("HubLibrary", "OpenLibrary");
+        WireHubButtons();
 
         // 지도 시스템
         BuildMinimap(canvasGO);
@@ -1271,6 +1270,13 @@ public static class MetaUISetup
     }
 
     // ── 헬퍼 ──────────────────────────────────────────────────────────────
+
+    /// <summary>허브 건물 상호작용 연결. CellSplitter는 UI 없이 이것만 부른다.</summary>
+    internal static void WireHubButtons()
+    {
+        WireBuilding("HubLab",     "OpenLab");
+        WireBuilding("HubLibrary", "OpenLibrary");
+    }
 
     /// <summary>
     /// 씬 내 <paramref name="goName"/> GameObject에 BuildingAction을 붙여

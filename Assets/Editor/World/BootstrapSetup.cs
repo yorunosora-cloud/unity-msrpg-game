@@ -31,6 +31,8 @@ public static class BootstrapSetup
 
         BuildRig(korFont);
         AddWorldStreamer();
+        MesoriaHubBuilder.AdjustLighting();
+        ApplyFarView();
 
         System.IO.Directory.CreateDirectory(Application.dataPath + "/_Game/Scenes");
         EditorSceneManager.SaveScene(scene, SCENE_PATH);
@@ -60,6 +62,22 @@ public static class BootstrapSetup
         var so = new SerializedObject(streamer);
         so.FindProperty("config").objectReferenceValue = config;
         so.ApplyModifiedProperties();
+        bootstrapGO.AddComponent<LoadingScreen>();
+    }
+
+    static void ApplyFarView()
+    {
+        var cfg = AssetDatabase.LoadAssetAtPath<WorldGridConfig>(GRID_CONFIG_PATH);
+        RenderSettings.fog              = true;
+        RenderSettings.fogMode          = FogMode.Linear;
+        RenderSettings.fogColor         = new Color(0.72f, 0.82f, 0.93f);
+        RenderSettings.fogStartDistance = cfg.fogStart;
+        RenderSettings.fogEndDistance   = cfg.fogEnd;
+
+        var cam = GameObject.FindWithTag("MainCamera").GetComponent<Camera>();
+        cam.farClipPlane = 2000f;                 // 실루엣은 도시 반대편에서도 보인다
+        cam.clearFlags = CameraClearFlags.SolidColor;
+        cam.backgroundColor = RenderSettings.fogColor;   // 안개와 하늘의 경계를 없앤다
     }
 
     // ── 시스템 리그 ───────────────────────────────────────────────────────────
@@ -280,31 +298,34 @@ public static class BootstrapSetup
         CreateSkillBarHud(canvasGO.transform, canvasGO, korFont);
 
         // 포스트프로세싱 Global Volume
-        var ppProfile = ScriptableObject.CreateInstance<VolumeProfile>();
+        // 이미 있는 프로필은 그대로 쓴다. 지우고 다시 만들면 GUID가 바뀌어 다른 씬의 참조가 깨진다.
         System.IO.Directory.CreateDirectory(Application.dataPath + "/_Game/Data");
         const string ppAssetPath = "Assets/_Game/Data/PostProcessProfile.asset";
-        if (AssetDatabase.LoadAssetAtPath<VolumeProfile>(ppAssetPath) != null)
-            AssetDatabase.DeleteAsset(ppAssetPath);
-        AssetDatabase.CreateAsset(ppProfile, ppAssetPath);
+        var ppProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(ppAssetPath);
+        if (ppProfile == null)
+        {
+            ppProfile = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(ppProfile, ppAssetPath);
 
-        var bloom      = ppProfile.Add<Bloom>();
-        bloom.active   = true;
-        bloom.intensity.Override(0.4f);
-        bloom.threshold.Override(0.9f);
-        bloom.scatter.Override(0.7f);
+            var bloom      = ppProfile.Add<Bloom>();
+            bloom.active   = true;
+            bloom.intensity.Override(0.4f);
+            bloom.threshold.Override(0.9f);
+            bloom.scatter.Override(0.7f);
 
-        var colorAdj    = ppProfile.Add<ColorAdjustments>();
-        colorAdj.active = true;
-        colorAdj.contrast.Override(10f);
-        colorAdj.colorFilter.Override(new Color(0.96f, 0.97f, 1.0f));
+            var colorAdj    = ppProfile.Add<ColorAdjustments>();
+            colorAdj.active = true;
+            colorAdj.contrast.Override(10f);
+            colorAdj.colorFilter.Override(new Color(0.96f, 0.97f, 1.0f));
 
-        var vignette    = ppProfile.Add<Vignette>();
-        vignette.active = true;
-        vignette.intensity.Override(0.25f);
-        vignette.smoothness.Override(0.40f);
+            var vignette    = ppProfile.Add<Vignette>();
+            vignette.active = true;
+            vignette.intensity.Override(0.25f);
+            vignette.smoothness.Override(0.40f);
 
-        EditorUtility.SetDirty(ppProfile);
-        AssetDatabase.SaveAssets();
+            EditorUtility.SetDirty(ppProfile);
+            AssetDatabase.SaveAssets();
+        }
 
         var ppGO          = new GameObject("Post Process Volume");
         var vol           = ppGO.AddComponent<Volume>();

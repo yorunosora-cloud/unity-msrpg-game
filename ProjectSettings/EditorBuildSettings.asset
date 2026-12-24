@@ -9,11 +9,347 @@ EditorBuildSettings:
     path: Assets/_Game/Scenes/Login.unity
     guid: 40ee5680f15812642897354678c4f493
   - enabled: 1
-    path: Assets/_Game/Scenes/Mesoria.unity
-    guid: 41d2bd1dc1ee40e4694305aa7e214709
+    path: Assets/_Game/Scenes/Bootstrap.unity
+    guid: 5f7eb9e593d454a47a696f039752bd78
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/World_Always.unity
+    guid: 5eada682fb430da4a87d82aa91d5437b
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-6_-2.unity
+    guid: eaf3199b4a8327844979e1155bc4c510
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-6_-1.unity
+    guid: 3074586cd3725004db4a5c4e9420aaad
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-6_0.unity
+    guid: d80b2cc8b24f06547abc011f41e9a321
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-6_1.unity
+    guid: e79d453fe387a3f4eaa12c8e87520856
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-5_-4.unity
+    guid: e2a94b35ccf29564fa507f85ec1480bf
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-5_-3.unity
+    guid: 89de8692794a74948888040e4b8b2b62
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-5_-2.unity
+    guid: d33be99187e4845499b1dc82ab67eccc
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-5_-1.unity
+    guid: b52e36425e445774f9e109764fe1a138
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-5_0.unity
+    guid: ff6c777bd7c1d414cbac4a0cd5317b72
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-5_1.unity
+    guid: 26e67216d78beb841b8919eaf60ee917
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-5_2.unity
+    guid: a17162ae8823f8447aa87b9305ba438b
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-5_3.unity
+    guid: 0afa837610072434081e43c733c6344f
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-4_-5.unity
+    guid: 0d0745a24595d6348a4f3b850bf05150
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-4_-4.unity
+    guid: e54422e15dc8de045b692c45efe30ef9
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-4_-3.unity
+    guid: 69c207762ca5fc14e9d2d5a9a434a89e
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-4_-2.unity
+    guid: d5a493f733620ce46a679af1891c1fda
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-4_-1.unity
+    guid: 87bd13d60a1dd244cb8e8270ce5ee40d
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-4_0.unity
+    guid: edbd0e8fa65c9a545ac39f0107b5e284
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-4_1.unity
+    guid: 89d1c02e704425a48892a1cd045c7587
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-4_2.unity
+    guid: 10c3a56327405f74db5c731a3bce050d
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-4_3.unity
+    guid: a9a0952d6771cac47b6c184105d5ae6d
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-4_4.unity
+    guid: 9fcb4dfd71d53944c9b972db787f0eac
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-3_-5.unity
+    guid: 46d9674942a284e4e80a9051cd94c031
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-3_-4.unity
+    guid: 0b128aead4ee347489ff2fb312dab4a9
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-3_-3.unity
+    guid: ad7cebcaa1416ee46808637192fbcd54
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-3_-2.unity
+    guid: 8756bcbea14c6144cbd8c6ab7a28d01e
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-3_-1.unity
+    guid: e10426077a1774642957fc3dffdd4673
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-3_0.unity
+    guid: 31b0627ff67bf874e8c8beea58eef900
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-3_1.unity
+    guid: 8ec30d6de121f984c993c13539867df2
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-3_2.unity
+    guid: 947ca24414e05a946b7a8b4db53eb314
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-3_3.unity
+    guid: 0cbc6d4b6829b844682099951f6d644b
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-3_4.unity
+    guid: d522d9c08fba89344ba25a624e2ba078
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-2_-6.unity
+    guid: 0cc4c797255f78e40b1f2f8e5f0cb5ca
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-2_-5.unity
+    guid: 0aaee985db82adc4c994175b87910beb
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-2_-4.unity
+    guid: 4807b27191b8a324cb040f4f30ae5542
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-2_-3.unity
+    guid: 313ac157a8556cd4aa2095c6cf79e8c2
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-2_-2.unity
+    guid: 525b4b54f3704b7439ee79a62b207508
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-2_-1.unity
+    guid: 1ba6ac59214c40843bfbf10e85d76aa8
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-2_0.unity
+    guid: 01b36a38ddaf4dc4db29fe5ded89f099
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-2_1.unity
+    guid: f9ad3d0659ee9b146bae1d08b9460196
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-2_2.unity
+    guid: 37f247ffa894f194d8ce21ef42ab2b06
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-2_3.unity
+    guid: 969bfb3e62ab84b4aa5b296d7b7bfc99
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-2_4.unity
+    guid: d272fe78f00fdea4abaa3aa735028a13
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-2_5.unity
+    guid: a274ef5f44ae5244fa7e9a8b9e4fcd74
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-1_-6.unity
+    guid: 18135008c4389ca42bb1cc512f688429
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-1_-5.unity
+    guid: 5f90fedbb968cd44e984a8021f6efdc3
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-1_-4.unity
+    guid: ca0e12048191f994c9cf309c54e72304
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-1_-3.unity
+    guid: db80ce63f8499bc48a3e42371a44a6c4
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-1_-2.unity
+    guid: 3ee8a416abc579943b0e1ca1215c892e
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-1_-1.unity
+    guid: f50c7a954b78ad345a49f3fb43af6399
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-1_0.unity
+    guid: 3023bf93eed10ec45886efd40240841e
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-1_1.unity
+    guid: 5cfc9224c8c5f9146ba1fc0f47e7fc16
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-1_2.unity
+    guid: ab1a52868a4e5434aa843313d1762b09
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-1_3.unity
+    guid: 2b132d3301c208d4abbec8d53c2018b1
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_-1_4.unity
+    guid: 018c256950d4f204d9cbffae706326e3
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_0_-6.unity
+    guid: dff82708733c10349b3b8f8f9a714599
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_0_-5.unity
+    guid: 9cc09fdf0194d7b44886eb531407b261
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_0_-4.unity
+    guid: 3b96ccc9aa0c88141b546bcacdca3b24
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_0_-3.unity
+    guid: 2d23430b1a6196a4b8d26b83e6c63f6f
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_0_-2.unity
+    guid: 7cedca28c461e3b4d8d07f330f575278
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_0_-1.unity
+    guid: 12eaada244d3e00408a9e5b1359651d0
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_0_0.unity
+    guid: ee3819fe7ca244241ada6a17ed019703
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_0_1.unity
+    guid: bdc99efd24f057648982d611b0c41909
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_0_2.unity
+    guid: 2dcd8f268df66684bbb5eff6accd6118
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_0_3.unity
+    guid: 19b803a2fb7d12a48b14a8394a877333
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_0_4.unity
+    guid: 4005780a8493d714887f88db19fb2076
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_1_-6.unity
+    guid: d07d24f64a489524499637c42b91e41c
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_1_-5.unity
+    guid: 9f794c1af0cbd464490b5f3b6c3b0fcf
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_1_-4.unity
+    guid: cc2b54392773cfa4992856c614677667
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_1_-3.unity
+    guid: 5e423aad74e195d43aa289b235c5bf98
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_1_-2.unity
+    guid: e799747a96e6d3649990e3ea3c539736
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_1_-1.unity
+    guid: 5b11690dc75ee4d4386523a6251732d0
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_1_0.unity
+    guid: ad025fea590506e469113f90266e6b91
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_1_1.unity
+    guid: 5b18da9fa24d5c044a32a61f2501a525
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_1_2.unity
+    guid: d40cb3b14b4ccec49a5f8d532af530e2
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_1_3.unity
+    guid: a3ceb73c784fb1849a856397a7ed2692
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_1_4.unity
+    guid: a5f73da1db7385c478e35bd52fcba8d0
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_1_5.unity
+    guid: a632897c966c7c24d92ba3a7a6a7bcf7
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_2_-5.unity
+    guid: c50b2c910da98024d9ed75043944cef7
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_2_-4.unity
+    guid: 24ac077745385d04aae49ca2ce1eca9e
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_2_-3.unity
+    guid: 4c90c71695cf6a142ba310e76c3b1ec6
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_2_-2.unity
+    guid: e48ba0168436c4d478b984ef049f2646
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_2_-1.unity
+    guid: 487159733314860499a80bfc66dfa312
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_2_0.unity
+    guid: 176affd5cc904024280f70a976fdc187
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_2_1.unity
+    guid: 61b9bd28c230893479717c10d507621a
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_2_2.unity
+    guid: b85af791cfb22664e91f160004fec9af
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_2_3.unity
+    guid: d4d4567e4fcfde2449af6de8b81acc86
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_2_4.unity
+    guid: 1814077c031bc3048b68768c53a071f0
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_3_-5.unity
+    guid: c190ae231bdea344e8e013f728107b29
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_3_-4.unity
+    guid: 47df069573a489e418af60764af9b597
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_3_-3.unity
+    guid: 63a1544c290d0d04e9a6f88924ad0d90
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_3_-2.unity
+    guid: 978084f2e4dc0ab45b61c977e9c9401d
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_3_-1.unity
+    guid: 208913ef6b730134b87ce53a1ec83cc5
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_3_0.unity
+    guid: 659e3560b13b8054db46f0570bf04ddc
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_3_1.unity
+    guid: df1eedb59b23e7b4a8b8c8a47218b6e3
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_3_2.unity
+    guid: c209b8bd2639b7244916a99bada38fd7
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_3_3.unity
+    guid: 77775edfe041bcf4e9d448ed6a66081f
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_3_4.unity
+    guid: 69ddaea7b3e0c4c46b0d746ed4024dd0
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_4_-4.unity
+    guid: 194ebad71b0dad04a9c772045dc38b81
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_4_-3.unity
+    guid: 980c90a5482bc69489570665d9f51fab
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_4_-2.unity
+    guid: 06a200246dd556c428bbcd3070c407c2
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_4_-1.unity
+    guid: 6d86d8e4b5f5f474bb604d0d3c57dcba
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_4_0.unity
+    guid: 1ee9cfaae65a7a243996d700be07c429
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_4_1.unity
+    guid: 49cb20c6d4b515244915ece000263010
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_4_2.unity
+    guid: cda7c5fae491dd7478882eda522901ab
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_4_3.unity
+    guid: 238236936e95f6d47a9f62051f00b982
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_5_-2.unity
+    guid: 47841fd137cd9a744a276f24b5c343cb
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_5_-1.unity
+    guid: 937ace9ee9e478441b293ec9d325e0f9
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_5_0.unity
+    guid: dfbc3c4071cdd5a4c8b51811c47867ad
+  - enabled: 1
+    path: Assets/_Game/Scenes/World/Cell_5_1.unity
+    guid: fa046c35decd02946950a313d11b4a51
   - enabled: 1
     path: Assets/_Game/Scenes/Atlantis.unity
     guid: 2a811226bce336740bc13279731938f7
+  - enabled: 1
+    path: Assets/_Game/Scenes/Mesoria.unity
+    guid: 41d2bd1dc1ee40e4694305aa7e214709
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
