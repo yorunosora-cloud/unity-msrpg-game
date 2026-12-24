@@ -1360,3 +1360,21 @@ math_sea-analysis_hidden_purie,푸리에,Hidden,1,푸리에 급수 — 여러 �
 math_sea-analysis_hidden_purie,푸리에,Hidden,2,열의 전달 — 뜨거운 곳에서 번짐,Strong,Zone,90,PerSecond,1.75,3,3.5,,,,,4,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
 math_sea-analysis_hidden_riman,리만,Hidden,1,리만 적분 — 막대 장판이 차례로,Normal,Line,200,Hit,1.25,3,,1.8,14,,,,1,Delayed,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
 math_sea-analysis_hidden_reubegeu,르베그,Hidden,1,르베그 적분 — 같은 높이끼리 한 번에 터짐,Normal,Burst,200,Hit,1.25,3,2.5,,,,,,1,,형태·효과는 업적 내용으로 판단한 초안 — 상세는 히든보스 문서
+math_axiom-tree_normal_small-lotus,작은 안개 연꽃,Normal,1,작은번지는고리,Mob,Burst,80,Hit,0.8,3,3,,,,,,1,,
+math_axiom-tree_normal_small-rose,작은 안개 장미,Normal,1,작은돌아오는가시,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,,
+math_axiom-tree_normal_small-vine,작은 안개 덩굴,Normal,1,작은세갈래채찍,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,,
+math_axiom-tree_normal_small-sunflower,작은 안개 나선화,Normal,1,작은늘어나는씨앗,Mob,Projectile,80,Hit,0.8,3,0.5,,12,,8,,1,,
+math_axiom-tree_normal_small-line-tree,작은 안개 직선목,Normal,1,작은곧은가지,Mob,Line,80,Hit,0.8,3,,0.8,8,,,,1,,
+math_axiom-tree_normal_small-dragon,작은 안개 용,Normal,1,작은반감도약,Mob,Leap,80,Hit,0.8,3,1.8,,,,,,1,,
+math_axiom-tree_miniboss_lotus,안개 연꽃,MiniBoss,1,번지는고리,Normal,Burst,160,Hit,1.0,2.5,3,,,,,,1,,형태가 이어져 커지는 고리
+math_axiom-tree_miniboss_lotus,안개 연꽃,MiniBoss,2,접선꽃잎,Strong,Projectile,120,Hit,1.5,2.5,0.5,,14,,8,,6,,꽃잎이 접선 방향으로
+math_axiom-tree_miniboss_rose,안개 장미,MiniBoss,1,돌아오는가시,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,2,,나갔다가 돌아옴
+math_axiom-tree_miniboss_rose,안개 장미,MiniBoss,2,품은꽃,Strong,Burst,240,Hit,1.5,2.5,4,,,,,,3,Delayed,자기 안에 자기를 품은 꽃이 층별로(순서를 첫 타 전에 1.5s 표시)
+math_axiom-tree_miniboss_vine,안개 덩굴,MiniBoss,1,세갈래채찍,Normal,Line,160,Hit,1.0,2.5,,1.5,12,,,,3,,x·y·z 세 갈래
+math_axiom-tree_miniboss_vine,안개 덩굴,MiniBoss,2,미지수뿌리,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,1,Delayed,물음표 자리에서 솟음
+math_axiom-tree_miniboss_sunflower,안개 나선화,MiniBoss,1,늘어나는씨앗,Normal,Projectile,120,Hit,1.0,2.5,0.5,,12,,8,,5,,1·1·2·3·5개로
+math_axiom-tree_miniboss_sunflower,안개 나선화,MiniBoss,2,나선장판,Strong,Zone,90,PerSecond,1.5,2.5,3,,,,,4,1,,나선으로 퍼짐
+math_axiom-tree_miniboss_line-tree,안개 직선목,MiniBoss,1,곧은가지,Normal,Line,160,Hit,1.0,2.5,,1.5,14,,,,1,,
+math_axiom-tree_miniboss_line-tree,안개 직선목,MiniBoss,2,격자뿌리,Strong,Burst,240,Hit,1.5,2.5,3,,,,,,4,Delayed,격자 칸이 차례로(순서를 첫 타 전에 1.5s 표시)
+math_axiom-tree_miniboss_dragon,안개 용,MiniBoss,1,반감도약,Normal,Leap,160,Hit,1.0,2.5,1.8,,,,,,4,,간격이 절반씩 줄어듦
+math_axiom-tree_miniboss_dragon,안개 용,MiniBoss,2,대각선숨결,Strong,Burst,240,Hit,1.5,2.5,1.5,,,,,,4,Delayed,대각선 칸이 순서대로(순서를 첫 타 전에 1.5s 표시)

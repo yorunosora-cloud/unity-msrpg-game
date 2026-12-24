@@ -1239,3 +1239,22 @@ math_sea-analysis_hidden_oilreo,오일러,Math,해석의 바다,뉴턴-라이프
 math_sea-analysis_hidden_purie,푸리에,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,Hidden,히든 인물,Solo,라이프니츠의 갈래 — 급수와 적분,Math,300,9,150,푸리에 급수 — 여러 물결이 겹친 장판:패턴; 열의 전달 — 뜨거운 곳에서 번짐:패턴,40,5,,,,라이프니츠의 갈래 — 급수와 적분 길에 숨은 히든 보스. 업적: ① 푸리에 급수 — 여러 물결이 겹친 장판 ② 열의 전달 — 뜨거운 곳에서 번짐,
 math_sea-analysis_hidden_riman,리만,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,Hidden,히든 인물,Solo,라이프니츠의 갈래 — 급수와 적분,Math,150,9,150,리만 적분 — 막대 장판이 차례로:패턴,40,5,,,,라이프니츠의 갈래 — 급수와 적분 길에 숨은 히든 보스. 업적: ① 리만 적분 — 막대 장판이 차례로,
 math_sea-analysis_hidden_reubegeu,르베그,Math,해석의 바다,뉴턴-라이프니츠 폭포,Landmark,Hidden,히든 인물,Solo,라이프니츠의 갈래 — 급수와 적분,Math,150,9,150,르베그 적분 — 같은 높이끼리 한 번에 터짐:패턴,40,5,,,,라이프니츠의 갈래 — 급수와 적분 길에 숨은 히든 보스. 업적: ① 르베그 적분 — 같은 높이끼리 한 번에 터짐,
+math_axiom-tree_normal_small-lotus,작은 안개 연꽃,Math,아크시움,세계수 아크시움,Landmark,Normal,안개동식물,Solo,푸앵카레 가지,Math,90,6,48,작은연꽃:패턴,11,1,,,,안개 연꽃의 작은 버전.,
+math_axiom-tree_normal_small-rose,작은 안개 장미,Math,아크시움,세계수 아크시움,Landmark,Normal,안개동식물,Solo,괴델 가지,Math,90,6,48,작은장미:패턴,11,1,,,,안개 장미의 작은 버전.,
+math_axiom-tree_normal_small-vine,작은 안개 덩굴,Math,아크시움,세계수 아크시움,Landmark,Normal,안개동식물,Solo,호지 가지,Math,90,6,48,작은덩굴:패턴,11,1,,,,안개 덩굴의 작은 버전.,
+math_axiom-tree_normal_small-sunflower,작은 안개 나선화,Math,아크시움,세계수 아크시움,Landmark,Normal,안개동식물,Solo,나비에-스토크스 가지,Math,90,6,48,작은나선화:패턴,11,1,,,,안개 나선화의 작은 버전.,
+math_axiom-tree_normal_small-line-tree,작은 안개 직선목,Math,아크시움,세계수 아크시움,Landmark,Normal,안개동식물,Solo,양-밀스 가지,Math,90,6,48,작은직선목:패턴,11,1,,,,안개 직선목의 작은 버전.,
+math_axiom-tree_normal_small-dragon,작은 안개 용,Math,아크시움,세계수 아크시움,Landmark,Normal,안개동식물,Solo,스위너턴다이어 가지,Math,90,6,48,작은용:패턴,11,1,,,,안개 용의 작은 버전.,
+math_axiom-tree_miniboss_lotus,안개 연꽃,Math,아크시움,세계수 아크시움,Landmark,MiniBoss,안개동식물,Solo,푸앵카레 가지,Math,140,8,95,번지는고리:패턴; 접선꽃잎:패턴,21,3,,,,안개에 물들어 모양이 쉼 없이 이어 바뀌는 연꽃.,
+math_axiom-tree_miniboss_rose,안개 장미,Math,아크시움,세계수 아크시움,Landmark,MiniBoss,안개동식물,Solo,괴델 가지,Math,140,8,95,돌아오는가시:패턴; 품은꽃:패턴,21,3,,,,안개에 물든 모순의 가시 장미.,
+math_axiom-tree_miniboss_vine,안개 덩굴,Math,아크시움,세계수 아크시움,Landmark,MiniBoss,안개동식물,Solo,호지 가지,Math,140,8,95,세갈래채찍:패턴; 미지수뿌리:패턴,21,3,,,,안개에 물든 x·y·z 덩굴.,
+math_axiom-tree_miniboss_sunflower,안개 나선화,Math,아크시움,세계수 아크시움,Landmark,MiniBoss,안개동식물,Solo,나비에-스토크스 가지,Math,140,8,95,늘어나는씨앗:패턴; 나선장판:패턴,21,3,,,,안개에 물든 피보나치 나선화.,
+math_axiom-tree_miniboss_line-tree,안개 직선목,Math,아크시움,세계수 아크시움,Landmark,MiniBoss,안개동식물,Solo,양-밀스 가지,Math,140,8,95,곧은가지:패턴; 격자뿌리:패턴,21,3,,,,안개에 물들어도 곧게만 자라는 나무.,
+math_axiom-tree_miniboss_dragon,안개 용,Math,아크시움,세계수 아크시움,Landmark,MiniBoss,안개동식물,Solo,스위너턴다이어 가지,Math,140,8,95,반감도약:패턴; 대각선숨결:패턴,21,3,,,,안개에 물든 무한을 오가는 용.,
+math_axiom-tree_boss_poincare,푸앵카레,Math,아크시움,세계수 아크시움,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·푸앵카레.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Poincare
+math_axiom-tree_boss_godel,괴델,Math,아크시움,세계수 아크시움,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·괴델.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Godel
+math_axiom-tree_boss_hodge,호지,Math,아크시움,세계수 아크시움,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·호지.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Hodge
+math_axiom-tree_boss_navier-stokes,나비에-스토크스,Math,아크시움,세계수 아크시움,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·나비에-스토크스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,NavierStokes
+math_axiom-tree_boss_yang-mills,양-밀스,Math,아크시움,세계수 아크시움,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·양-밀스.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,YangMills
+math_axiom-tree_boss_swinnerton-dyer,스위너턴다이어,Math,아크시움,세계수 아크시움,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·스위너턴다이어.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,SwinnertonDyer
+math_axiom-tree_boss_riemann,리만,Math,아크시움,세계수 아크시움,Landmark,Boss,,Solo,,Math,,,,,,,,,,BossDef(07_보스전.md·리만.md) 참조 — 이 행은 도감 인덱스일 뿐 전투 스탯을 소유하지 않음,Riemann
