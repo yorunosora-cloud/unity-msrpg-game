@@ -130,4 +130,4 @@ MonoBehaviour:
   alwaysScene: World_Always
   fogStart: 120
   fogEnd: 200
-  silhouetteDistance: 190
+  silhouetteDistance: 100

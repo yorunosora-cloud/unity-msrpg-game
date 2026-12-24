@@ -26,7 +26,8 @@ public class LandmarkSilhouette : MonoBehaviour
         }
         if (_streamer == null) _streamer = FindFirstObjectByType<WorldStreamer>();
         bool loaded = _streamer == null || _streamer.IsBuildingLoaded(bounds);
-        bool show = ShouldShow(bounds, _player.position, showDistance, loaded);
+        float distance = _streamer != null ? _streamer.SilhouetteDistance : showDistance;   // 설정만 바꾸면 되게
+        bool show = ShouldShow(bounds, _player.position, distance, loaded);
         if (show == _visible) return;
         _visible = show;
         foreach (var r in _renderers) r.enabled = show;
