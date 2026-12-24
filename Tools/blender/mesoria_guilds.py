@@ -313,6 +313,8 @@ for name, build in GUILDS:
 # 미리보기: 앞줄 4채, 뒷줄 3채
 for i, m in enumerate(models):
     m.location = ((i - 1.5)*25*SCALE, -12*SCALE, 0) if i < 4 else ((i - 5)*27*SCALE, 24*SCALE, 0)
+for m in models:                               # 크기 가늠용 2m 사람(미리보기에만)
+    lathe('man', (m.location.x + 2.5, m.location.y - 15.5, 0), [(0.15, 0), (0.45, 0.3), (0.45, 1.6), (0.15, 2.0)], mat('Man', '#E62A1A'), 12)
 export_and_render('MesoriaGuilds', os.path.join(shots, 'lineup.fbx'), shots, [
     ('front', (0, -150*SCALE, 58*SCALE), (0, 2*SCALE, 7*SCALE)),
     ('quarter', (78*SCALE, -112*SCALE, 62*SCALE), (-2*SCALE, 2*SCALE, 6*SCALE))], lens=62, ground='#8B9A70')
