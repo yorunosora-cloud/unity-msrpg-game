@@ -103,3 +103,36 @@ def curved_roof(name, z, half_w, half_d, top_w, top_d, height, lift, tile, under
     top = [(-top_w,-top_d),(top_w,-top_d),(top_w,top_d),(-top_w,top_d),(-top_w,-top_d)]
     tube(f'{name}_ridge', [(x, y, z + height + 0.06) for x, y in top], 0.15, ridge)
     obj(f'{name}_cap', [(x, y, z + height) for x, y in top[:4]], [(0,1,2,3)], tile)
+
+
+def export_and_render(model_name, fbx, shots, views, lens=55, ground='#7FA65A'):
+    """장면 전체를 하나로 합쳐 FBX로 내보내고 미리보기 PNG를 그린다. views = [(이름, 카메라 위치, 바라볼 곳)]"""
+    import os
+    os.makedirs(os.path.dirname(fbx), exist_ok=True); os.makedirs(shots, exist_ok=True)
+    sc = bpy.context.scene
+    for o in sc.objects: o.select_set(True)
+    bpy.context.view_layer.objects.active = next(o for o in sc.objects if o.type == 'MESH')
+    bpy.ops.object.convert(target='MESH')          # 곡선·글자·수정자를 실제 면으로
+    bpy.ops.object.join()
+    model = bpy.context.view_layer.objects.active; model.name = model_name
+    sc.cursor.location = (0, 0, 0); bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
+    model.data.calc_loop_triangles()
+    print('TRIANGLES', len(model.data.loop_triangles), 'SIZE', tuple(round(d, 1) for d in model.dimensions))
+    bpy.ops.export_scene.fbx(filepath=fbx, use_selection=True, apply_scale_options='FBX_SCALE_ALL',
+                             axis_forward='-Z', axis_up='Y', bake_space_transform=True, mesh_smooth_type='FACE')
+    sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun)
+    sun.data.energy = 3.0; sun.data.color = (1.0, 0.95, 0.86); sun.data.angle = 0.03
+    sun.rotation_euler = (math.radians(50), 0, math.radians(-35))
+    w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+    bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = srgb('#AFCFF0'); bg.inputs['Strength'].default_value = 0.85
+    box('ground', (0, 0, -0.06), (400, 400, 0.1), mat('Ground', ground))
+    cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
+    cam.data.lens = lens
+    sc.render.engine = 'CYCLES'; sc.cycles.samples = 20; sc.cycles.use_denoising = True
+    sc.view_settings.view_transform = 'Standard'
+    sc.render.resolution_x, sc.render.resolution_y = 900, 900
+    for name, pos, look in views:
+        cam.location = pos
+        cam.rotation_euler = (Vector(look) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
+        sc.render.filepath = os.path.join(shots, name + '.png')
+        bpy.ops.render.render(write_still=True)
