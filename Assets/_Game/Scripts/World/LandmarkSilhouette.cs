@@ -1,35 +1,31 @@
-using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// 랜드마크 원경 실루엣. World_Silhouettes.unity(항상 로드)에 배치된다.
-/// 자신이 속한 진짜 칸(cellId)이 로드되면 숨고, 언로드되면 다시 보인다 — WorldStreamer가 토글한다.
-/// </summary>
+/// <summary>먼 랜드마크 실루엣 (설계도 27 §3-4). 플레이어가 멀 때만 보인다.</summary>
 public class LandmarkSilhouette : MonoBehaviour
 {
-    public Vector2Int cellId;
+    public Bounds bounds;
+    public float showDistance = 200f;
 
-    static readonly Dictionary<Vector2Int, List<LandmarkSilhouette>> ByCell =
-        new Dictionary<Vector2Int, List<LandmarkSilhouette>>();
+    Renderer[] _renderers;
+    Transform _player;
+    bool _visible = true;
 
-    void OnEnable()
+    public static bool ShouldShow(Bounds b, Vector3 player, float distance)
+        => CellRules.HorizontalDistance(b, player) > distance;
+
+    void Start() => _renderers = GetComponentsInChildren<Renderer>(true);
+
+    void Update()
     {
-        if (!ByCell.TryGetValue(cellId, out var list))
-            ByCell[cellId] = list = new List<LandmarkSilhouette>();
-        list.Add(this);
-    }
-
-    void OnDisable()
-    {
-        if (ByCell.TryGetValue(cellId, out var list))
-            list.Remove(this);
-    }
-
-    /// <summary>해당 칸의 실루엣들을 표시/숨김. 진짜 칸이 로드되면 false(숨김)로 호출된다.</summary>
-    public static void SetVisible(Vector2Int cellId, bool visible)
-    {
-        if (!ByCell.TryGetValue(cellId, out var list)) return;
-        foreach (var s in list)
-            if (s != null) s.gameObject.SetActive(visible);
+        if (_player == null)
+        {
+            var go = GameObject.FindGameObjectWithTag("Player");
+            if (go == null) return;
+            _player = go.transform;
+        }
+        bool show = ShouldShow(bounds, _player.position, showDistance);
+        if (show == _visible) return;
+        _visible = show;
+        foreach (var r in _renderers) r.enabled = show;
     }
 }

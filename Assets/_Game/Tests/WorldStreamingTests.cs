@@ -28,6 +28,13 @@ public class WorldStreamingTests
         Assert.AreEqual(new Vector2Int(0, -2), c.WorldToCell(new Vector3(0f, 0, -100.1f)));
     }
 
+    [Test] public void SilhouetteShowsOnlyBeyondDistance()
+    {
+        var b = new Bounds(Vector3.zero, new Vector3(20, 40, 20));
+        Assert.IsFalse(LandmarkSilhouette.ShouldShow(b, new Vector3(200, 0, 0), 200f));
+        Assert.IsTrue(LandmarkSilhouette.ShouldShow(b, new Vector3(220, 0, 0), 200f));
+    }
+
     class FakeLoader : ICellLoader
     {
         public readonly List<string> Loads = new List<string>(), Unloads = new List<string>();
