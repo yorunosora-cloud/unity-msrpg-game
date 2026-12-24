@@ -141,7 +141,8 @@ def export_and_render(model_name, fbx, shots, views, lens=55, ground='#7FA65A', 
         glare.inputs['Type'].default_value = 'Bloom'; glare.inputs['Threshold'].default_value = 0.6
         glare.inputs['Strength'].default_value = 0.8; glare.inputs['Size'].default_value = 0.5
         tree.links.new(layers.outputs['Image'], glare.inputs['Image']); tree.links.new(glare.outputs['Image'], out.inputs['Image'])
-    for name, pos, look in views:
+    for name, pos, look, *wide in views:           # 4번째 값을 주면 그 화면만 다른 렌즈
+        cam.data.lens = wide[0] if wide else lens
         cam.location = pos
         cam.rotation_euler = (Vector(look) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
         sc.render.filepath = os.path.join(shots, name + '.png')

@@ -1,5 +1,5 @@
 """만유인력의 왕궁: 2단 기단 위의 조지 왕조풍 궁전.
-중심 = 거대한 사과나무를 품은 유리 돔, 뒤 = 반사망원경 천문 탑, 앞 = 타원 궤도 정원(초점에 황금 태양),
+앞 = 현관 홀이 있는 대저택, 그 뒤 = 사과나무 뿌리를 중심으로 한 반구 유리 돔 정원, 뒤 = 반사망원경 천문 탑, 앞 = 타원 궤도 정원(초점에 황금 태양),
 서쪽 = 빗면 회랑(갈릴레이, 교각 간격 1·3·5·7), 동쪽 = 몸통이 용수철인 탑(훅).
 실행: blender -b -P gravity_palace.py -- <fbx> <미리보기 폴더>"""
 import bpy, math, os, sys
@@ -123,75 +123,91 @@ def pavilion_tower(x, y, r, h):
     cupola(x, y, h + 8.4, r - 0.9, COPPER, 12, 0.2)
 
 H0 = 8.0                                            # 기단 높이
-CY, RR = 16.0, 28.0                                 # 원형 유리 홀의 중심과 반지름
+CY, RR = 52.0, 40.0                                 # 반구 유리 돔의 중심(=나무 뿌리)과 반지름
+from mathutils import Matrix
+def transform(before, m):
+    for o in set(bpy.context.scene.objects) - before: o.matrix_basis = m @ o.matrix_basis
 
-# ═════ 양 날개(4층) + 모서리 탑 ═════
+# ═════ 대저택: 앞 날개 + 돔 정원을 감싸는 옆 날개 + 모서리 탑 ═════
 before = mark()
 for sx in (-1, 1):
-    wing(sx*43, 6, 34, 20, 4, 7)
-    wing(sx*65, 3, 11, 27, 4, 2)                    # 끝 돌출부
-    for i in range(6):
-        x = sx*(29 + 6*i)
-        pinnacle(x, -4.4, 27.3, 0.9); pinnacle(x, 16.4, 27.3, 0.9)
-    for a, b in ((-1, -1), (1, -1), (-1, 1), (1, 1)): pinnacle(sx*65 + a*5.9, 3 + b*13.9, 27.3, 1.2)
-    tube('gold_line', [(sx*26, -5.0, 26.4), (sx*60, -5.0, 26.4)], 0.25, GOLD, 5)
-    pavilion_tower(sx*76, 3, 8.0, 34.0)
+    wing(sx*43, 1, 42, 22, 3, 8)
+    for i in range(7):
+        x = sx*(25 + 6*i); pinnacle(x, -10.4, 21.3, 0.9)
+    tube('gold_line', [(sx*23, -10.9, 20.4), (sx*63, -10.9, 20.4)], 0.25, GOLD, 5)
+    pavilion_tower(sx*73, 2, 9.0, 30.0)
+    b = mark()
+    wing(0, 0, 66, 18, 3, 10)                       # 뒤로 뻗는 날개(만든 뒤 90° 돌린다)
+    for i in range(10): pinnacle(-29 + 6.4*i, -sx*0 - 8.4, 21.3, 0.9)
+    transform(b, Matrix.Translation((sx*57, 45, 0)) @ Matrix.Rotation(sx*math.pi/2, 4, 'Z'))
+    pavilion_tower(sx*62, 84, 8.0, 26.0)
 lift(before, H0)
 
-def door(c, w, h):
-    x, y, z = c
-    pts = [(x - w/2, y, z), (x + w/2, y, z)] + [(x + w/2*math.cos(math.pi*i/14), y, z + h - w/2 + w/2*math.sin(math.pi*i/14)) for i in range(15)]
-    obj('door', pts, [tuple(range(len(pts)))], DOOR)
-    tube('frame', [(x - w/2, y - 0.1, z)] + [(x - w/2*math.cos(math.pi*i/14), y - 0.1, z + h - w/2 + w/2*math.sin(math.pi*i/14)) for i in range(15)] + [(x + w/2, y - 0.1, z)], 0.35, STONE, 8)
-    tube('seam', [(x, y - 0.1, z), (x, y - 0.1, z + h)], 0.08, BRASS, 4)
-
-# ═════ 원형 홀: 유리 아치 벽 + 거대한 유리 돔 ═════
+# ═════ 반구 유리 돔: 뿌리를 중심으로 바닥에서 바로 솟는다 ═════
 before = mark()
-ZD = 32.0                                           # 돔이 시작하는 높이(기단 기준)
-lathe('r_floor', (0, CY, 0), [(RR + 1.0, 0), (RR + 1.0, 1.6), (RR, 2.0)], SHADE, 64, False)
-lathe('r_lawn', (0, CY, 2.0), [(RR - 2.0, 0), (RR - 2.0, 0.3)], LAWN, 48, False)
-NB = 24
-GATE_COLS, GATE_BAYS = (17, 18), (16, 17, 18)
-for i in range(NB):
-    a = 2*math.pi*(i + 0.5)/NB
-    x, y = RR*math.cos(a), CY + RR*math.sin(a)
-    if i not in GATE_COLS: column(x*1.035, CY + (y - CY)*1.035, 2.0, 27.0, 1.05)
-    if i not in GATE_COLS: rbox('pier', (x, y, 15.5), a, (1.4, 1.8, 27.0), STONE, 0.1)
-    if i in GATE_BAYS: continue
-    b = a + math.pi/NB                              # 기둥 사이 유리 아치
-    half = RR*math.sin(math.pi/NB) - 0.9
-    u = Vector((-math.sin(b), math.cos(b), 0)); c = Vector((RR*math.cos(b)*math.cos(math.pi/NB)*1.004, CY + RR*math.sin(b)*math.cos(math.pi/NB)*1.004, 0))
-    arc = [(-half, 2.0)] + [(-half*math.cos(math.pi*k/12), 25.0 + half*math.sin(math.pi*k/12)) for k in range(13)] + [(half, 2.0)]
-    pts = [tuple(c + u*du + Vector((0, 0, z))) for du, z in arc]
-    obj('rglass', pts, [tuple(range(len(pts)))], CRYSTAL)
-    tube('rframe', pts, 0.3, GOLD, 5)
-    tube('rmull', [tuple(c + Vector((0, 0, 2.0))), tuple(c + Vector((0, 0, 25.0 + half)))], 0.12, GOLD, 4)
-    for z in (9.0, 17.0, 25.0): tube('rtran', [tuple(c - u*half + Vector((0, 0, z))), tuple(c + u*half + Vector((0, 0, z)))], 0.12, GOLD, 4)
-def ring_band(z, r0, r1, h, m):
-    v = [(r*math.cos(2*math.pi*i/96), CY + r*math.sin(2*math.pi*i/96), zz) for r, zz in ((r0, z), (r1, z), (r1, z + h), (r0, z + h)) for i in range(96)]
-    obj('band', v, [(j*96 + i, j*96 + (i+1) % 96, ((j+1) % 4)*96 + (i+1) % 96, ((j+1) % 4)*96 + i) for j in range(4) for i in range(96)], m)
-ring_band(29.0, RR - 1.2, RR + 2.6, 1.6, STONE)
-ring_band(30.6, RR - 1.0, RR + 2.2, 0.6, GOLD)
-ring_band(31.2, RR - 1.2, RR + 1.4, 0.8, STONE)
-for i in range(NB):
-    a = 2*math.pi*(i + 0.5)/NB
-    pinnacle((RR + 2.0)*math.cos(a), CY + (RR + 2.0)*math.sin(a), 31.2, 0.85)
-R = RR
-lathe_pts = [(R*a, R*b*1.08) for a, b in PROFILE]
-NU = 96
-v = [(r*math.cos(2*math.pi*i/NU), CY + r*math.sin(2*math.pi*i/NU), ZD + z) for r, z in lathe_pts for i in range(NU)]
-obj('crystal_dome', v, [(j*NU + i, j*NU + (i+1) % NU, (j+1)*NU + (i+1) % NU, (j+1)*NU + i) for j in range(len(lathe_pts)-1) for i in range(NU)], CRYSTAL, True)
-for k in range(24):
-    a = 2*math.pi*(k + 0.5)/24
-    tube('grib', [((r + 0.1)*math.cos(a), CY + (r + 0.1)*math.sin(a), ZD + z) for r, z in lathe_pts], 0.36, GOLD, 6)
-for r, z in lathe_pts[1:-1]: circle(0, CY, ZD + z, r + 0.1, 0.18, GOLD, 96)
-# 꼭대기 랜턴
-top = ZD + lathe_pts[-1][1]
-circle(0, CY, top + 0.3, 3.4, 0.5, GOLD)
+def in_door(x, y, z): return y < CY and abs(x) < 9.5 and z < 17.0      # 저택에서 들어오는 입구는 비운다
+lathe('r_floor', (0, CY, 0), [(RR + 1.5, 0), (RR + 1.5, 1.6), (RR + 0.6, 2.0)], SHADE, 96, False)
+lathe('r_lawn', (0, CY, 2.0), [(RR - 2.0, 0), (RR - 2.0, 0.12)], LAWN, 64, False)
+NU, NV = 96, 20
+def hp(i, j, r=RR):
+    a = 2*math.pi*i/NU; e = math.pi/2*j/NV*0.955
+    return (r*math.cos(e)*math.cos(a), CY + r*math.cos(e)*math.sin(a), 2.0 + r*math.sin(e))
+faces = []
+for j in range(NV):
+    for i in range(NU):
+        c = hp(i + 0.5, j + 0.5)
+        if not in_door(*c): faces.append((j*(NU+1)+i, j*(NU+1)+i+1, (j+1)*(NU+1)+i+1, (j+1)*(NU+1)+i))
+obj('crystal_dome', [hp(i, j) for j in range(NV + 1) for i in range(NU + 1)], faces, CRYSTAL, True)
+def pieces(name, pts, th, m):
+    for a, b in zip(pts, pts[1:]):
+        if not in_door(*((Vector(a) + Vector(b))/2)): tube(name, [a, b], th, m, 6)
+for i in range(0, NU, 3): pieces('grib', [hp(i + 1.5, j, RR + 0.1) for j in range(NV + 1)], 0.3, GOLD)
+for j in range(4, NV + 1, 4): pieces('gring', [hp(i, j, RR + 0.1) for i in range(NU + 1)], 0.2, GOLD)
+pieces('gbase', [hp(i, 0, RR + 0.3) for i in range(NU + 1)], 0.9, STONE)
+pieces('gbase2', [(x, y, z + 1.1) for x, y, z in (hp(i, 0, RR + 0.2) for i in range(NU + 1))], 0.3, GOLD)
+top = 2.0 + RR*math.sin(math.pi/2*0.955)
+rt = RR*math.cos(math.pi/2*0.955)
+circle(0, CY, top + 0.2, rt + 0.3, 0.6, GOLD)
 for i in range(8): column(2.8*math.cos(math.pi*i/4), CY + 2.8*math.sin(math.pi*i/4), top, 5.0, 0.35, GOLD)
-cupola(0, CY, top + 5.0, 3.6, GOLD, 8, 0.15)
+cupola(0, CY, top + 5.0, 3.8, GOLD, 8, 0.15)
 
-# 거대한 사과나무
+# 돔 안의 홀: 둥근 회랑(2층 발코니), 정문에서 나무까지의 긴 길
+RG = 31.0
+for i in range(32):
+    a = 2*math.pi*(i + 0.5)/32
+    x, y = RG*math.cos(a), CY + RG*math.sin(a)
+    if y < CY and abs(x) < 11: continue
+    column(x, y, 2.0, 11.0, 0.6)
+    pinnacle(x, y, 14.6, 0.6)
+def inner_band(z, r0, r1, h, m):
+    n = 128
+    v = [(r*math.cos(2*math.pi*i/n), CY + r*math.sin(2*math.pi*i/n), zz) for r, zz in ((r0, z), (r1, z), (r1, z + h), (r0, z + h)) for i in range(n)]
+    fs_ = []
+    for j in range(4):
+        for i in range(n):
+            a = 2*math.pi*(i + 0.5)/n
+            if math.sin(a) < 0 and abs(RG*math.cos(a)) < 11: continue
+            fs_.append((j*n + i, j*n + (i+1) % n, ((j+1) % 4)*n + (i+1) % n, ((j+1) % 4)*n + i))
+    obj('gallery', v, fs_, m)
+inner_band(13.0, RG - 1.6, RG + 2.6, 1.0, STONE)
+inner_band(14.0, RG - 1.8, RG - 1.4, 0.25, GOLD)
+rbox('walk', (0, (12.0 + CY)/2, 2.2), 0, (8.0, CY - 12.0, 0.2), PATH)
+rbox('walk_red', (0, (12.0 + CY)/2, 2.33), 0, (3.6, CY - 12.0, 0.08), APPLE)
+lathe('ring_path', (0, CY, 2.1), [(19.0, 0), (19.0, 0.18)], PATH, 72, False)
+lathe('ring_lawn', (0, CY, 2.15), [(15.0, 0), (15.0, 0.22)], LAWN, 72, False)
+circle(0, CY, 2.6, 15.0, 0.45, STONE)
+for y in range(17, 33, 5):
+    for x in (-5.4, 5.4):
+        tube('lpost', [(x, y, 2.0), (x, y, 6.0)], 0.16, BRASS, 6); ball(x, y, 6.4, 0.55, GOLD, 10)
+for i in range(16):
+    a = 2*math.pi*(i + 0.5)/16
+    x, y = 24.5*math.cos(a), CY + 24.5*math.sin(a)
+    if y < CY and abs(x) < 9: continue
+    lathe('planter', (x, y, 2.0), [(1.2, 0), (1.7, 1.2)], STONE, 10)
+    ball(x, y, 4.2, 1.5, HEDGE, 10)
+
+# 사과나무 (위 좌표로 만든 뒤 0.55배)
+tree_start = mark()
 def limb(pts, r0, r1):
     for i in range(len(pts) - 1):
         r = r0 + (r1 - r0)*i/max(1, len(pts) - 2)
@@ -222,10 +238,11 @@ for n, (dx, dy, z, r) in enumerate(clumps):
 for k in range(9):                                  # 떨어지는 사과
     t = k*2.399
     ball(12*math.cos(t)*(0.5 + (k % 3)*0.3), CY + 12*math.sin(t)*(0.5 + (k % 3)*0.3), 3.1 if k < 5 else 10.0 + 3*(k - 5), 0.9, APPLE, 10)
+transform(tree_start, Matrix.Translation((0, CY, 2.0)) @ Matrix.Scale(0.55, 4) @ Matrix.Translation((0, -CY, -2.0)))
 lift(before, H0)
 
 # ═════ 뒤쪽 천문 탑 + 반사망원경 ═════
-TY = 62.0
+TY = 112.0
 lathe('obs_base', (0, TY, 0), [(19, 0), (19, 9), (17.5, 10)], STONE, 12, False)
 lathe('obs_shaft', (0, TY, 10), [(14, 0), (12.5, 52)], BRICK, 24)
 for z in (24, 40, 56): lathe('obs_band', (0, TY, z), [(14.6 - (z - 10)*0.029, 0), (14.6 - (z - 10)*0.029, 1.2)], STONE, 24, False)
@@ -290,8 +307,8 @@ def terrace(z0, z1, hx, y0, y1):
     for i in range(int((z1 - z0)/0.4)):
         h = 0.4*(i + 1)
         rbox('stair', (0, y0 - (z1 - z0)*2 + i*0.8 + 0.5, z0 + h/2), 0, (36 - 0.3*i, 1.0, h), STONE)
-terrace(0.0, 4.0, 90.0, -36.0, 50.0)
-terrace(4.0, 8.0, 85.0, -27.0, 47.0)
+terrace(0.0, 4.0, 92.0, -36.0, 134.0)
+terrace(4.0, 8.0, 87.0, -27.0, 130.0)
 
 # ═════ 앞 정원: 황금 태양을 초점으로 한 타원 궤도 + 분수 ═════
 rbox('lawn', (0, -82, 0.1), 0, (150, 76, 0.2), LAWN)
@@ -349,21 +366,48 @@ def arm(sx):
     for x, y in pts[::2]: pinnacle(x, y, 16.0, 1.1)
 arm(-1); arm(1)
 
-# ═════ 정문: 나무 줄기가 그대로 보이는 거대한 열린 아치 ═════
+# ═════ 현관 저택: 주랑 현관 → 현관 홀 → 돔 정원 ═════
 before = mark()
-GY = CY - RR*math.cos(math.pi/8) - 0.6             # 정문이 놓이는 면
-GH, GS = RR*math.sin(math.pi/8), 18.0               # 반폭, 아치가 휘기 시작하는 높이
-def arch_line(r, y): return [(-r, y, 2.0)] + [(-r*math.cos(math.pi*k/24), y, GS + r*math.sin(math.pi*k/24)) for k in range(25)] + [(r, y, 2.0)]
-tube('gate_stone', arch_line(GH, GY), 1.3, STONE, 10)
-tube('gate_gold', arch_line(GH - 1.4, GY - 0.3), 0.45, GOLD, 8)
-tube('gate_gold2', arch_line(GH + 1.4, GY - 0.3), 0.3, GOLD, 8)
+def wall(x0, x1, y, z0, z1, m=BRICK): rbox('hwall', ((x0 + x1)/2, y, (z0 + z1)/2), 0, (x1 - x0, 1.0, z1 - z0), m, 0.05)
+rbox('h_floor', (0, -1.0, 1.0), 0, (45, 27, 2.0), SHADE, 0.1)
+for ix in range(10):
+    for iy in range(6): rbox('tile', (-18.0 + 4.0*ix, -11.0 + 4.0*iy, 2.05), 0, (3.9, 3.9, 0.1), STONE if (ix + iy) % 2 else SHADE)
+GLOW = mat('HallLight', '#FFE2A8'); gb = GLOW.node_tree.nodes['Principled BSDF']
+gb.inputs['Emission Color'].default_value = srgb('#FFD99A'); gb.inputs['Emission Strength'].default_value = 6.0
+for y in (-9.0, -1.0, 7.0):
+    for x in (-7.0, 7.0):
+        ball(x, y, 15.2, 0.8, GLOW, 10); circle(x, y, 15.2, 1.3, 0.12, GOLD, 24)
+        tube('chain', [(x, y, 16.0), (x, y, 18.0)], 0.08, GOLD, 4)
+rbox('h_carpet', (0, -1.0, 2.15), 0, (3.6, 26, 0.08), APPLE)
+for y, gap, gh in ((-14.0, 4.5, 14.0), (12.0, 9.0, 17.0)):
+    for sx in (-1, 1): wall(*sorted((sx*gap, sx*22)), y, 2.0, 18.0)
+    wall(-gap, gap, y, gh, 18.0)
+for x in (-18, -12, 12, 18): sash((x, -14.55, 4.0), 0, 2.6, 4.8); sash((x, -14.55, 11.6), 0, 2.6, 4.0, True)
 for sx in (-1, 1):
-    for dx in (2.6, 5.8): column(sx*(GH + dx), GY - 1.2, 2.0, 26.0, 1.1)
-    rbox('gate_cap', (sx*(GH + 4.2), GY - 1.2, 28.8), 0, (7.0, 3.6, 1.6), STONE, 0.15)
-    rbox('gate_capg', (sx*(GH + 4.2), GY - 1.2, 29.8), 0, (7.4, 4.0, 0.4), GOLD, 0.05)
-    pinnacle(sx*(GH + 4.2), GY - 1.2, 30.0, 1.7)
-pinnacle(0, GY, GS + GH + 1.2, 1.4)
-for i in range(5): rbox('pstep', (0, GY - 5.0 + 0.6*i, 0.2*(i + 1)), 0, (34, 0.7, 0.4*(i + 1)), STONE)
+    rbox('hside', (sx*21.7, -1.0, 10.0), 0, (1.0, 26, 16.0), BRICK, 0.05)
+    for y in (-8, -2, 4): column(sx*11.0, y, 2.0, 15.0, 0.85)
+    rbox('hbeam', (sx*11.0, -1.0, 17.4), 0, (1.8, 26, 0.8), GOLD, 0.05)
+    # 활짝 열린 현관문
+    rbox('leaf', (sx*4.3, -11.6, 7.6), 0, (0.4, 4.6, 11.2), DOOR, 0.08)
+    for z in (4.5, 7.6, 10.7): rbox('leaf_band', (sx*4.06, -11.6, z), 0, (0.12, 4.2, 0.25), GOLD)
+    tube('dframe', [(sx*4.6, -14.6, 2.0), (sx*4.6, -14.6, 14.0)], 0.4, STONE, 8)
+tube('dhead', [(-4.6, -14.6, 14.0), (4.6, -14.6, 14.0)], 0.5, STONE, 8)
+tube('dhead_g', [(-4.6, -14.8, 14.6), (4.6, -14.8, 14.6)], 0.2, GOLD, 6)
+rbox('h_roof', (0, -1.0, 18.4), 0, (46, 28, 0.8), STONE, 0.15)
+for sx in (-1, 1): balustrade((sx*16, -14.6), (sx*22.6, -14.6), 18.8, 1.2)
+for x in (-22.5, 22.5):
+    for y in (-14.5, 12.5): pinnacle(x, y, 18.8, 1.3)
+# 주랑 현관과 박공
+for i in range(6): column((-15.0, -10.5, -6.0, 6.0, 10.5, 15.0)[i], -19.0, 2.0, 15.0, 0.95)
+rbox('p_floor', (0, -17.5, 1.0), 0, (34, 6.0, 2.0), SHADE, 0.1)
+rbox('entab', (0, -17.0, 17.6), 0, (34, 6.0, 1.2), STONE, 0.1)
+rbox('frieze', (0, -17.0, 18.5), 0, (33, 5.4, 0.6), GOLD)
+rbox('entab2', (0, -17.0, 19.1), 0, (36, 6.6, 0.6), STONE, 0.1)
+obj('pediment', [(-18, -20.3, 19.4), (18, -20.3, 19.4), (0, -20.3, 26.0), (-18, -13.7, 19.4), (18, -13.7, 19.4), (0, -13.7, 26.0)],
+    [(0, 1, 2), (5, 4, 3), (0, 2, 5, 3), (2, 1, 4, 5), (1, 0, 3, 4)], STONE)
+tube('ped_edge', [(-18.4, -20.6, 19.4), (0, -20.6, 26.4), (18.4, -20.6, 19.4)], 0.5, GOLD, 6)
+for x, z in ((-18, 19.6), (18, 19.6), (0, 26.4)): pinnacle(x, -20.0, z, 1.3)
+for i in range(5): rbox('pstep', (0, -23.4 + 0.6*i, 0.2*(i + 1)), 0, (32, 0.7, 0.4*(i + 1)), STONE)
 lift(before, H0)
 
 # ═════ 서쪽: 빗면 회랑(갈릴레이) — 교각 간격이 1·3·5·7 ═════
@@ -444,6 +488,8 @@ pinnacle(SX + 3.0, SY, 87.5, 1.6)
 
 args = sys.argv[sys.argv.index('--')+1:]
 export_and_render('GravityPalace', args[0], args[1], [
-    ('quarter', (270, -470, 250), (-24, -20, 26)),
-    ('front', (-25, -600, 110), (-25, 0, 38)),
-    ('ground', (30, -185, 16), (0, 10, 42))], lens=55, ground='#7E9A5A')
+    ('quarter', (270, -440, 280), (-22, 6, 20)),
+    ('front', (-25, -600, 120), (-25, 0, 34)),
+    ('ground', (30, -185, 16), (0, 10, 34)),
+    ('entrance', (0.0, -12.6, 14.5), (0, 52, 20), 19),
+    ('inside', (26.0, 24.0, 27.0), (-5, 58, 15), 20)], lens=55, ground='#7E9A5A')
