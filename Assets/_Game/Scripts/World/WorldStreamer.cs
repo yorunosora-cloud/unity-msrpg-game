@@ -13,13 +13,17 @@ public class WorldStreamer : MonoBehaviour
     Transform _player;
     bool _busy, _alwaysLoaded;
     readonly HashSet<Vector2Int> _loaded = new HashSet<Vector2Int>();
+    readonly HashSet<string> _failed = new HashSet<string>();   // 불러오기 실패: 다시 시도하지 않는다
     Vector3 _lastPos;
 
     public bool AlwaysLoaded => _alwaysLoaded;
     public int LoadedCellCount => _loaded.Count;
 
-    /// <summary>불러올 범위에 아직 없는 씬이 있으면 true.</summary>
-    public bool IsLoading => !_alwaysLoaded || Next(_lastPos, config.loadRadius) != null;
+    /// <summary>마지막 Tick 위치 기준으로 불러올 씬이 남았으면 true.</summary>
+    public bool IsLoading => !IsRangeLoaded(_lastPos);
+
+    /// <summary>pos 기준 불러올 범위가 다 있으면 true. 순간이동 직후에도 정확하다.</summary>
+    public bool IsRangeLoaded(Vector3 pos) => _alwaysLoaded && Next(pos, config.loadRadius) == null;
 
     /// <summary>발밑 3×3칸이 다 있으면 true. 아니면 조작을 멈춘다.</summary>
     public bool IsAreaReady(Vector3 pos) => _alwaysLoaded && Next(pos, 1) == null;
@@ -46,9 +50,9 @@ public class WorldStreamer : MonoBehaviour
         _lastPos = playerPos;
         if (_busy) return;
 
-        if (!_alwaysLoaded)
+        if (!_alwaysLoaded && !_failed.Contains(config.alwaysScene))
         {
-            Begin(config.alwaysScene, true, () => _alwaysLoaded = true);
+            Load(config.alwaysScene, () => _alwaysLoaded = true);
             return;
         }
 
@@ -56,7 +60,7 @@ public class WorldStreamer : MonoBehaviour
         if (next != null)
         {
             var cell = next.Value;
-            Begin(WorldGridConfig.CellSceneName(cell), true, () => _loaded.Add(cell));
+            Load(WorldGridConfig.CellSceneName(cell), () => _loaded.Add(cell));
             return;
         }
 
@@ -64,20 +68,26 @@ public class WorldStreamer : MonoBehaviour
         if (far != null)
         {
             var cell = far.Value;
-            Begin(WorldGridConfig.CellSceneName(cell), false, () => _loaded.Remove(cell));
+            _loaded.Remove(cell);   // 내리는 동안에는 준비된 칸이 아니다
+            Unload(WorldGridConfig.CellSceneName(cell));
         }
     }
 
-    void Begin(string scene, bool load, System.Action apply)
+    void Load(string scene, System.Action loaded)
     {
         _busy = true;
-        System.Action done = () => { apply(); _busy = false; };
-        bool started = load ? _loader.Load(scene, done) : _loader.Unload(scene, done);
-        if (!started)
-        {
-            Debug.LogError($"[WorldStreamer] 씬 {(load ? "불러오기" : "내리기")} 실패: {scene} (Build Settings 확인)");
-            done();   // 같은 씬을 매 프레임 다시 시도하지 않는다
-        }
+        if (_loader.Load(scene, () => { loaded(); _busy = false; })) return;
+        _failed.Add(scene);
+        _busy = false;
+        Debug.LogError($"[WorldStreamer] 씬 불러오기 실패: {scene} (Build Settings 확인)");
+    }
+
+    void Unload(string scene)
+    {
+        _busy = true;
+        if (_loader.Unload(scene, () => _busy = false)) return;
+        _busy = false;
+        Debug.LogError($"[WorldStreamer] 씬 내리기 실패: {scene}");
     }
 
     Vector2Int? Next(Vector3 pos, int radius)
@@ -87,7 +97,7 @@ public class WorldStreamer : MonoBehaviour
         float bestDist = float.MaxValue;
         foreach (var cell in config.CellsInRadius(center, radius))
         {
-            if (_loaded.Contains(cell)) continue;
+            if (_loaded.Contains(cell) || _failed.Contains(WorldGridConfig.CellSceneName(cell))) continue;
             float d = (cell - center).sqrMagnitude;
             if (d < bestDist) { bestDist = d; best = cell; }
         }
@@ -107,11 +117,11 @@ public class WorldStreamer : MonoBehaviour
         return best;
     }
 
-    static bool HasEnemy(Vector2Int cell)
+    bool HasEnemy(Vector2Int cell)
     {
-        string scene = WorldGridConfig.CellSceneName(cell);
+        // 생성된 적은 Bootstrap 씬에 있으므로 씬이 아니라 위치로 판단한다
         foreach (var e in Enemy.All)
-            if (e != null && e.gameObject.scene.name == scene) return true;
+            if (e != null && config.WorldToCell(e.transform.position) == cell) return true;
         return false;
     }
 }

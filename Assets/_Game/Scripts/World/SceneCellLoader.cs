@@ -15,6 +15,7 @@ public class SceneCellLoader : ICellLoader
 
     public bool Unload(string sceneName, Action done)
     {
+        if (!SceneManager.GetSceneByName(sceneName).isLoaded) { done(); return true; }   // 안 그러면 예외
         var op = SceneManager.UnloadSceneAsync(sceneName);
         if (op == null) return false;
         op.completed += _ => done();

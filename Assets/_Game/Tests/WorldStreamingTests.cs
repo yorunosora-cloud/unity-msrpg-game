@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 
 public class WorldStreamingTests
 {
@@ -29,8 +31,9 @@ public class WorldStreamingTests
     class FakeLoader : ICellLoader
     {
         public readonly List<string> Loads = new List<string>(), Unloads = new List<string>();
+        public string FailScene;
         Action _pending;
-        public bool Load(string s, Action done)   { Loads.Add(s); _pending = done; return true; }
+        public bool Load(string s, Action done)   { Loads.Add(s); if (s == FailScene) return false; _pending = done; return true; }
         public bool Unload(string s, Action done) { Unloads.Add(s); _pending = done; return true; }
         public void Finish() { var p = _pending; _pending = null; p?.Invoke(); }
         public bool Busy => _pending != null;
@@ -92,6 +95,60 @@ public class WorldStreamingTests
         for (int i = 0; i < 10; i++) { s.Tick(p); f.Finish(); }   // Always + 9칸
         Assert.IsTrue(s.IsAreaReady(p));
         Assert.IsTrue(s.IsLoading);
+        UnityEngine.Object.DestroyImmediate(s.gameObject);
+    }
+
+    [Test] public void FailedCellIsNotLoadedRetriedOrUnloaded()
+    {
+        var (s, f) = Make();
+        f.FailScene = "Cell_0_0";
+        LogAssert.Expect(LogType.Error, new Regex("Cell_0_0"));
+        var p = new Vector3(50, 0, 50);
+        for (int i = 0; i < 100; i++) { s.Tick(p); f.Finish(); }
+        Assert.AreEqual(1, f.Loads.FindAll(n => n == "Cell_0_0").Count);
+        Assert.AreEqual(24, s.LoadedCellCount);
+        for (int i = 0; i < 100; i++) { s.Tick(new Vector3(1050, 0, 50)); f.Finish(); }
+        CollectionAssert.DoesNotContain(f.Unloads, "Cell_0_0");
+        UnityEngine.Object.DestroyImmediate(s.gameObject);
+    }
+
+    [Test] public void FailedAlwaysSceneIsNotRetriedNorMarkedLoaded()
+    {
+        var (s, f) = Make();
+        f.FailScene = "World_Always";
+        LogAssert.Expect(LogType.Error, new Regex("World_Always"));
+        var p = new Vector3(50, 0, 50);
+        for (int i = 0; i < 100; i++) { s.Tick(p); f.Finish(); }
+        Assert.AreEqual(1, f.Loads.FindAll(n => n == "World_Always").Count);
+        Assert.IsFalse(s.AlwaysLoaded);
+        Assert.IsFalse(s.IsAreaReady(p));
+        UnityEngine.Object.DestroyImmediate(s.gameObject);
+    }
+
+    [Test] public void UnloadingCellIsNotReady()
+    {
+        var (s, f) = Make();
+        Drain(s, f, new Vector3(50, 0, 50));
+        var far = new Vector3(350, 0, 50);
+        for (int i = 0; i < 500 && f.Unloads.Count == 0; i++)
+        {
+            if (f.Busy) f.Finish();
+            s.Tick(far);
+        }
+        var name = f.Unloads[0].Split('_');          // Cell_-2_z, 내리는 중
+        Assert.AreEqual("-2", name[1]);
+        var near = new Vector3(-50, 0, Mathf.Clamp(int.Parse(name[2]), -1, 1) * 100 + 50);
+        Assert.IsFalse(s.IsAreaReady(near));
+        f.Finish();
+        UnityEngine.Object.DestroyImmediate(s.gameObject);
+    }
+
+    [Test] public void RangeCheckUsesGivenPositionNotLastTick()
+    {
+        var (s, f) = Make();
+        Drain(s, f, new Vector3(50, 0, 50));
+        Assert.IsFalse(s.IsLoading);
+        Assert.IsFalse(s.IsRangeLoaded(new Vector3(550, 0, 50)));
         UnityEngine.Object.DestroyImmediate(s.gameObject);
     }
 }
