@@ -18,6 +18,14 @@ public class WorldStreamer : MonoBehaviour
 
     public bool AlwaysLoaded => _alwaysLoaded;
     public int LoadedCellCount => _loaded.Count;
+    public float SilhouetteDistance => config.silhouetteDistance;
+    public bool IsCellLoaded(Vector2Int cell) => _loaded.Contains(cell);
+
+    /// <summary>이 경계의 진짜 건물이 메모리에 있는가. 배정 규칙은 CellSplitter와 같다.</summary>
+    public bool IsBuildingLoaded(Bounds b)
+        => CellRules.IsAlways(b.size, config.cellSize)
+            ? _alwaysLoaded
+            : IsCellLoaded(config.WorldToCell(b.center));
 
     /// <summary>마지막 Tick 위치 기준으로 불러올 씬이 남았으면 true.</summary>
     public bool IsLoading => !IsRangeLoaded(_lastPos);

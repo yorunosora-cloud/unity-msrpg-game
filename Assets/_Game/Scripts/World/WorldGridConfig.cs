@@ -23,7 +23,7 @@ public class WorldGridConfig : ScriptableObject
     [Header("먼 풍경")]
     public float fogStart = 120f;
     public float fogEnd = 200f;               // loadRadius × cellSize 이하
-    public float silhouetteDistance = 200f;
+    public float silhouetteDistance = 190f;         // 안개는 플레이어 8쯤 뒤의 카메라에서 잰다
 
     HashSet<Vector2Int> _cellLookup;
 

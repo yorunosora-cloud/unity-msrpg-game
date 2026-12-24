@@ -170,6 +170,47 @@ public class WorldStreamingTests
         Assert.IsFalse(UIManager.IsAnyPanelOpen);
     }
 
+    [Test] public void SilhouetteStaysWhileBuildingCellIsNotLoaded()
+    {
+        var (s, f) = Make();
+        var near = new Vector3(50, 0, 50);
+        var house = new Bounds(new Vector3(60, 0, 60), new Vector3(20, 30, 20));     // Cell_0_0
+        var palace = new Bounds(new Vector3(60, 0, 60), new Vector3(150, 30, 20));   // World_Always
+        Assert.IsTrue(LandmarkSilhouette.ShouldShow(house, near, 190f, s.IsBuildingLoaded(house)));
+
+        s.Tick(near); f.Finish();   // World_Always
+        Assert.IsTrue(s.IsBuildingLoaded(palace));
+        Assert.IsFalse(s.IsBuildingLoaded(house));
+
+        s.Tick(near); f.Finish();   // Cell_0_0
+        Assert.IsFalse(LandmarkSilhouette.ShouldShow(house, near, 190f, s.IsBuildingLoaded(house)));
+        UnityEngine.Object.DestroyImmediate(s.gameObject);
+    }
+
+    [UnityTest] public System.Collections.IEnumerator LoadingScreenKeepsItsLockAndLeavesOthers()
+    {
+        UIManager.Close();
+        var player = new GameObject("p") { tag = "Player" };
+        player.transform.position = new Vector3(50, 0, 50);
+        var (s, f) = Make();
+        var screen = s.gameObject.AddComponent<LoadingScreen>();
+        yield return null;
+        Assert.IsTrue(screen.Blocking);
+        Assert.IsNotNull(s.GetComponentInChildren<UnityEngine.UI.GraphicRaycaster>());
+
+        UIManager.Close();   // 뒤의 패널이 닫히며 잠금을 푼 상황
+        screen.Refresh();
+        Assert.IsTrue(UIManager.IsAnyPanelOpen);
+
+        UIManager.Close();
+        Assert.IsTrue(UIManager.TryOpen());   // 다른 패널이 먼저 잡았다
+        UnityEngine.Object.DestroyImmediate(s.gameObject);
+        Assert.IsTrue(UIManager.IsAnyPanelOpen);
+
+        UIManager.Close();
+        UnityEngine.Object.DestroyImmediate(player);
+    }
+
     [Test] public void RangeCheckUsesGivenPositionNotLastTick()
     {
         var (s, f) = Make();

@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>처음 들어올 때와 발밑 칸이 없을 때 화면을 가리고 조작을 멈춘다 (설계도 27 §3-3).</summary>
@@ -9,9 +10,11 @@ public class LoadingScreen : MonoBehaviour
     WorldStreamer _streamer;
     GameObject _overlay;
     Transform _player;
-    bool _firstDone, _blocking, _ownsLock;
+    bool _firstDone, _blocking;
+    int _lockId = -1;   // 내가 잡은 잠금 번호
 
     public bool Blocking => _blocking;
+    bool OwnsLock => UIManager.IsAnyPanelOpen && UIManager.LockId == _lockId;
 
     void Awake()
     {
@@ -21,6 +24,7 @@ public class LoadingScreen : MonoBehaviour
         var canvas = _overlay.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 100;
+        _overlay.AddComponent<GraphicRaycaster>();   // 뒤의 HUD 버튼 클릭을 막는다
 
         var bg = new GameObject("Bg").AddComponent<Image>();
         bg.transform.SetParent(_overlay.transform, false);
@@ -57,8 +61,8 @@ public class LoadingScreen : MonoBehaviour
         var pos = _player.position;
         if (!_firstDone && _streamer.IsRangeLoaded(pos)) _firstDone = true;
         Apply(!_firstDone || !_streamer.IsAreaReady(pos));
-        // 다른 패널이 잠금을 쥔 채 가려졌으면, 풀리는 대로 가져온다
-        if (_blocking && !_ownsLock) _ownsLock = UIManager.TryOpen();
+        // 가려진 동안 잠금이 비면(뒤의 패널이 닫힘 등) 다시 잡는다
+        if (_blocking) TakeLock();
     }
 
     void Apply(bool block)
@@ -73,12 +77,28 @@ public class LoadingScreen : MonoBehaviour
             var fall = _player.GetComponent<FallRecovery>();
             if (fall != null) fall.enabled = !block;
         }
-        if (block) _ownsLock = UIManager.TryOpen();
-        else if (_ownsLock) { UIManager.Close(); _ownsLock = false; }
+        if (block)
+        {
+            // 선택된 버튼이 남아 있으면 Enter·Space로 눌린다
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            TakeLock();
+        }
+        else ReleaseLock();
+    }
+
+    void TakeLock()
+    {
+        if (UIManager.TryOpen()) _lockId = UIManager.LockId;
+    }
+
+    void ReleaseLock()
+    {
+        if (OwnsLock) UIManager.Close();   // 남의 잠금은 풀지 않는다
+        _lockId = -1;
     }
 
     void OnDestroy()
     {
-        if (_ownsLock) UIManager.Close();   // 잠금은 static이라 씬을 넘어 남는다
+        ReleaseLock();   // 잠금은 static이라 씬을 넘어 남는다
     }
 }
