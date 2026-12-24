@@ -18,6 +18,7 @@ public class WorldStreamer : MonoBehaviour
 
     public bool AlwaysLoaded => _alwaysLoaded;
     public int LoadedCellCount => _loaded.Count;
+    public bool IsBusy => _busy;   // 불러오기·내리기가 진행 중
     public float SilhouetteDistance => config.silhouetteDistance;
     public bool IsCellLoaded(Vector2Int cell) => _loaded.Contains(cell);
 
