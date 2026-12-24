@@ -1,5 +1,5 @@
 """빛의 속도 기차역: 지금은 쓰지 않는 계몽주의 양식의 옛 역 (맥스웰 공국).
-정문 주랑 -> 대합실 -> 승강장 길 -> 전차대 위의 멈춘 기관차. 위는 반원 철골 지붕(유리 일부 깨짐).
+정문 주랑 -> 대합실 -> 승강장 -> 건널목 -> 전차대 위의 멈춘 기관차. 선로는 정문 벽과 나란하다(좌우). 위는 반원 철골 지붕(유리 일부 깨짐).
 서쪽 = 코일이 감긴 발전소(패러데이), 뒤 = 갈라지는 선로(맥스웰), 동쪽 = 불꽃 간격 신호탑과 수신 고리(헤르츠).
 실행: blender -b -P light_station.py -- <fbx> <미리보기 폴더>"""
 import bpy, math, os, sys, random
@@ -58,7 +58,10 @@ def arch_pts(cx, y, z0, spring, r, n=28):
     return [(cx - r, y, z0)] + [(cx - r*math.cos(math.pi*i/n), y, spring + r*math.sin(math.pi*i/n)) for i in range(n + 1)] + [(cx + r, y, z0)]
 
 # ═════ 땅과 선로 ═════
-rbox('ballast', (0, 130, 0.15), (76, 250, 0.3), GRAVEL)
+# 선로 쪽은 y축 방향으로 만든 뒤 90° 돌린다: (x, y) -> (y - 74, 44 - x). 지역 x=+32 가 정문 쪽.
+TURN = Matrix.Translation((-74, 44, 0)) @ Matrix.Rotation(-math.pi/2, 4, 'Z')
+track_start = mark()
+rbox('ballast', (0, 74, 0.15), (76, 352, 0.3), GRAVEL)
 def rail_path(pts, gauge=2.4):
     for side in (-gauge/2, gauge/2):
         shifted = []
@@ -71,8 +74,9 @@ def rail_path(pts, gauge=2.4):
         for k in range(n):
             p = a + d*((k + 0.5)/n)
             rbox('sleeper', (p.x, p.y, 0.4), (gauge + 1.4, 0.6, 0.22), WOOD, 0.0, math.atan2(d.y, d.x) - math.pi/2)
-TY, TR = 80.0, 14.0                                  # 전차대 중심과 반지름
-for x in (-18.0, 18.0): rail_path([(x, 16, 0.6), (x, 250, 0.6)])
+TY, TR = 74.0, 14.0                                  # 전차대 중심과 반지름
+for x in (-18.0, 18.0): rail_path([(x, -100, 0.6), (x, 250, 0.6)])
+rail_path([(0, -100, 0.6), (0, TY - TR, 0.6)])
 rail_path([(0, TY + TR, 0.6), (0, 250, 0.6)])
 for sx in (-1, 1):                                   # 갈라지는 선로(전환기)
     rail_path([(0, 160, 0.66)] + [(sx*30*(0.5 - 0.5*math.cos(math.pi*i/12)), 160 + 6*i, 0.66) for i in range(1, 13)] + [(sx*30, 250, 0.66)])
@@ -129,11 +133,11 @@ def carriage(x, y, tilt=0.0):
     for yy in (-5.5, -3.5, 3.5, 5.5):
         for s in (-1.6, 1.6): wheel(s, yy, 1.45, 0.75)
     transform(c, Matrix.Translation((x, y, 0.2)) @ Matrix.Rotation(tilt, 4, 'Y'))
-carriage(-18, 48); carriage(-18, 66); carriage(18, 100, 0.07); carriage(0, 132)
+carriage(-18, 46); carriage(-18, 64); carriage(18, 104, 0.07); carriage(0, 126)
 
 # ═════ 반원 철골 지붕 (선로 위의 대공간) ═════
 SR, SP = 32.0, 10.0                                  # 반지름, 아치가 휘기 시작하는 높이
-ys = [14 + 12*i for i in range(11)]                  # 14 ~ 134
+ys = [14 + 12*i for i in range(11) if 14 + 12*i != 74]   # 정문 앞(74)은 아치를 뺀다
 for y in ys:
     tube('rib_out', arch_pts(0, y, 0, SP, SR), 0.55, IRON, 8)
     tube('rib_in', arch_pts(0, y, 0, SP, SR - 2.6), 0.3, RUST, 6)
@@ -149,28 +153,31 @@ for y in ys:
 NS = 16
 for k in range(NS + 1):
     t = math.pi*k/NS
-    tube('purlin', [(-SR*math.cos(t), ys[0], SP + SR*math.sin(t)), (-SR*math.cos(t), ys[-1], SP + SR*math.sin(t))], 0.2, IRON, 5)
+    spans = [(ys[0], 62), (86, ys[-1])] if k >= NS - 1 else [(ys[0], ys[-1])]     # 정문 위를 가로지르지 않게
+    for a, b_ in spans: tube('purlin', [(-SR*math.cos(t), a, SP + SR*math.sin(t)), (-SR*math.cos(t), b_, SP + SR*math.sin(t))], 0.2, IRON, 5)
 for y0, y1 in zip(ys, ys[1:]):
     for k in range(NS):
         if random.random() < (0.35 if 4 <= k <= 11 else 0.15): continue      # 깨져 나간 유리
+        if k >= NS - 2 and y0 < 74 < y1: continue
         t0, t1 = math.pi*k/NS, math.pi*(k + 1)/NS
         p = lambda t, y: (-(SR + 0.1)*math.cos(t), y, SP + (SR + 0.1)*math.sin(t))
         obj('roofpane', [p(t0, y0), p(t1, y0), p(t1, y1), p(t0, y1)], [(0, 1, 2, 3)], PANE)
     for sx in (-1, 1):                               # 옆 벽: 낮은 벽돌 아케이드
-        rbox('side_base', (sx*SR, (y0 + y1)/2, 2.0), (1.4, 12, 4.0), BRICK, 0.1)
-        tube('side_arch', [(sx*SR, y0 + 6 - 5.2*math.cos(math.pi*i/12), 4.0 + 5.2*math.sin(math.pi*i/12)) for i in range(13)], 0.45, STONE, 6)
+        if sx > 0 and y0 < 74 < y1: continue          # 역사에서 나오는 곳
+        rbox('side_base', (sx*SR, (y0 + y1)/2, 2.0), (1.4, y1 - y0, 4.0), BRICK, 0.1)
+        tube('side_arch', [(sx*SR, (y0 + y1)/2 - 5.2*math.cos(math.pi*i/12), 4.0 + 5.2*math.sin(math.pi*i/12)) for i in range(13)], 0.45, STONE, 6)
 # 뒤쪽 끝: 부채살 창틀
-tube('end_beam', [(-SR, ys[-1], SP), (SR, ys[-1], SP)], 0.45, IRON, 6)
-for i in range(1, 12):
-    t = math.pi*i/12
-    tube('fan', [(0, ys[-1], SP), (-SR*math.cos(t), ys[-1], SP + SR*math.sin(t))], 0.22, RUST, 5)
+for end in (ys[0], ys[-1]):
+    tube('end_beam', [(-SR, end, SP), (SR, end, SP)], 0.45, IRON, 6)
+    for i in range(1, 12):
+        t = math.pi*i/12
+        tube('fan', [(0, end, SP), (-SR*math.cos(t), end, SP + SR*math.sin(t))], 0.22, RUST, 5)
 
 # 승강장 (가운데 길)
-for x, w in ((0.0, 12.0), (-26.0, 9.0), (26.0, 9.0)):
-    y1 = TY - TR - 2.0 if x == 0 else 134.0
-    rbox('platform', (x, (13 + y1)/2, 1.0), (w, y1 - 13, 2.0), SHADE, 0.15)
-    for sx in (-1, 1): rbox('edge', (x + sx*(w/2 - 0.3), (13 + y1)/2, 2.05), (0.5, y1 - 13, 0.12), BRASS)
-    for y in range(18, int(y1) - 3, 8): rbox('seam', (x, y, 2.03), (w - 1.0, 0.25, 0.05), IRON)
+for x, w, y0, y1 in ((0.0, 12.0, 14.0, TY - TR - 2.0), (0.0, 12.0, TY + TR + 2.0, 134.0), (-26.0, 9.0, 13.0, 135.0), (26.0, 9.0, 13.0, 135.0)):
+    rbox('platform', (x, (y0 + y1)/2, 1.0), (w, y1 - y0, 2.0), SHADE, 0.15)
+    for sx in (-1, 1): rbox('edge', (x + sx*(w/2 - 0.3), (y0 + y1)/2, 2.05), (0.5, y1 - y0, 0.12), BRASS)
+    for y in range(int(y0) + 5, int(y1) - 3, 8): rbox('seam', (x, y, 2.03), (w - 1.0, 0.25, 0.05), IRON)
 for y in (26, 42, 56):
     for x in (-4.6, 4.6):
         tube('lpost', [(x, y, 2), (x, y, 7.0)], 0.2, IRON, 6); ball(x, y, 7.4, 0.6, LAMP)
@@ -178,6 +185,11 @@ for y in (26, 42, 56):
     for x in (-27.5, 27.5):
         rbox('bench', (x, y, 3.0), (1.4, 5.0, 0.3), WOOD); rbox('bench_back', (x + (0.7 if x > 0 else -0.7), y, 4.0), (0.25, 5.0, 1.6), WOOD)
         for d in (-2.0, 2.0): rbox('bench_leg', (x, y + d, 2.5), (1.2, 0.25, 1.0), IRON)
+
+transform(track_start, TURN)
+# 건널목: 앞 승강장에서 선로를 건너 전차대로
+for i in range(11): rbox('crossing', (0, 22.8 + 0.62*i, 1.45), (8.0, 0.5, 0.3), WOOD)
+for x in (-4.2, 4.2): rbox('crossing_side', (x, 25.9, 1.3), (0.4, 7.0, 0.9), IRON, 0.05)
 
 # ═════ 역사(앞 건물): 정문 -> 대합실 -> 승강장 ═════
 H = 24.0                                             # 처마 높이
@@ -278,8 +290,7 @@ def lighthouse(x, y):
 for sx in (-1, 1): lighthouse(sx*78, -2.0)
 
 # ═════ 서쪽: 코일이 감긴 발전소 (패러데이) ═════
-GX, GY = -66.0, 62.0
-rbox('g_link', (-42.0, GY, 5.0), (20, 8, 10), BRICK, 0.1); rbox('g_link_roof', (-42.0, GY, 10.4), (21, 9, 0.8), BRONZE, 0.1)
+GX, GY = -58.0, 108.0
 lathe('g_base', (GX, GY, 0), [(17, 0), (17, 2), (15.5, 3), (15.5, 11), (16.5, 12)], BRICK, 16, False)
 lathe('g_cap', (GX, GY, 12), [(16.8, 0), (16.8, 1.0)], STONE, 16, False)
 for i in range(10):
@@ -309,10 +320,9 @@ def pylon(x, y, h, w):
             tube('brace', [at(a, z0), at(b_, z1)], 0.12, IRON, 4); tube('brace2', [at(b_, z0), at(a, z1)], 0.12, IRON, 4)
             tube('girt', [at(a, z1), at(b_, z1)], 0.14, IRON, 4)
     rbox('pcap', (x, y, h + 0.3), (w*0.9, w*0.9, 0.6), STONE, 0.1)
-SX, SY = 62.0, 58.0
+SX, SY = 54.0, 106.0
 rbox('s_house', (SX, SY, 5.0), (20, 18, 10), BRICK, 0.15); rbox('s_house_roof', (SX, SY, 10.4), (21.4, 19.4, 0.9), BRONZE, 0.2)
 for x in (-5.0, 0.0, 5.0): window(SX + x, SY - 9.05, 2.5, 3.0, 6.0)
-rbox('s_link', (42.0, SY, 4.0), (20, 8, 8), BRICK, 0.1)
 b = mark(); pylon(0, 0, 40.0, 7.0); transform(b, Matrix.Translation((SX, SY, 10.8)))
 top = 10.8 + 40.6
 for s in (-1, 1):                                    # 큰 구 두 개와 불꽃 간격
@@ -321,7 +331,7 @@ for s in (-1, 1):                                    # 큰 구 두 개와 불꽃
     ball(SX + s*1.3, SY, top + 3.0, 0.8, BRASS)
     tube('post', [(SX + s*2.0, SY, top), (SX + s*2.0, SY, top + 3.0)], 0.3, IRON, 6)
 tube('spark', [(SX - 0.7, SY, top + 3.0), (SX - 0.2, SY, top + 3.7), (SX + 0.15, SY, top + 2.4), (SX + 0.7, SY, top + 3.0)], 0.16, LIGHT, 4)
-RX, RY = 66.0, 118.0                                 # 멀리 떨어진 수신 고리(틈 하나)
+RX, RY = 100.0, 124.0                                 # 멀리 떨어진 수신 고리(틈 하나)
 rbox('rx_base', (RX, RY, 2.5), (12, 12, 5), STONE, 0.3)
 tube('rx_stem', [(RX, RY, 5), (RX, RY, 12)], 0.9, IRON, 8)
 tube('rx_ring', [(RX + 10*math.cos(t), RY, 22 + 10*math.sin(t)) for t in [math.radians(98 + 344*i/64) for i in range(65)]], 0.8, COPPER, 10)
@@ -333,12 +343,14 @@ for k in range(1, 4):                                # 퍼져 나가는 전파 �
         tube('wave', [(SX + r*math.cos(a0 + 1.2*i/12), SY, top + 3.0 + r*math.sin(a0 + 1.2*i/12)) for i in range(13)], 0.12, LIGHT, 4)
 
 # ═════ 선로 위의 철탑과 빛줄기 ═════
-for y in (150, 190, 230):
+track_start = mark()
+for y in (-78, -38, 150, 190, 230):
     for sx in (-1, 1): pylon(sx*36, y, 30.0, 3.6)
     tube('wire', [(-36 + 72*i/20, y, 30.0 - 3.0*math.sin(math.pi*i/20)) for i in range(21)], 0.14, IRON, 4)
 for k, x in enumerate((-18, 0, 18)):
     for dx, dz in ((-1.6, 7.0), (1.6, 9.5)):
         tube('stream', [(x + dx + 1.8*math.sin(y*0.09 + k + dx), y, dz + 1.6*math.sin(y*0.13 + k*2 + dx)) for y in range(96, 251, 3)], 0.16, LIGHT, 4)
+        tube('stream_w', [(x + dx + 1.8*math.sin(y*0.09 + k + dx), y, dz + 1.6*math.sin(y*0.13 + k*2 + dx)) for y in range(-100, 53, 3)], 0.16, LIGHT, 4)
 
 # ═════ 버려진 흔적: 이끼, 덩굴, 전자기 장미, 광자 새 ═════
 for i in range(70):
@@ -352,6 +364,7 @@ for i in range(34):
 for i in range(16): rose(random.uniform(-15, 15), random.uniform(98, 150), 0.3)
 for sx in (-1, 1):
     for y in (26, 74, 110):
+        if sx > 0 and y == 74: continue
         pts = [(sx*(SR + 0.5) - sx*SR*(1 - math.cos(t)), y + 1.5*math.sin(t*9), SP + (SR + 0.5)*math.sin(t)) for t in [0.06*i for i in range(14)]]
         tube('vine', [(sx*(SR + 0.5), y, 1.0)] + pts, 0.25, MOSS, 5)
         for p in pts[::2]: ball(*p, random.uniform(0.7, 1.3), MOSS, 7)
@@ -363,9 +376,11 @@ def bird(x, y, z, s, a):
 for i in range(22):
     bird(random.uniform(-24, 24), random.uniform(30, 140), random.uniform(20, 36), random.uniform(0.6, 1.0), random.uniform(-1, 1))
 
+transform(track_start, TURN)
+
 args = sys.argv[sys.argv.index('--')+1:]
 export_and_render('LightSpeedStation', args[0], args[1], [
-    ('quarter', (260, -270, 210), (-6, 66, 4)),
+    ('quarter', (240, -300, 210), (0, 38, 4)),
     ('ground', (38, -118, 12), (-3, 0, 25), 30),
-    ('entrance', (0.0, -12.4, 9.0), (0, 70, 11), 20),
-    ('inside', (10.0, 30.0, 15.0), (-4, 90, 12), 20)], lens=55, ground='#8A9368')
+    ('entrance', (0.0, -12.4, 9.0), (0, 44, 9), 20),
+    ('inside', (-30.0, 16.0, 15.0), (8, 48, 5), 20)], lens=55, ground='#8A9368')
