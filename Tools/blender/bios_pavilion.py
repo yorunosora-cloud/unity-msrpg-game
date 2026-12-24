@@ -5,6 +5,7 @@ from common import *
 from mathutils import Vector
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
+SCALE = 3.0 / 2.7        # 정문 높이(2.7m)를 캐릭터 2m의 1.5배인 3.0m로
 STONE = mat('Stone', '#E6E0D0'); STONE2 = mat('StoneShade', '#C4BCA8')
 RED = mat('Lacquer', '#A8362C', 0.6); WOOD = mat('DarkWood', '#5A3A28')
 JADE = mat('JadeTile', '#2F8F6E', 0.45); UNDER = mat('Eave', '#3B5E4C')
@@ -145,6 +146,7 @@ bpy.ops.object.convert(target='MESH')          # 곡선·수정자를 실제 면
 bpy.ops.object.join()
 model = bpy.context.view_layer.objects.active; model.name = 'BiosPavilion'
 sc.cursor.location = (0,0,0); bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
+model.scale = (SCALE, SCALE, SCALE); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 model.data.calc_loop_triangles()
 print('TRIANGLES', len(model.data.loop_triangles), 'SIZE', tuple(round(d,1) for d in model.dimensions))
 bpy.ops.export_scene.fbx(filepath=fbx, use_selection=True, apply_scale_options='FBX_SCALE_ALL',
@@ -162,6 +164,7 @@ sc.render.engine = 'CYCLES'; sc.cycles.samples = 24; sc.cycles.use_denoising = T
 sc.view_settings.view_transform = 'Standard'
 sc.render.resolution_x, sc.render.resolution_y = 900, 900
 for name, pos, look in (('front', (0,-30,7.5), (0,0,4.6)), ('quarter', (19,-24,11), (0,0,4.3)), ('close', (9,-13,4), (0.5,-2,3.6))):
+    pos = tuple(v*SCALE for v in pos); look = tuple(v*SCALE for v in look)
     cam.location = pos
     cam.rotation_euler = (Vector(look) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
     sc.render.filepath = os.path.join(shots, name + '.png')

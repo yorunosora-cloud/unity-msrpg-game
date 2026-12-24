@@ -103,6 +103,17 @@ prism6('court_pool', O, 26, BASE + 0.25, BASE + 0.4, WIN)
 prism6('court_isle', O, 8, BASE + 0.4, BASE + 1.2, IVORY)
 lathe('court_font', (0, 0, BASE + 1.2), [(3.4, 0), (1.2, 1.4), (0.8, 5.0), (2.6, 5.8), (0.4, 6.4), (0.3, 9.0)], GOLD, 12)
 
+# ── 남쪽 계단: 수소 예배당 양옆으로 광장(3m)에 오른다 ──
+for sx in (-28, 28):
+    edge = -(R + 14)*math.cos(math.radians(30))          # 광장 남쪽 변
+    for i in range(12):
+        h = BASE*(i + 1)/12
+        box('stair', (sx, edge - 12 + i + 0.55, h/2), (12, 1.1, h), WHITE)
+    for t in (-6.5, 6.5):
+        for i in range(3):
+            box('newel', (sx + t, edge - 12 + i*6, BASE*i/2/2 + 1.2), (1.0, 1.0, BASE*i/2 + 2.4), IVORY, 0.1)
+            box('newel_cap', (sx + t, edge - 12 + i*6, BASE*i/2*0.75 + 2.6), (1.3, 1.3, 0.3), GOLD)
+
 # ── 탄소 6자리: 육각 바로크 신전 탑 ──
 CARBON = [polar(R, 90 + 60*i) for i in range(6)]   # 0=북, 3=남(입구)
 for i, c in enumerate(CARBON):
@@ -189,6 +200,8 @@ main = [Vector((0, y0, 0))] + [Vector((11 if k % 2 == 0 else -1, y0 - 15*(k + 1)
 chain(main)
 chain([main[2], main[2] + Vector((-19, -7, 0)), main[2] + Vector((-33, 4, 0))])
 chain([main[4], main[4] + Vector((19, -5, 0))])
+for sx in (-28, 28):                                     # 진입로에서 계단으로 갈라지는 가지
+    chain([main[1], Vector((sx, -(R + 14)*math.cos(math.radians(30)) - 17, 0))])
 for p in main[1:]:
     bead(p + Vector((-13.0, 0, 0))); bead(p + Vector((13.0, 0, 0)))
 
