@@ -358,7 +358,7 @@ def melt_hall():
             kind = STYLES[(i + f*3) % 4]
             b = mark(); window(0, z, 3.4, 6.0, kind, random.choice((LUKE, LUKE, SAND, WARM, COOL)))
             transform(b, Matrix.Translation((i*5.6, END + 4.9, 0)) @ Matrix.Rotation(math.pi/2, 4, 'Z'))
-    for x, h, r in ((0, 57, 7.0), (-24, 43, 5.0), (24, 46, 5.0), (-38, 37, 4.0), (38, 36, 4.0)):
+    for x, h, r in ((0, 47, 7.0), (-24, 39, 5.0), (24, 41, 5.0), (-38, 35, 4.0), (38, 34, 4.0)):
         lathe('tower', (x, END + 12, 0), [(r, k*h/24) for k in range(25)], LUKE['wall'], 12, False)
         for k in range(1, 6): lathe('tband', (x, END + 12, h*k/6), [(r + 0.6, 0), (r + 0.6, 0.8)], LUKE['trim'], 12, False)
         lathe('troof', (x, END + 12, h), [(r + 0.8, 0), (r*0.7, r*0.9), (r*0.35, r*2.0), (0.1, r*3.4)], random.choice((SAND, COOL, WARM))['roof'], 12)
@@ -370,7 +370,7 @@ melt_hall()
 for i in range(120):                                  # 시청사 띠에서 흘러내리는 방울
     top = random.choice((12, 22, 32))
     drip(random.uniform(-38, 38), END + 3.6, top, random.uniform(2.0, min(top - 0.8, 11.0)), random.uniform(0.35, 0.9), random.choice((LUKE['trim'], LUKE['wall'])))
-for x, h, r in ((0, 57, 7.0), (-24, 43, 5.0), (24, 46, 5.0), (-38, 37, 4.0), (38, 36, 4.0)):
+for x, h, r in ((0, 47, 7.0), (-24, 39, 5.0), (24, 41, 5.0), (-38, 35, 4.0), (38, 34, 4.0)):
     for i in range(10):
         a = random.uniform(-1.6, 1.6); top = random.uniform(0.55, 1.0)*h
         drip(x + (r + 0.4)*math.sin(a), END + 12 - (r + 0.4)*math.cos(a), top, random.uniform(3.0, 10.0), random.uniform(0.4, 0.9), LUKE['trim'])
@@ -378,7 +378,7 @@ for i in range(16): puddle(random.uniform(-36, 36), random.uniform(END - 14, END
 
 def hall_field(p):
     u = max(-1.2, min(1.2, p.x/40.0))
-    t = max(0.0, min(1.0, p.z/62.0))
+    t = max(0.0, min(1.0, p.z/52.0))
     wave = math.sin(p.x*0.16 + 0.7)*0.6 + math.sin(p.x*0.31 + 2.0)*0.4
     z = p.z*max(0.25, 1.0 - (0.34 + 0.20*u*u + 0.09*wave))
     low = (1.0 - t)**2
