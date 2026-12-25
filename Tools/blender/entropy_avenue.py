@@ -107,25 +107,53 @@ def building(y0, w, kind, pal, floors, wallpal=None):
 def drip(x, y, top, length, r, m, flat=1.0):
     """top 에 매달려 length 만큼 흘러내린 자국. flat<1 이면 x 방향으로 납작해 벽에 붙는다."""
     b = mark()
-    lathe('drip', (0, 0, -length), [(0.03, 0), (r*0.8, r*0.5), (r*0.85, r*1.2), (r*0.4, r*2.2), (r*0.34, max(r*2.6, length*0.6)), (r*0.6, max(r*2.8, length*0.85)), (r*1.5, length)], m, 10)
+    lathe('drip', (0, 0, -length), [(0.03, 0), (r*0.75, r*0.15), (r*1.08, r*0.6), (r*1.0, r*1.2), (r*0.68, r*2.1), (r*0.62, max(r*2.5, length*0.6)), (r*0.85, max(r*2.8, length*0.85)), (r*1.5, length)], m, 12)
     transform(b, Matrix.Translation((x, y, top)) @ Matrix.Scale(flat, 4, (1, 0, 0)))
 def puddle(x, y, rx, ry, z, m):
     n = 20; k = [random.uniform(0.65, 1.25) for _ in range(n)]
     v = [(x + rx*k[i]*math.cos(2*math.pi*i/n), y + ry*k[i]*math.sin(2*math.pi*i/n), z) for i in range(n)]
     obj('puddle', v + [(a, b, z + 0.22) for a, b, _ in [(x + (a - x)*0.8, y + (b - y)*0.8, 0) for a, b, _ in v]],
         [(i, (i+1) % n, (i+1) % n + n, i + n) for i in range(n)] + [tuple(range(n, 2*n))], m, True)
+def icing(path, top, depth, m, back=3.0):
+    """path = [(x, y, 바깥쪽 nx, ny)]. 가장자리를 덮고 넘어 흘러내리는 두꺼운 크림."""
+    n = len(path); tongues = []; q = random.uniform(0.0, 1.5)
+    while q < n:
+        half = random.uniform(2.5, 5.5)
+        tongues.append((q + half, half, random.uniform(0.3, 1.0)*depth)); q += half*random.uniform(1.6, 2.7)
+    v = []
+    for i, (x, y, nx, ny) in enumerate(path):
+        h = 0.9 + 0.25*math.sin(i*0.45)
+        for c, half, ln in tongues:
+            a = abs(i - c)/half
+            if a < 1: h = max(h, 0.9 + ln*(1 - a*a)**0.4)       # 끝이 둥근 혀 모양
+        h = min(h, top - 1.0)
+        fat = 1.0 + 0.3*min(1.0, (h - 0.9)/max(1.0, depth))
+        for o, dz in ((-back, 0.7), (-back*0.4, 1.35), (0.6, 1.25), (1.45*fat, 0.45), (1.3, -h*0.4), (1.45*fat, -h + 0.55), (1.1*fat, -h), (0.55, -h + 0.25), (0.15, -h*0.45), (-0.3, -0.2)):
+            v.append((x + nx*o, y + ny*o, top + dz))
+    k = 10
+    f = [(i*k + j, i*k + (j+1) % k, (i+1)*k + (j+1) % k, (i+1)*k + j) for i in range(n - 1) for j in range(k)]
+    f += [tuple(range(k))[::-1], tuple(range((n-1)*k, n*k))]
+    obj('icing', v, f, m, True)
+def cream(c): return mat('Cream' + c[1:], c, 0.28)
+CREAMS = [cream(c) for c in ('#E9DCC0', '#D9AFA6', '#B9C9B4', '#C9BAD0', '#D8C39A')]
 def melting(y0, w, floors, wp, pal, t):
     """건물 정면(x=0)에서 흘러내리는 방울과 밑동의 웅덩이."""
     d = max(0.0, (t - 0.4)/0.6)
     if d <= 0: return
     H = floors*5.0 + 1.0
+    top_m = pal['roof'] if t < 0.66 else random.choice(CREAMS)
+    steps = int((w - 1.0)/0.4)
+    icing([(-0.2, y0 + 0.5 + (w - 1.0)*i/steps, -1.0, 0.0) for i in range(steps + 1)], H + 0.6, 2.0 + 9.0*d, top_m, 3.5)
+    for f in range(1, floors):
+        if random.random() < d:
+            icing([(-0.1, y0 + 0.8 + (w - 1.6)*i/steps, -1.0, 0.0) for i in range(steps + 1)], 1.0 + 5.0*f, 0.8 + 2.5*d, random.choice((pal['trim'], random.choice(CREAMS))), 0.5)
     for f in range(1, floors + 1):
-        for i in range(int(d*w*0.3)):
+        for i in range(int(d*w*0.12)):
             u = random.uniform(y0 + 0.8, y0 + w - 0.8); top = 1.0 + 5.0*f
             drip(-0.35 if f < floors else -0.7, u, top + 0.2, min(top - 0.6, random.uniform(1.5, 3.0 + 7.0*d)), random.uniform(0.3, 0.45 + 0.5*d),
                  random.choice((pal['trim'], pal['trim'], wp['wall'])), 0.4)
     for i in range(int(1 + 3*d)):
-        puddle(-1.0 - random.uniform(0, 2.5*d), random.uniform(y0 + 3, y0 + w - 3), 1.5 + 4.5*d, 2.5 + 4.0*d, 0.58 + 0.03*i, random.choice((wp['wall'], pal['trim'])))
+        puddle(-1.5 - random.uniform(0, 3.5*d), random.uniform(y0 + 3, y0 + w - 3), 2.0 + 6.5*d, 3.0 + 5.5*d, 0.58 + 0.03*i, random.choice((wp['wall'], top_m, random.choice(CREAMS))))
 
 STYLES = ('classic', 'gothic', 'renaissance', 'baroque')
 for sx in (-1, 1):
@@ -276,6 +304,10 @@ for x, h, r in ((0, 76, 7.0), (-24, 54, 5.0), (24, 58, 5.0), (-38, 44, 4.0), (38
     for i in range(10):
         a = random.uniform(-1.6, 1.6); top = random.uniform(0.55, 1.0)*h
         drip(x + (r + 0.4)*math.sin(a), END + 12 - (r + 0.4)*math.cos(a), top, random.uniform(3.0, 10.0), random.uniform(0.4, 0.9), LUKE['trim'])
+icing([(-38.0 + 76.0*i/220, END + 5.0, 0.0, -1.0) for i in range(221)], 32.6, 11.0, CREAMS[0], 4.0)
+for x, h, r in ((0, 76, 7.0), (-24, 54, 5.0), (24, 58, 5.0), (-38, 44, 4.0), (38, 42, 4.0)):
+    ring = [(x + r*math.cos(a), END + 12 + r*math.sin(a), math.cos(a), math.sin(a)) for a in [2*math.pi*i/90 for i in range(91)]]
+    icing(ring, h + 0.2, h*0.22, random.choice(CREAMS), r*0.35)
 for i in range(16): puddle(random.uniform(-36, 36), random.uniform(END - 14, END + 2), random.uniform(3, 9), random.uniform(3, 8), 0.3 + 0.012*i, random.choice((LUKE['wall'], LUKE['trim'])))
 
 # ═════ 한 번에: 나누고 → 녹이고 → 휜다 ═════
@@ -292,13 +324,15 @@ def melt(p):
     x, y, z = p.x, p.y, p.z
     u = y + 0.12*x
     high = min(1.0, max(0.0, (p.z - 22.0)/12.0))                  # 높은 곳(탑 지붕)은 고르게 내려앉는다
-    z = 0.9 + (p.z - 0.9)*(1.0 - d*(0.12 + 0.30*(lobes(u)*(1.0 - high) + 0.3*high)))       # 군데군데 길게 처짐
+    z = 0.9 + (p.z - 0.9)*(1.0 - d*(0.22 + 0.34*(lobes(u)*(1.0 - high) + 0.3*high)))       # 군데군데 길게 처짐
     if p.z > 30:                                                 # 높은 탑: 녹은 초처럼 윗부분이 주저앉으며 기운다
         k = d*((p.z - 30.0)/46.0)**2
         z -= 7.0*k
         x += 8.0*k*math.sin(p.x*0.11 + 1.0)
+    if 17.0 < abs(p.x) < 50.0 and p.y < L:                       # 윗부분이 길 쪽으로 스르르 밀려 내려온다
+        x -= math.copysign(3.2*d*min(1.0, (p.z/24.0))**2*(0.5 + 0.5*lobes(u*0.6 + 4.0)), p.x)
     if abs(p.x) > 23:                                            # 밑동은 촛농처럼 길 쪽으로 퍼진다
-        x -= math.copysign(3.2*d*math.exp(-(p.z - 0.9)/3.0)*(0.55 + 0.45*lobes(u)), p.x)
+        x -= math.copysign(4.5*d*math.exp(-(p.z - 0.9)/4.0)*(0.55 + 0.45*lobes(u)), p.x)
     return Vector((x, y, max(0.3, z)))
 
 for o in bpy.context.scene.objects: o.select_set(True)
