@@ -104,9 +104,11 @@ def building(y0, w, kind, pal, floors, wallpal=None):
         for u in (y0 + 1.0, y0 + w - 1.0): lathe('bcol', (-0.6, u, 2.0), [(0.7, 0), (0.45, 1.0), (0.65, H*0.45), (0.4, H - 2.0), (0.8, H - 1.4)], pal['trim'], 10)
     chimney(12.0, y0 + w*0.28, z + 2.5); chimney(14.0, y0 + w*0.74, z + 2.5)
 
-def drip(x, y, top, length, r, m):
-    """top 에 매달려 length 만큼 늘어진 방울."""
-    lathe('drip', (x, y, top - length), [(0.03, 0), (r, r*0.7), (r*0.95, r*1.4), (r*0.45, r*2.4), (r*0.28, max(r*2.6, length*0.7)), (r*0.8, length)], m, 8)
+def drip(x, y, top, length, r, m, flat=1.0):
+    """top 에 매달려 length 만큼 흘러내린 자국. flat<1 이면 x 방향으로 납작해 벽에 붙는다."""
+    b = mark()
+    lathe('drip', (0, 0, -length), [(0.03, 0), (r*0.8, r*0.5), (r*0.85, r*1.2), (r*0.4, r*2.2), (r*0.34, max(r*2.6, length*0.6)), (r*0.6, max(r*2.8, length*0.85)), (r*1.5, length)], m, 10)
+    transform(b, Matrix.Translation((x, y, top)) @ Matrix.Scale(flat, 4, (1, 0, 0)))
 def puddle(x, y, rx, ry, z, m):
     n = 20; k = [random.uniform(0.65, 1.25) for _ in range(n)]
     v = [(x + rx*k[i]*math.cos(2*math.pi*i/n), y + ry*k[i]*math.sin(2*math.pi*i/n), z) for i in range(n)]
@@ -120,8 +122,8 @@ def melting(y0, w, floors, wp, pal, t):
     for f in range(1, floors + 1):
         for i in range(int(d*w*0.3)):
             u = random.uniform(y0 + 0.8, y0 + w - 0.8); top = 1.0 + 5.0*f
-            drip(-0.45 if f < floors else -0.75, u, top, min(top - 0.6, random.uniform(1.0, 2.0 + 5.0*d)), random.uniform(0.25, 0.3 + 0.35*d),
-                 random.choice((pal['trim'], pal['trim'], wp['wall'])))
+            drip(-0.35 if f < floors else -0.7, u, top + 0.2, min(top - 0.6, random.uniform(1.5, 3.0 + 7.0*d)), random.uniform(0.3, 0.45 + 0.5*d),
+                 random.choice((pal['trim'], pal['trim'], wp['wall'])), 0.4)
     for i in range(int(1 + 3*d)):
         puddle(-1.0 - random.uniform(0, 2.5*d), random.uniform(y0 + 3, y0 + w - 3), 1.5 + 4.5*d, 2.5 + 4.0*d, 0.58 + 0.03*i, random.choice((wp['wall'], pal['trim'])))
 
@@ -135,12 +137,12 @@ for sx in (-1, 1):
         elif t < 0.66:
             kind = 'classic' if random.random() < 0.4 else random.choice(STYLES)
             pal = random.choice((WARM, COOL, SAND)); wp = random.choice((None, WARM, COOL, SAND))
-            w, floors, setback = random.uniform(17, 23), random.choice((3, 4, 4, 5)), random.uniform(-1.0, 2.5)
+            w, floors, setback = random.uniform(17, 23), random.choice((3, 4, 4, 5)), random.uniform(0.0, 1.5)
         else:
             kind = random.choice(STYLES); pal = LUKE if random.random() < 0.7 else random.choice((SAND, WARM, COOL))
-            wp = LUKE; w, floors, setback = random.uniform(15, 25), random.choice((3, 4, 5, 6)), random.uniform(-2.0, 4.0)
+            wp = LUKE; w, floors, setback = random.uniform(17, 23), random.choice((3, 4, 5)), random.uniform(0.0, 2.0)
         b = mark(); building(y, w, kind, pal, floors, wp); melting(y, w, floors, wp or pal, pal, t)
-        yaw = random.uniform(-0.09, 0.09)*max(0.0, t - 0.4)*2
+        yaw = random.uniform(-0.03, 0.03)*max(0.0, t - 0.4)*2
         m = Matrix.Translation((26.0 + setback, y + w/2, 0)) @ Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Translation((0, -(y + w/2), 0))
         if sx < 0: m = Matrix.Translation((-26.0 - setback, y + w/2, 0)) @ Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Scale(-1, 4, (1, 0, 0)) @ Matrix.Translation((0, -(y + w/2), 0))
         transform(b, m)
@@ -280,14 +282,23 @@ for i in range(16): puddle(random.uniform(-36, 36), random.uniform(END - 14, END
 def bend(p):
     a = p.y/RING; r = RING - p.x
     return Vector((RING - r*math.cos(a), r*math.sin(a), p.z))
+def lobes(u):
+    """0~1. 거리 방향으로 군데군데 길게 처지는 촛농 모양."""
+    return (0.5 + 0.5*math.sin(u*0.42 + 1.3*math.sin(u*0.13)))**3      # 넓고 둥근 촛농
 def melt(p):
-    d = min(1.0, max(0.0, (p.y/L - 0.28)/0.72))**1.7
+    """아래로만 흘러내린다: 높이는 순서를 지키며 눌리고, 좌우로 흔들지 않아 선이 엉키지 않는다."""
+    d = min(1.0, max(0.0, (p.y/L - 0.28)/0.72))**1.4
     if d <= 0 or p.z < 0.9: return p
-    k = d*min(1.0, (p.z - 0.9)/8.0)
-    x = p.x + k*(2.6*math.sin(p.z*0.27 + p.y*0.17) + 1.1*math.sin(p.z*0.8 + p.y*0.55))
-    y = p.y + k*2.2*math.sin(p.z*0.33 + p.x*0.21)
-    z = p.z*(1.0 - 0.2*d*(0.5 + 0.5*math.sin(p.x*0.3 + p.y*0.23))) + k*1.6*math.sin(p.x*0.5 + p.y*0.41)
-    if abs(p.x) > 23: x -= math.copysign(2.6*d*math.exp(-(p.z - 0.9)/3.5)*(0.6 + 0.4*math.sin(p.y*0.7)), p.x)   # 밑동이 흘러나온다
+    x, y, z = p.x, p.y, p.z
+    u = y + 0.12*x
+    high = min(1.0, max(0.0, (p.z - 22.0)/12.0))                  # 높은 곳(탑 지붕)은 고르게 내려앉는다
+    z = 0.9 + (p.z - 0.9)*(1.0 - d*(0.12 + 0.30*(lobes(u)*(1.0 - high) + 0.3*high)))       # 군데군데 길게 처짐
+    if p.z > 30:                                                 # 높은 탑: 녹은 초처럼 윗부분이 주저앉으며 기운다
+        k = d*((p.z - 30.0)/46.0)**2
+        z -= 7.0*k
+        x += 8.0*k*math.sin(p.x*0.11 + 1.0)
+    if abs(p.x) > 23:                                            # 밑동은 촛농처럼 길 쪽으로 퍼진다
+        x -= math.copysign(3.2*d*math.exp(-(p.z - 0.9)/3.0)*(0.55 + 0.45*lobes(u)), p.x)
     return Vector((x, y, max(0.3, z)))
 
 for o in bpy.context.scene.objects: o.select_set(True)
@@ -296,11 +307,13 @@ bpy.ops.object.convert(target='MESH'); bpy.ops.object.join()
 street = bpy.context.view_layer.objects.active
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 bm = bmesh.new(); bm.from_mesh(street.data)
-for limit in (24.0, 12.0, 6.0, 3.2):
+for limit in (24.0, 12.0, 6.0, 3.0, 2.2):
     edges = [e for e in bm.edges if e.calc_length() > limit]
     bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True)
 for v in bm.verts: v.co = bend(melt(v.co.copy()))
 bm.to_mesh(street.data); bm.free(); street.data.update()
+for f in street.data.polygons: f.use_smooth = True
+street.data.set_sharp_from_angle(angle=math.radians(50))     # 녹은 면은 매끈하게, 모서리는 또렷하게
 
 def at(x, y, z): return tuple(bend(Vector((x, y, z))))
 args = sys.argv[sys.argv.index('--')+1:]
