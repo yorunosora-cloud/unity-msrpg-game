@@ -3,6 +3,7 @@
 다 지은 뒤 한 번에: 긴 모서리를 잘게 나누고, 안쪽일수록 녹인 다음, 거리를 원호로 휜다.
 실행: blender -b -P entropy_avenue.py -- <fbx> <미리보기 폴더>"""
 import bpy, bmesh, math, os, sys, random
+from mathutils.bvhtree import BVHTree
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from mathutils import Vector, Matrix
@@ -46,9 +47,9 @@ def window(u, z, w, h, kind, pal):
     elif kind == 'gothic': pts = [(-r, 0), (r, 0), (r, h*0.65), (r*0.6, h*0.88), (0, h*1.1), (-r*0.6, h*0.88), (-r, h*0.65)]
     elif kind == 'renaissance': pts = [(-r, 0), (r, 0)] + [(r*math.cos(math.pi*i/8), h - r + r*math.sin(math.pi*i/8)) for i in range(9)]
     else: pts = [(r*math.cos(2*math.pi*i/14), h/2 + h*0.5*math.sin(2*math.pi*i/14)) for i in range(14)]
-    obj('pane', [(-0.08, u + a, z + b) for a, b in pts], [tuple(range(len(pts)))], pal['pane'])
-    tube('frame', [(-0.18, u + a, z + b) for a, b in pts + pts[:1]], 0.17, pal['trim'], 4)
-    tube('mull', [(-0.14, u, z), (-0.14, u, z + h)], 0.07, pal['trim'], 4)
+    obj('pane', [(-0.3, u + a, z + b) for a, b in pts], [tuple(range(len(pts)))], pal['pane'])
+    tube('frame', [(-0.38, u + a, z + b) for a, b in pts + pts[:1]], 0.17, pal['trim'], 4)
+    tube('mull', [(-0.34, u, z), (-0.34, u, z + h)], 0.07, pal['trim'], 4)
     rbox('sill', (-0.3, u, z - 0.18), (0.6, w + 0.7, 0.25), pal['trim'])
     if kind == 'classic': tube('ped', [(-0.3, u - r - 0.35, z + h + 0.35), (-0.3, u, z + h + 1.0), (-0.3, u + r + 0.35, z + h + 0.35), (-0.3, u - r - 0.35, z + h + 0.35)], 0.13, pal['trim'], 4)
     if kind == 'baroque':
@@ -73,20 +74,20 @@ def building(y0, w, kind, pal, floors, wallpal=None):
             u = y0 + w*(i + 0.5)/n
             if f == 0 and i == door_i:
                 pts = [(-1.7, 0), (1.7, 0)] + [(1.7*math.cos(math.pi*k/8), 3.4 + 1.7*math.sin(math.pi*k/8)) for k in range(9)]
-                obj('door', [(-0.12, u + a, b) for a, b in pts], [tuple(range(len(pts)))], DOOR)
+                obj('door', [(-0.3, u + a, b) for a, b in pts], [tuple(range(len(pts)))], DOOR)
                 tube('door_frame', [(-0.25, u + a, b) for a, b in pts[1:] + pts[:1]], 0.3, pal['trim'], 5)
                 continue
             window(u, 2.2 + 5.0*f, 2.3, 3.0, kind, pal)
     z = H + 0.45
     y1, y2 = y0 + 0.4, y0 + w - 0.4
     if kind == 'gothic':
-        obj('roof', [(0, y1, z), (18, y1, z), (18, y2, z), (0, y2, z), (9, y1, z + 11), (9, y2, z + 11)], [(0, 3, 5, 4), (1, 4, 5, 2), (0, 4, 1), (3, 2, 5)], pal['roof'])
+        obj('roof', [(0, y1, z), (18, y1, z), (18, y2, z), (0, y2, z), (9, y1, z + 11), (9, y2, z + 11)], [(0, 3, 5, 4), (1, 4, 5, 2), (0, 4, 1), (3, 2, 5), (0, 1, 2, 3)], pal['roof'])
         for i in range(n + 1):
             u = y1 + (y2 - y1)*i/n
             lathe('spire', (0.3, u, z - 1.0), [(0.55, 0), (0.55, 2.4), (0.75, 2.6), (0.05, 6.4)], pal['trim'], 6, False)
     else:
         obj('roof', [(0, y1, z), (18, y1, z), (18, y2, z), (0, y2, z), (3, y1 + 2.5, z + 4.5), (15, y1 + 2.5, z + 4.5), (15, y2 - 2.5, z + 4.5), (3, y2 - 2.5, z + 4.5)],
-            [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], pal['roof'])
+            [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7), (3, 2, 1, 0)], pal['roof'])
     if kind == 'classic':
         for i in range(n + 1):
             u = y0 + 0.8 + (w - 1.6)*i/n
@@ -107,53 +108,114 @@ def building(y0, w, kind, pal, floors, wallpal=None):
 def drip(x, y, top, length, r, m, flat=1.0):
     """top 에 매달려 length 만큼 흘러내린 자국. flat<1 이면 x 방향으로 납작해 벽에 붙는다."""
     b = mark()
-    lathe('drip', (0, 0, -length), [(0.03, 0), (r*0.75, r*0.15), (r*1.08, r*0.6), (r*1.0, r*1.2), (r*0.68, r*2.1), (r*0.62, max(r*2.5, length*0.6)), (r*0.85, max(r*2.8, length*0.85)), (r*1.5, length)], m, 12)
+    lathe('drip', (0, 0, -length), [(0.03, 0), (r*0.8, r*0.5), (r*0.85, r*1.2), (r*0.4, r*2.2), (r*0.34, max(r*2.6, length*0.6)), (r*0.6, max(r*2.8, length*0.85)), (r*1.5, length)], m, 10)
     transform(b, Matrix.Translation((x, y, top)) @ Matrix.Scale(flat, 4, (1, 0, 0)))
 def puddle(x, y, rx, ry, z, m):
     n = 20; k = [random.uniform(0.65, 1.25) for _ in range(n)]
     v = [(x + rx*k[i]*math.cos(2*math.pi*i/n), y + ry*k[i]*math.sin(2*math.pi*i/n), z) for i in range(n)]
     obj('puddle', v + [(a, b, z + 0.22) for a, b, _ in [(x + (a - x)*0.8, y + (b - y)*0.8, 0) for a, b, _ in v]],
         [(i, (i+1) % n, (i+1) % n + n, i + n) for i in range(n)] + [tuple(range(n, 2*n))], m, True)
-def icing(path, top, depth, m, back=3.0):
-    """path = [(x, y, 바깥쪽 nx, ny)]. 가장자리를 덮고 넘어 흘러내리는 두꺼운 크림."""
-    n = len(path); tongues = []; q = random.uniform(0.0, 1.5)
-    while q < n:
-        half = random.uniform(2.5, 5.5)
-        tongues.append((q + half, half, random.uniform(0.3, 1.0)*depth)); q += half*random.uniform(1.6, 2.7)
-    v = []
-    for i, (x, y, nx, ny) in enumerate(path):
-        h = 0.9 + 0.25*math.sin(i*0.45)
-        for c, half, ln in tongues:
-            a = abs(i - c)/half
-            if a < 1: h = max(h, 0.9 + ln*(1 - a*a)**0.4)       # 끝이 둥근 혀 모양
-        h = min(h, top - 1.0)
-        fat = 1.0 + 0.3*min(1.0, (h - 0.9)/max(1.0, depth))
-        for o, dz in ((-back, 0.7), (-back*0.4, 1.35), (0.6, 1.25), (1.45*fat, 0.45), (1.3, -h*0.4), (1.45*fat, -h + 0.55), (1.1*fat, -h), (0.55, -h + 0.25), (0.15, -h*0.45), (-0.3, -0.2)):
-            v.append((x + nx*o, y + ny*o, top + dz))
-    k = 10
-    f = [(i*k + j, i*k + (j+1) % k, (i+1)*k + (j+1) % k, (i+1)*k + j) for i in range(n - 1) for j in range(k)]
-    f += [tuple(range(k))[::-1], tuple(range((n-1)*k, n*k))]
-    obj('icing', v, f, m, True)
-def cream(c): return mat('Cream' + c[1:], c, 0.28)
-CREAMS = [cream(c) for c in ('#E9DCC0', '#D9AFA6', '#B9C9B4', '#C9BAD0', '#D8C39A')]
 def melting(y0, w, floors, wp, pal, t):
     """건물 정면(x=0)에서 흘러내리는 방울과 밑동의 웅덩이."""
     d = max(0.0, (t - 0.4)/0.6)
     if d <= 0: return
     H = floors*5.0 + 1.0
-    top_m = pal['roof'] if t < 0.66 else random.choice(CREAMS)
-    steps = int((w - 1.0)/0.4)
-    icing([(-0.2, y0 + 0.5 + (w - 1.0)*i/steps, -1.0, 0.0) for i in range(steps + 1)], H + 0.6, 2.0 + 9.0*d, top_m, 3.5)
-    for f in range(1, floors):
-        if random.random() < d:
-            icing([(-0.1, y0 + 0.8 + (w - 1.6)*i/steps, -1.0, 0.0) for i in range(steps + 1)], 1.0 + 5.0*f, 0.8 + 2.5*d, random.choice((pal['trim'], random.choice(CREAMS))), 0.5)
     for f in range(1, floors + 1):
-        for i in range(int(d*w*0.12)):
+        for i in range(int(d*w*0.3)):
             u = random.uniform(y0 + 0.8, y0 + w - 0.8); top = 1.0 + 5.0*f
             drip(-0.35 if f < floors else -0.7, u, top + 0.2, min(top - 0.6, random.uniform(1.5, 3.0 + 7.0*d)), random.uniform(0.3, 0.45 + 0.5*d),
                  random.choice((pal['trim'], pal['trim'], wp['wall'])), 0.4)
     for i in range(int(1 + 3*d)):
-        puddle(-1.5 - random.uniform(0, 3.5*d), random.uniform(y0 + 3, y0 + w - 3), 2.0 + 6.5*d, 3.0 + 5.5*d, 0.58 + 0.03*i, random.choice((wp['wall'], top_m, random.choice(CREAMS))))
+        puddle(-1.0 - random.uniform(0, 2.5*d), random.uniform(y0 + 3, y0 + w - 3), 1.5 + 4.5*d, 2.5 + 4.0*d, 0.58 + 0.03*i, random.choice((wp['wall'], pal['trim'])))
+
+def smooth01(a, b, x):
+    t = min(1.0, max(0.0, (x - a)/(b - a)))
+    return t*t*(3 - 2*t)
+def mound(x, y, rx, ry, h, m):
+    b = mark()
+    lathe('mound', (0, 0, 0), [(1.0, 0), (0.97, 0.3), (0.86, 0.65), (0.64, 0.9), (0.34, 1.0), (0.02, 1.03)], m, 24)
+    transform(b, Matrix.Translation((x, y, 0.4)) @ Matrix.Diagonal((rx, ry, h, 1.0)))
+MELTED = []                                          # 이미 잘게 나뉜 녹은 덩어리
+def joined(objs):
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objs: o.select_set(True)
+    bpy.context.view_layer.objects.active = next(o for o in objs if o.type == 'MESH')
+    bpy.ops.object.convert(target='MESH'); bpy.ops.object.join()
+    one = bpy.context.view_layer.objects.active
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    return one
+def soften(before, field, m, axis=0, plane=0.0):
+    """벽·지붕·장식은 하나의 덩어리로 다시 만들어 뭉개고, 창과 문은 그 표면에 달라붙어 흘러내리게 한 뒤, 통째로 녹인다.
+    axis/plane = 정면이 바라보는 축과 원래 정면 위치."""
+    objs = list(mark() - before)
+    DETAIL = ('pane', 'frame', 'mull', 'door', 'door_frame')
+    details = [o for o in objs if o.name.split('.')[0] in DETAIL]
+    detail = joined(details)
+    one = joined([o for o in mark() - before if o != detail])
+    me = one.data
+    tree = BVHTree.FromPolygons([v.co.copy() for v in me.vertices], [tuple(q.vertices) for q in me.polygons])
+    colors = [q.material_index for q in me.polygons]
+    me.remesh_voxel_size = 0.42
+    bpy.ops.object.select_all(action='DESELECT'); one.select_set(True); bpy.context.view_layer.objects.active = one
+    bpy.ops.object.voxel_remesh()
+    me = one.data
+    bm = bmesh.new(); bm.from_mesh(me)
+    for _ in range(int(2 + 12*m)): bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.6, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bm.normal_update()
+    up = Vector((0, 0, 1))
+    for q in bm.faces:
+        c = q.calc_center_median(); n = q.normal
+        if abs(n.z) < 0.7:                                      # 세로 면: 위의 색이 혀처럼 흘러내린다
+            h = c.y + c.x
+            c = c + up*m*(5.0*(0.5 + 0.5*math.sin(h*0.55 + 1.4*math.sin(h*0.17)))**2 + 0.4)
+        hit = tree.ray_cast(c + n*1.3, -n, 2.6)
+        k = hit[2]
+        if k is None: k = tree.find_nearest(c)[2]
+        q.material_index = colors[k]
+    for _ in range(4):                                          # 얼룩 없애기: 이웃 면의 색으로 다수결
+        new = []
+        for q in bm.faces:
+            near = [q.material_index] + [f.material_index for e in q.edges for f in e.link_faces if f != q]
+            new.append(max(set(near), key=near.count))
+        for q, k in zip(bm.faces, new): q.material_index = k
+    bm.to_mesh(me); bm.free(); me.update()
+    dec = one.modifiers.new('less', 'DECIMATE'); dec.ratio = 0.4
+    bpy.ops.object.modifier_apply(modifier=dec.name)
+    me = one.data
+    surface = BVHTree.FromPolygons([v.co.copy() for v in me.vertices], [tuple(q.vertices) for q in me.polygons])
+    bm = bmesh.new(); bm.from_mesh(detail.data)
+    for limit in (1.6, 0.8):
+        bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > limit], cuts=1, use_grid_fill=True)
+    direction = Vector((0, 0, 0)); direction[axis] = 1.0
+    for v in bm.verts:
+        c = v.co.copy(); h = c[1 - axis]
+        c.z -= m*1.6*(0.5 + 0.5*math.sin(h*1.7 + math.sin(c.z*0.4)*2.0))**3     # 창틀도 아래로 늘어진다
+        depth = c[axis] - plane
+        origin = c.copy(); origin[axis] = plane - 9.0
+        hit = surface.ray_cast(origin, direction, 24.0)[0]
+        if hit is None: hit = surface.find_nearest(c)[0]
+        c[axis] = hit[axis] + min(-0.1, depth)
+        v.co = c
+    bm.to_mesh(detail.data); bm.free()
+    for o in (one, detail):
+        for v in o.data.vertices: v.co = field(v.co.copy())
+        o.data.update(); MELTED.append(o)
+
+def building_field(y0, w, top, m):
+    """통째로 녹는 아이스크림: 가장자리가 먼저 무너지고, 앞면이 불룩하게 쏟아지고, 밑이 퍼진다."""
+    cy = y0 + w/2; phase = random.uniform(0, 6.28); side = random.choice((-1.0, 1.0))
+    def f(p):
+        u = max(-1.3, min(1.3, (p.y - cy)/(w/2)))
+        t = max(0.0, min(1.2, p.z/top))
+        front = 1.0 - smooth01(0.0, 16.0, p.x)                    # 앞쪽일수록 1
+        wave = math.sin(u*2.6 + phase)*0.6 + math.sin(u*4.3 - phase*1.7 + p.x*0.25)*0.4
+        keep = 1.0 - m*(0.34 + 0.30*u*u + 0.10*wave + 0.06*front) # 남는 높이: 가운데만 봉긋
+        z = p.z*max(0.2, keep)
+        low = (1.0 - min(1.0, t))**2
+        x = p.x - m*front*(7.5*low + 3.2*math.sin(math.pi*min(1.0, t))*(0.7 + 0.5*wave) + 3.5*t*t)
+        y = cy + (p.y - cy)*(1.0 + m*(0.30*low - 0.22*t*t)) + m*side*3.0*t*t + m*1.2*wave*math.sin(math.pi*min(1.0, t))
+        return Vector((x, y, max(0.3, z)))
+    return f
 
 STYLES = ('classic', 'gothic', 'renaissance', 'baroque')
 for sx in (-1, 1):
@@ -170,6 +232,13 @@ for sx in (-1, 1):
             kind = random.choice(STYLES); pal = LUKE if random.random() < 0.7 else random.choice((SAND, WARM, COOL))
             wp = LUKE; w, floors, setback = random.uniform(17, 23), random.choice((3, 4, 5)), random.uniform(0.0, 2.0)
         b = mark(); building(y, w, kind, pal, floors, wp); melting(y, w, floors, wp or pal, pal, t)
+        melt_m = smooth01(0.28, 0.92, t)
+        if melt_m > 0.02:
+            body = (wp or pal)['wall']
+            soften(b, building_field(y, w, floors*5.0 + 7.0, melt_m), melt_m)
+            for i in range(2 + int(3*melt_m)):
+                mound(-random.uniform(1.0, 6.0)*melt_m, y + random.uniform(2, w - 2), 1.5 + 5.0*melt_m*random.uniform(0.6, 1.1), 2.0 + 5.0*melt_m*random.uniform(0.6, 1.1),
+                      0.5 + 1.8*melt_m*random.uniform(0.5, 1.0), random.choice((body, body, pal['trim'])))
         yaw = random.uniform(-0.03, 0.03)*max(0.0, t - 0.4)*2
         m = Matrix.Translation((26.0 + setback, y + w/2, 0)) @ Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Translation((0, -(y + w/2), 0))
         if sx < 0: m = Matrix.Translation((-26.0 - setback, y + w/2, 0)) @ Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Scale(-1, 4, (1, 0, 0)) @ Matrix.Translation((0, -(y + w/2), 0))
@@ -296,6 +365,7 @@ def melt_hall():
         ball(x, END + 12, h + r*3.6, 0.9, BRASS)
         for k in range(3):
             tube('tw', [(x + (r + 0.2)*math.sin(a), END + 12 - (r + 0.2)*math.cos(a), h*(0.45 + 0.17*k) + 3.0*math.sin(a*2)) for a in [-1.2 + 0.2*i for i in range(13)]], 0.3, BRASS, 4)
+hall_before = mark()
 melt_hall()
 for i in range(120):                                  # 시청사 띠에서 흘러내리는 방울
     top = random.choice((12, 22, 32))
@@ -304,39 +374,29 @@ for x, h, r in ((0, 76, 7.0), (-24, 54, 5.0), (24, 58, 5.0), (-38, 44, 4.0), (38
     for i in range(10):
         a = random.uniform(-1.6, 1.6); top = random.uniform(0.55, 1.0)*h
         drip(x + (r + 0.4)*math.sin(a), END + 12 - (r + 0.4)*math.cos(a), top, random.uniform(3.0, 10.0), random.uniform(0.4, 0.9), LUKE['trim'])
-icing([(-38.0 + 76.0*i/220, END + 5.0, 0.0, -1.0) for i in range(221)], 32.6, 11.0, CREAMS[0], 4.0)
-for x, h, r in ((0, 76, 7.0), (-24, 54, 5.0), (24, 58, 5.0), (-38, 44, 4.0), (38, 42, 4.0)):
-    ring = [(x + r*math.cos(a), END + 12 + r*math.sin(a), math.cos(a), math.sin(a)) for a in [2*math.pi*i/90 for i in range(91)]]
-    icing(ring, h + 0.2, h*0.22, random.choice(CREAMS), r*0.35)
 for i in range(16): puddle(random.uniform(-36, 36), random.uniform(END - 14, END + 2), random.uniform(3, 9), random.uniform(3, 8), 0.3 + 0.012*i, random.choice((LUKE['wall'], LUKE['trim'])))
+
+def hall_field(p):
+    u = max(-1.2, min(1.2, p.x/40.0))
+    t = max(0.0, min(1.0, p.z/80.0))
+    wave = math.sin(p.x*0.16 + 0.7)*0.6 + math.sin(p.x*0.31 + 2.0)*0.4
+    z = p.z*max(0.25, 1.0 - (0.34 + 0.20*u*u + 0.09*wave))
+    low = (1.0 - t)**2
+    front = 1.0 - smooth01(END + 8.0, END + 22.0, p.y)
+    y = p.y - front*(9.0*math.exp(-p.z/12.0) + 4.0*math.sin(math.pi*min(1.0, p.z/34.0))*(0.7 + 0.5*wave)) - 16.0*t*t
+    x = p.x*(1.0 + 0.16*low - 0.10*t) + 14.0*t*t*math.sin(p.x*0.09 + 0.9)
+    return Vector((x, y, max(0.3, z)))
+soften(hall_before, hall_field, 0.6, 1, END + 5.0)
+for i in range(16): mound(random.uniform(-38, 38), END - random.uniform(-2, 9), random.uniform(4, 10), random.uniform(3, 8), random.uniform(1.0, 3.0), random.choice((LUKE['wall'], LUKE['wall'], LUKE['trim'])))
 
 # ═════ 한 번에: 나누고 → 녹이고 → 휜다 ═════
 def bend(p):
     a = p.y/RING; r = RING - p.x
     return Vector((RING - r*math.cos(a), r*math.sin(a), p.z))
-def lobes(u):
-    """0~1. 거리 방향으로 군데군데 길게 처지는 촛농 모양."""
-    return (0.5 + 0.5*math.sin(u*0.42 + 1.3*math.sin(u*0.13)))**3      # 넓고 둥근 촛농
-def melt(p):
-    """아래로만 흘러내린다: 높이는 순서를 지키며 눌리고, 좌우로 흔들지 않아 선이 엉키지 않는다."""
-    d = min(1.0, max(0.0, (p.y/L - 0.28)/0.72))**1.4
-    if d <= 0 or p.z < 0.9: return p
-    x, y, z = p.x, p.y, p.z
-    u = y + 0.12*x
-    high = min(1.0, max(0.0, (p.z - 22.0)/12.0))                  # 높은 곳(탑 지붕)은 고르게 내려앉는다
-    z = 0.9 + (p.z - 0.9)*(1.0 - d*(0.22 + 0.34*(lobes(u)*(1.0 - high) + 0.3*high)))       # 군데군데 길게 처짐
-    if p.z > 30:                                                 # 높은 탑: 녹은 초처럼 윗부분이 주저앉으며 기운다
-        k = d*((p.z - 30.0)/46.0)**2
-        z -= 7.0*k
-        x += 8.0*k*math.sin(p.x*0.11 + 1.0)
-    if 17.0 < abs(p.x) < 50.0 and p.y < L:                       # 윗부분이 길 쪽으로 스르르 밀려 내려온다
-        x -= math.copysign(3.2*d*min(1.0, (p.z/24.0))**2*(0.5 + 0.5*lobes(u*0.6 + 4.0)), p.x)
-    if abs(p.x) > 23:                                            # 밑동은 촛농처럼 길 쪽으로 퍼진다
-        x -= math.copysign(4.5*d*math.exp(-(p.z - 0.9)/4.0)*(0.55 + 0.45*lobes(u)), p.x)
-    return Vector((x, y, max(0.3, z)))
-
-for o in bpy.context.scene.objects: o.select_set(True)
-bpy.context.view_layer.objects.active = next(o for o in bpy.context.scene.objects if o.type == 'MESH')
+bpy.ops.object.select_all(action='DESELECT')
+rest = [o for o in bpy.context.scene.objects if o not in MELTED]
+for o in rest: o.select_set(True)
+bpy.context.view_layer.objects.active = next(o for o in rest if o.type == 'MESH')
 bpy.ops.object.convert(target='MESH'); bpy.ops.object.join()
 street = bpy.context.view_layer.objects.active
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
@@ -344,15 +404,23 @@ bm = bmesh.new(); bm.from_mesh(street.data)
 for limit in (24.0, 12.0, 6.0, 3.0, 2.2):
     edges = [e for e in bm.edges if e.calc_length() > limit]
     bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True)
-for v in bm.verts: v.co = bend(melt(v.co.copy()))
 bm.to_mesh(street.data); bm.free(); street.data.update()
+bpy.ops.object.select_all(action='DESELECT')
+for o in [street] + MELTED: o.select_set(True)
+bpy.context.view_layer.objects.active = street
+bpy.ops.object.join()
+bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)     # 좌우 반전된 건물의 면 방향까지 정리
+for v in street.data.vertices: v.co = bend(v.co.copy())
+street.data.update()
 for f in street.data.polygons: f.use_smooth = True
 street.data.set_sharp_from_angle(angle=math.radians(50))     # 녹은 면은 매끈하게, 모서리는 또렷하게
 
 def at(x, y, z): return tuple(bend(Vector((x, y, z))))
 args = sys.argv[sys.argv.index('--')+1:]
-export_and_render('EntropyAvenue', args[0], args[1], [
+ONLY = os.environ.get('VIEWS', '').split()           # 메모리가 모자랄 때 일부 화면만
+views = [
     ('quarter', (-150, -190, 210), at(0, 150, 0), 34),
     ('start', at(1.0, -46.0, 13.0), at(0, 60, 9), 28),
     ('middle', at(-4.0, 126.0, 9.0), at(3, 190, 9), 24),
-    ('end', at(3.0, 226.0, 8.0), at(0, 318, 24), 22)], lens=55, ground='#8C9078')
+    ('end', at(3.0, 226.0, 8.0), at(0, 318, 24), 22)]
+export_and_render('EntropyAvenue', args[0], args[1], [v for v in views if not ONLY or v[0] in ONLY], lens=55, ground='#8C9078')
