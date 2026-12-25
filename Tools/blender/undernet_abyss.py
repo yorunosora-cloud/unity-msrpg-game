@@ -12,11 +12,11 @@ def glow(n, c, k):
     m = mat(n, c, 0.2); b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Emission Color'].default_value = srgb(c); b.inputs['Emission Strength'].default_value = k
     return m
-ROCK = [mat('Shaft%d' % i, c, 0.9) for i, c in enumerate(('#474E6E', '#555C80', '#3C425E'))]
-SCRAP = [mat('Scrap%d' % i, c, 0.6, 0.3) for i, c in enumerate(('#8A91B8', '#AE7F9E', '#6FA3AC', '#BE9A7A', '#7C86D0'))]
-ROOF = [mat('Tin%d' % i, c, 0.45, 0.5) for i, c in enumerate(('#B4BEDC', '#C98F98', '#8FBCC6'))]
-PLANK = mat('Plank', '#A08474'); CABLE = mat('Cable', '#1A1C28'); GROUND = mat('Surface', '#2C3148', 0.8); STEM = mat('Stem', '#6B5C7E')
-BLUE = glow('NeonBlue', '#1E8CFF', 2.4); PINK = glow('NeonPink', '#FF2E9A', 2.4); WARM = glow('NeonWindow', '#FFB35C', 2.0); ACID = glow('NeonVirus', '#7CFF5A', 1.8); DEEP = glow('NeonDeep', '#5A1E8C', 0.9)
+ROCK = [mat('Shaft%d' % i, c, 0.9) for i, c in enumerate(('#22274A', '#2B2852', '#1B1F3C'))]
+SCRAP = [mat('Scrap%d' % i, c, 0.6, 0.3) for i, c in enumerate(('#252B4A', '#33244A', '#1C3450', '#2C2444', '#222C58'))]
+ROOF = [mat('Tin%d' % i, c, 0.45, 0.5) for i, c in enumerate(('#3A4270', '#4E3464', '#2C4A66'))]
+PLANK = mat('Plank', '#332E52'); CABLE = mat('Cable', '#1A1C28'); GROUND = mat('Surface', '#14162C', 0.8); STEM = mat('Stem', '#3A2C58')
+BLUE = glow('NeonBlue', '#1E8CFF', 2.4); PINK = glow('NeonPink', '#FF2E9A', 2.4); WARM = glow('NeonWindow', '#FF7AC8', 2.2); ACID = glow('NeonVirus', '#35D8FF', 2.0); DEEP = glow('NeonDeep', '#5A1E8C', 0.9)
 
 R0, DEPTH = 92.0, 270.0
 def wr(a, z):                                                 # 굴 벽의 반지름(들쭉날쭉)
@@ -72,16 +72,20 @@ def shack(a, z, w, h, d, glitch):
     rbox('roof', (0, -d/2, h + 0.7), (w + 2.0, d + 2.2, 0.55), r.choice(ROOF), 0, r.uniform(-0.12, 0.05), tilt)
     for k in range(int(w//3.2)):
         if r.random() < 0.68:
-            rbox('win', (-w/2 + 2.0 + 3.2*k, -d - 0.12, h*r.choice((0.34, 0.66))), (1.5, 0.2, 1.8), r.choice((WARM, WARM, WARM, BLUE, PINK)))
+            rbox('win', (-w/2 + 2.0 + 3.2*k, -d - 0.12, h*r.choice((0.34, 0.66))), (1.5, 0.2, 1.8), r.choice((WARM, BLUE, BLUE, PINK)))
     rbox('door', (w*0.3, -d - 0.1, 2.0), (2.0, 0.2, 4.0), CABLE)
     rbox('deck', (0, -d/2 - 1.6, -0.35), (w + 3.0, d + 3.2, 0.7), PLANK)
     for sx in (-1, 1):
         tube('brace', [(sx*w*0.4, -d*0.8, -0.6), (sx*w*0.4, 1.0, -h*1.1 - 2)], 0.45, PLANK, 6)
         tube('post', [(sx*(w/2 + 1.2), -d - 2.9, 0), (sx*(w/2 + 1.2), -d - 2.9, 2.6)], 0.2, PLANK, 4)
     tube('rail', [(-w/2 - 1.2, -d - 2.9, 2.6), (w/2 + 1.2, -d - 2.9, 2.6)], 0.18, PLANK, 4)
-    if r.random() < 0.3:                                       # 빈 네온 간판
+    if r.random() < 0.65:                                      # 처마 네온
+        tube('eave', [(-w/2 - 1.0, -d - 1.2, h + 0.7 - (w/2 + 1.0)*math.sin(-tilt)), (w/2 + 1.0, -d - 1.2, h + 0.7 + (w/2 + 1.0)*math.sin(-tilt))], 0.26, r.choice((BLUE, PINK)), 4)
+    if r.random() < 0.55:                                      # 네온 간판
         sx = r.choice((-1, 1)); c = r.choice((BLUE, PINK)); x, zz = sx*(w/2 + 0.9), h*0.6
-        tube('sign', [(x - 0.9, -d - 1, zz - 2.6), (x + 0.9, -d - 1, zz - 2.6), (x + 0.9, -d - 1, zz + 2.6), (x - 0.9, -d - 1, zz + 2.6), (x - 0.9, -d - 1, zz - 2.6)], 0.22, c, 4)
+        tube('sign', [(x - 0.9, -d - 1, zz - 2.6), (x + 0.9, -d - 1, zz - 2.6), (x + 0.9, -d - 1, zz + 2.6), (x - 0.9, -d - 1, zz + 2.6), (x - 0.9, -d - 1, zz - 2.6)], 0.3, c, 4)
+        o2 = PINK if c is BLUE else BLUE
+        tube('glyph', [(x - 0.4, -d - 1, zz + 1.8), (x + 0.4, -d - 1, zz + 0.9), (x - 0.4, -d - 1, zz), (x + 0.4, -d - 1, zz - 0.9), (x - 0.4, -d - 1, zz - 1.8)], 0.22, o2, 4)
     if r.random() < 0.35: tube('aerial', [(w*0.25, -d/2, h + 1), (w*0.25, -d/2, h + 6)], 0.15, CABLE, 4)
     q = P(a, z, -1.5)
     m = Matrix.Translation(q) @ Matrix.Rotation(a - math.pi/2, 4, 'Z')
@@ -101,6 +105,7 @@ for li, z in enumerate(LEVELS):
     for (a0, z0), (a1, z1) in zip(decks[li], decks[li][1:]):    # 이웃집 사이 판자 다리와 늘어진 전선
         p, q = P(a0, z0 - 0.3, 6.5), P(a1, z1 - 0.3, 6.5)
         tube('walk', [tuple(p), tuple(q)], 0.55, PLANK, 4)
+        tube('walkneon', [(p.x, p.y, p.z + 0.8), (q.x, q.y, q.z + 0.8)], 0.22, BLUE if li % 2 else PINK, 4)
         mid = (P(a0, z0 + 8, 5) + P(a1, z1 + 8, 5))/2 + Vector((0, 0, -3.5))
         tube('wire', [tuple(P(a0, z0 + 8, 5)), tuple(mid), tuple(P(a1, z1 + 8, 5))], 0.14, CABLE, 4)
 for li in range(len(LEVELS) - 1):                              # 층 사이 사다리
@@ -144,15 +149,16 @@ for a, z, m in ((1.15, -18, BLUE), (2.3, -55, PINK), (0.55, -88, BLUE)):
 # ═════ 바이러스 버섯 ═════
 def mushroom(pos, h, cap):
     x, y, z = pos
+    lit = r.choice((ACID, PINK))
     tube('stem', [(x, y, z), (x + h*0.08, y, z + h*0.55), (x, y, z + h)], h*0.11, STEM, 8)
-    lathe('cap', (x, y, z + h - cap*0.2), [(cap, 0), (cap*0.9, cap*0.35), (cap*0.55, cap*0.68), (0.2, cap*0.8)], mat('CapSkin', '#5A2E6E', 0.5), 14, True)
-    tube('gill', [(x + cap*0.93*math.cos(2*math.pi*i/24), y + cap*0.93*math.sin(2*math.pi*i/24), z + h - cap*0.18) for i in range(25)], cap*0.07, ACID, 5)
+    lathe('cap', (x, y, z + h - cap*0.2), [(cap, 0), (cap*0.9, cap*0.35), (cap*0.55, cap*0.68), (0.2, cap*0.8)], mat('CapSkin', '#2E1A52', 0.5), 14, True)
+    tube('gill', [(x + cap*0.93*math.cos(2*math.pi*i/24), y + cap*0.93*math.sin(2*math.pi*i/24), z + h - cap*0.18) for i in range(25)], cap*0.07, lit, 5)
     for i in range(7):
         a = i*2.4; rr = cap*(0.3 + 0.08*(i % 4)); zz = z + h + cap*0.62 - rr*0.55
         tip = Vector((x + rr*math.cos(a), y + rr*math.sin(a), zz))
         out = Vector((math.cos(a), math.sin(a), 1.1)).normalized()*cap*0.36
-        tube('spike', [tuple(tip), tuple(tip + out)], cap*0.045, ACID, 4)
-        lathe('spore', (tip.x + out.x, tip.y + out.y, tip.z + out.z - cap*0.1), [(0.05, 0), (cap*0.11, cap*0.1), (0.05, cap*0.2)], ACID, 8, False)
+        tube('spike', [tuple(tip), tuple(tip + out)], cap*0.045, lit, 4)
+        lathe('spore', (tip.x + out.x, tip.y + out.y, tip.z + out.z - cap*0.1), [(0.05, 0), (cap*0.11, cap*0.1), (0.05, cap*0.2)], lit, 8, False)
 for li, k in ((0, 2), (1, 6), (2, 3), (3, 8), (4, 1), (5, 4)):
     a, z = decks[li][k % len(decks[li])]
     q = P(a + 0.09, z - 2, 8); tube('ledge', [tuple(P(a + 0.09, z - 5, -1)), tuple(q)], 1.4, ROCK[1], 6)
@@ -169,7 +175,14 @@ def topshack(a, dist):
     rbox('wall', (0, 0, h/2), (w, d, h), body); rbox('up', (r.uniform(-2, 2), 0, h + 3), (w*0.7, d*0.8, 6), r.choice(SCRAP), r.uniform(-0.2, 0.2))
     rbox('roof', (0, 0, h + 6.4), (w*0.8, d*0.95, 0.6), r.choice(ROOF), 0, 0.1, r.uniform(-0.15, 0.15))
     for k in range(int(w//3.4)):
-        if r.random() < 0.7: rbox('win', (-w/2 + 2.2 + 3.4*k, -d/2 - 0.1, h*0.55), (1.5, 0.2, 1.8), r.choice((WARM, WARM, BLUE, PINK)))
+        if r.random() < 0.7: rbox('win', (-w/2 + 2.2 + 3.4*k, -d/2 - 0.1, h*0.55), (1.5, 0.2, 1.8), r.choice((WARM, BLUE, BLUE, PINK)))
+    c1 = r.choice((BLUE, PINK)); c2 = PINK if c1 is BLUE else BLUE
+    tube('eave', [(-w/2 - 0.3, -d/2 - 0.4, h), (w/2 + 0.3, -d/2 - 0.4, h)], 0.32, c1, 4)
+    tube('topneon', [(sx*w*0.4, sy*d*0.48, h + 6.8) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))], 0.26, c2, 4)
+    if r.random() < 0.6:                                       # 세로 네온 간판
+        x = r.choice((-1, 1))*(w/2 + 1.2)
+        tube('sign', [(x - 1.0, -d/2 - 0.6, 1.5), (x + 1.0, -d/2 - 0.6, 1.5), (x + 1.0, -d/2 - 0.6, 8.5), (x - 1.0, -d/2 - 0.6, 8.5), (x - 1.0, -d/2 - 0.6, 1.5)], 0.3, c2, 4)
+        tube('glyph', [(x - 0.45, -d/2 - 0.6, 7.6), (x + 0.45, -d/2 - 0.6, 6.3), (x - 0.45, -d/2 - 0.6, 5.0), (x + 0.45, -d/2 - 0.6, 3.7), (x - 0.45, -d/2 - 0.6, 2.4)], 0.24, c1, 4)
     q = Vector((dist*math.cos(a), dist*math.sin(a), 0))
     m = Matrix.Translation(q) @ Matrix.Rotation(a - math.pi/2, 4, 'Z')
     for o in set(bpy.context.scene.objects) - b: o.matrix_basis = m @ o.matrix_basis
@@ -197,7 +210,7 @@ def shaft_lights():                                          # 미리보기 조�
     def lamp(pos, color, energy):
         l = bpy.data.lights.new('lamp', 'POINT'); l.energy = energy; l.color = color; l.shadow_soft_size = 6
         o = bpy.data.objects.new('lamp', l); bpy.context.scene.collection.objects.link(o); o.location = pos
-    for k, (z, color, e) in enumerate(((-4, (1.0, 0.72, 0.45), 17000), (-42, (0.35, 0.6, 1.0), 12000), (-86, (1.0, 0.3, 0.7), 6000), (-140, (0.45, 0.3, 1.0), 2500))):
+    for k, (z, color, e) in enumerate(((-4, (0.15, 0.45, 1.0), 26000), (-42, (1.0, 0.1, 0.55), 20000), (-86, (0.15, 0.4, 1.0), 9000), (-140, (0.9, 0.1, 0.7), 3500))):
         for i in range(4):
             a = math.pi/2*i + 0.6*k; lamp((46*math.cos(a), 46*math.sin(a), z), color, e)
     lamp((0, -40, 80), (0.6, 0.7, 1.0), 60000)
@@ -216,7 +229,7 @@ def shade(m, k):
         t = k/(TIERS - 1); f = (1 - t)**1.7*0.97 + 0.03
         col = b.inputs['Base Color'].default_value; b.inputs['Base Color'].default_value = (col[0]*f, col[1]*f, col[2]*f, 1.0)
         b.inputs['Metallic'].default_value *= f
-        b.inputs['Emission Strength'].default_value *= (1 - t)**1.5*0.93 + 0.07
+        b.inputs['Emission Strength'].default_value *= (1 - t)**1.2*0.9 + 0.1
         shades[(m.name, k)] = c
     return shades[(m.name, k)]
 for o in bpy.context.scene.objects:
