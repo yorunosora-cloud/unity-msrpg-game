@@ -131,6 +131,9 @@ def export_and_render(model_name, fbx, shots, views, lens=55, ground='#7FA65A', 
     if night == 'dusk':                           # 남색 저녁 하늘: 색이 읽히는 정도의 빛
         sun.data.energy = 1.5; sun.data.color = (0.75, 0.8, 1.0)
         bg.inputs['Color'].default_value = srgb('#2C3766'); bg.inputs['Strength'].default_value = 1.0
+    if night == 'storm':                          # 먹구름 낀 낮 하늘
+        sun.data.energy = 2.4; sun.data.color = (0.92, 0.94, 0.97)
+        bg.inputs['Color'].default_value = srgb('#6E7580'); bg.inputs['Strength'].default_value = 1.1
     box('ground', (0, 0, -0.06), (400, 400, 0.1), mat('Ground', ground))
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
     cam.data.lens = lens
