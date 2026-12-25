@@ -17,7 +17,8 @@ def veil(name, color, alpha, power):
     return m
 WIND = veil('HallWind', '#C9CDD3', 0.2, 0.25); RIB = veil('HallRibbon', '#E4E8EE', 0.62, 0.35); DUST = veil('HallDust', '#B9AC8C', 0.5, 0.1)
 EYE = veil('NeonEyeWall', '#D8ECF6', 0.26, 0.55); EYELINE = veil('NeonEyeLine', '#EAF8FF', 0.3, 0.8); LIGHT = glow('NeonAltar', '#CFF4FF', 4.0)
-CLOUD = mat('Storm', '#565D69', 1.0); CLOUD2 = mat('StormDark', '#434955', 1.0)
+EYEDARK = veil('HallEyeDark', '#2E333D', 0.93, 0.0); STREAK = mat('EyeStreak', '#5A6270', 1.0)
+CLOUD = mat('Storm', '#3A414D', 1.0); CLOUD2 = mat('StormDark', '#434955', 1.0)
 GRASS = mat('Grass', '#4A6E46'); GRASS2 = mat('GrassDry', '#7A8048'); EARTH = mat('Earth', '#6E5A44'); CRACK = mat('Crack', '#141210'); ROCK = mat('Rock', '#77726A')
 HIDE = mat('Hide', '#E3D2AE'); HIDE2 = mat('Hide2', '#C9A878'); WOOD = mat('Wood', '#5A4030'); RED = mat('Red', '#A8432F'); TEAL = mat('Teal', '#2F8A8A'); YELLOW = mat('Yellow', '#D9A62E')
 VINE = mat('Vine', '#5E8A3A'); FIRE = glow('NeonFire', '#FF9A38', 4.0)
@@ -72,9 +73,13 @@ for j in range(n):
         deg = (i + 0.5)*360/seg
         if abs(deg - 270) < 34 and j/n < 0.24 - 0.17*(abs(deg - 270)/34)**2: continue      # 정면의 아치형 틈
         f.append((j*seg + i, j*seg + (i+1) % seg, (j+1)*seg + (i+1) % seg, (j+1)*seg + i))
-obj('eyewall', v, f, EYE, True)
-for t in (0.3, 0.46, 0.62, 0.78, 0.92, 1.0):
-    tube('calm', [(ewall(t)*math.cos(2*math.pi*i/72), ewall(t)*math.sin(2*math.pi*i/72), 0.3 + EH*t) for i in range(73)], 0.16 + 0.2*t, EYELINE, 6)
+obj('eyewall', v, f, EYEDARK, True)
+for k in range(14):                                       # 감아 올라가는 바람결
+    a0 = 2*math.pi*k/14; pts = []
+    for j in range(61):
+        t = 0.24 + 0.76*j/60; an = a0 + t*7.0; r = ewall(t)*1.015
+        pts.append((r*math.cos(an), r*math.sin(an), 0.3 + EH*t))
+    tube('calm', pts, 0.55 if k % 2 else 0.95, STREAK, 6)
 tube('arch', [(ER*1.02*math.cos(math.radians(270 + d)), ER*1.02*math.sin(math.radians(270 + d)), 0.3 + EH*(0.24 - 0.17*(d/34.0)**2)) for d in range(-34, 35, 4)], 0.55, EYELINE, 8)
 # 제단과 토템
 for r, z, h, m in ((20, 0, 1.6, ROCK), (15, 1.6, 1.6, HIDE2), (10, 3.2, 1.6, ROCK)): lathe('altar', (0, 0, z), [(r, 0), (r - 0.8, h)], m, 24, False)
