@@ -56,8 +56,8 @@ def window(u, z, w, h, kind, pal):
 
 def chimney(x, y, z):
     rbox('chimney', (x, y, z + 1.6), (1.4, 1.4, 3.2), WARM['roof']); rbox('chimney_cap', (x, y, z + 3.4), (1.8, 1.8, 0.4), IRON)
-    for k in range(4):
-        ball(x + random.uniform(-0.5, 0.5) + 0.5*k, y + random.uniform(-0.6, 0.6), z + 4.6 + 1.7*k, 0.7 + 0.28*k, STEAM)
+    if y > L*0.35: return
+    for k in range(2): ball(x + 0.4*k, y, z + 4.5 + 1.3*k, 0.6 + 0.25*k, STEAM)
 
 def building(y0, w, kind, pal, floors, wallpal=None):
     H = floors*5.0 + 1.0
@@ -104,6 +104,27 @@ def building(y0, w, kind, pal, floors, wallpal=None):
         for u in (y0 + 1.0, y0 + w - 1.0): lathe('bcol', (-0.6, u, 2.0), [(0.7, 0), (0.45, 1.0), (0.65, H*0.45), (0.4, H - 2.0), (0.8, H - 1.4)], pal['trim'], 10)
     chimney(12.0, y0 + w*0.28, z + 2.5); chimney(14.0, y0 + w*0.74, z + 2.5)
 
+def drip(x, y, top, length, r, m):
+    """top 에 매달려 length 만큼 늘어진 방울."""
+    lathe('drip', (x, y, top - length), [(0.03, 0), (r, r*0.7), (r*0.95, r*1.4), (r*0.45, r*2.4), (r*0.28, max(r*2.6, length*0.7)), (r*0.8, length)], m, 8)
+def puddle(x, y, rx, ry, z, m):
+    n = 20; k = [random.uniform(0.65, 1.25) for _ in range(n)]
+    v = [(x + rx*k[i]*math.cos(2*math.pi*i/n), y + ry*k[i]*math.sin(2*math.pi*i/n), z) for i in range(n)]
+    obj('puddle', v + [(a, b, z + 0.22) for a, b, _ in [(x + (a - x)*0.8, y + (b - y)*0.8, 0) for a, b, _ in v]],
+        [(i, (i+1) % n, (i+1) % n + n, i + n) for i in range(n)] + [tuple(range(n, 2*n))], m, True)
+def melting(y0, w, floors, wp, pal, t):
+    """건물 정면(x=0)에서 흘러내리는 방울과 밑동의 웅덩이."""
+    d = max(0.0, (t - 0.4)/0.6)
+    if d <= 0: return
+    H = floors*5.0 + 1.0
+    for f in range(1, floors + 1):
+        for i in range(int(d*w*0.3)):
+            u = random.uniform(y0 + 0.8, y0 + w - 0.8); top = 1.0 + 5.0*f
+            drip(-0.45 if f < floors else -0.75, u, top, min(top - 0.6, random.uniform(1.0, 2.0 + 5.0*d)), random.uniform(0.25, 0.3 + 0.35*d),
+                 random.choice((pal['trim'], pal['trim'], wp['wall'])))
+    for i in range(int(1 + 3*d)):
+        puddle(-1.0 - random.uniform(0, 2.5*d), random.uniform(y0 + 3, y0 + w - 3), 1.5 + 4.5*d, 2.5 + 4.0*d, 0.58 + 0.03*i, random.choice((wp['wall'], pal['trim'])))
+
 STYLES = ('classic', 'gothic', 'renaissance', 'baroque')
 for sx in (-1, 1):
     y = 4.0
@@ -118,7 +139,7 @@ for sx in (-1, 1):
         else:
             kind = random.choice(STYLES); pal = LUKE if random.random() < 0.7 else random.choice((SAND, WARM, COOL))
             wp = LUKE; w, floors, setback = random.uniform(15, 25), random.choice((3, 4, 5, 6)), random.uniform(-2.0, 4.0)
-        b = mark(); building(y, w, kind, pal, floors, wp)
+        b = mark(); building(y, w, kind, pal, floors, wp); melting(y, w, floors, wp or pal, pal, t)
         yaw = random.uniform(-0.09, 0.09)*max(0.0, t - 0.4)*2
         m = Matrix.Translation((26.0 + setback, y + w/2, 0)) @ Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Translation((0, -(y + w/2), 0))
         if sx < 0: m = Matrix.Translation((-26.0 - setback, y + w/2, 0)) @ Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Scale(-1, 4, (1, 0, 0)) @ Matrix.Translation((0, -(y + w/2), 0))
@@ -141,14 +162,30 @@ def tree(x, y, lean, leaf, s):
     for dx, dy, dz, r in ((0, 0, 6.6, 2.2), (1.3, 0.4, 5.6, 1.4), (-1.3, -0.3, 5.7, 1.5), (0.2, 1.2, 5.4, 1.3), (-0.2, -1.2, 5.5, 1.3), (0.1, 0, 8.3, 1.3)):
         ball(dx, dy, dz, r, leaf, 8)
     lathe('pit', (0, 0, 0.0), [(1.5, 0), (1.5, 0.65)], IRON, 8, False)
+    sag = max(0.0, (disorder(y) - 0.5)/0.5)
+    if sag > 0:
+        for i in range(int(4 + 6*sag)):
+            a = random.uniform(0, 6.28); r = random.uniform(0.6, 2.2)
+            drip(r*math.cos(a), r*math.sin(a), 5.6, 1.0 + random.uniform(0.5, 3.6)*sag, random.uniform(0.25, 0.55), leaf)
+        puddle(0, 0, 1.5 + 2.0*sag, 1.5 + 2.0*sag, 0.67, leaf)
     transform(b, Matrix.Translation((x, y, 0)) @ Matrix.Rotation(lean[0], 4, 'X') @ Matrix.Rotation(lean[1], 4, 'Y') @ Matrix.Scale(s, 4))
 def lamp(x, y, lean, light):
     b = mark()
     lathe('lbase', (0, 0, 0), [(0.7, 0), (0.4, 0.5), (0.22, 1.2)], IRON, 8)
-    tube('pole', [(0, 0, 1.0), (0, 0, 6.0)], 0.16, IRON, 6)
-    tube('arm', [(-1.0, 0, 5.6), (0, 0, 6.2), (1.0, 0, 5.6)], 0.09, IRON, 4)
-    for dx, z in ((0, 6.8), (-1.0, 5.0), (1.0, 5.0)):
-        ball(dx, 0, z, 0.4, light); lathe('cap', (dx, 0, z + 0.4), [(0.55, 0), (0.08, 0.45)], IRON, 8)
+    sag = max(0.0, (disorder(y) - 0.5)/0.5)
+    if sag <= 0:
+        tube('pole', [(0, 0, 1.0), (0, 0, 6.0)], 0.16, IRON, 6)
+        tube('arm', [(-1.0, 0, 5.6), (0, 0, 6.2), (1.0, 0, 5.6)], 0.09, IRON, 4)
+        for dx, z in ((0, 6.8), (-1.0, 5.0), (1.0, 5.0)):
+            ball(dx, 0, z, 0.4, light); lathe('cap', (dx, 0, z + 0.4), [(0.55, 0), (0.08, 0.45)], IRON, 8)
+    else:                                             # 녹아서 고개를 숙인다
+        side = 1 if x < 0 else -1
+        neck = [(side*3.2*sag*(k/8)**2.2, 0, 1.0 + 5.4*math.sin(math.pi*(0.5 + 0.28*sag)*k/8)/math.sin(math.pi*(0.5 + 0.28*sag))*(1 - 0.35*sag*(k/8)**4)) for k in range(9)]
+        tube('pole', neck, 0.17, IRON, 6)
+        hx, _, hz = neck[-1]
+        lathe('cap', (hx, 0, hz - 0.1), [(0.6, 0), (0.1, 0.5)], IRON, 8)
+        drip(hx, 0, hz, 0.9 + 1.8*sag, 0.45, light); drip(hx*0.6, 0, hz - 0.6, 0.8 + 1.2*sag, 0.18, IRON)
+        puddle(hx, 0, 0.6 + 1.2*sag, 0.6 + 1.0*sag, 0.12, light)
     transform(b, Matrix.Translation((x, y, 0.5)) @ Matrix.Rotation(lean[0], 4, 'X') @ Matrix.Rotation(lean[1], 4, 'Y'))
 for i in range(int(L/12)):
     y = 8.0 + 12.0*i; d = max(0.0, disorder(y) - 0.2)*1.25
@@ -161,7 +198,7 @@ for i in range(int(L/12)):
         light = (HOT if sx < 0 else COLD) if d < 0.1 else (random.choice((HOT, COLD, MILD)) if d < 0.65 else MILD)
         lamp(sx*13.6 + jit(9.0), y + 6.0 + jit(10.0), (jit(0.5), jit(0.5)), light)
 
-# ═════ 낙엽·종이: 입구는 가지런한 더미, 끝은 거리 전체에 고르게 떠다닌다 ═════
+# ═════ 낙엽·종이: 입구의 가지런한 더미 ═════
 def leafbit(x, y, z, s, m, tilt):
     rbox('bit', (x, y, z), (0.7*s, 0.95*s, 0.06), m, rz=random.uniform(-3, 3)*tilt, rx=random.uniform(-1.4, 1.4)*tilt, ry=random.uniform(-1.4, 1.4)*tilt)
 for sx in (-1, 1):
@@ -170,11 +207,6 @@ for sx in (-1, 1):
             for j in range(3):
                 for k in range(3):
                     leafbit(sx*(11.0 + 1.0*i), y0 + 1.3*j, 0.3 + 0.16*k, 1.0, PAPER if (i + j) % 2 else (LEAFW if sx < 0 else LEAFC), 0.0)
-for i in range(1100):
-    y = L*(random.random()**0.55); d = disorder(y)
-    if random.random() > d**1.4: continue
-    leafbit(random.uniform(-24, 24), y, random.uniform(0.4, 1.0 + 24.0*max(0.0, d - 0.35)), 1.0, random.choice((PAPER, PAPER, LEAFW, LEAF, LEAFL)), d)
-
 # ═════ 입구의 분수(뜨거운 김 / 차가운 물)와 조각상 ═════
 def fountain(x, y, hot):
     lathe('basin', (x, y, 0.4), [(4.2, 0), (4.6, 1.1), (4.0, 1.2)], CURB, 20, False)
@@ -235,15 +267,14 @@ def melt_hall():
         for k in range(3):
             tube('tw', [(x + (r + 0.2)*math.sin(a), END + 12 - (r + 0.2)*math.cos(a), h*(0.45 + 0.17*k) + 3.0*math.sin(a*2)) for a in [-1.2 + 0.2*i for i in range(13)]], 0.3, BRASS, 4)
 melt_hall()
-for i in range(90):                                   # 떠다니는 기둥·벽돌 조각
-    d = random.random()
-    x, y, z = random.uniform(-30, 30), random.uniform(L - 70, END + 2), random.uniform(5, 52)
-    if random.random() < 0.3:
-        b = mark(); lathe('frag_col', (0, 0, -2), [(0.9, 0), (0.7, 0.5), (0.65, 3.5), (1.0, 4.0)], random.choice((LUKE, SAND))['trim'], 8)
-        transform(b, Matrix.Translation((x, y, z)) @ Matrix.Rotation(random.uniform(-3, 3), 4, 'X') @ Matrix.Rotation(random.uniform(-3, 3), 4, 'Y'))
-    else:
-        rbox('frag', (x, y, z), (random.uniform(0.8, 2.6), random.uniform(0.8, 2.0), random.uniform(0.6, 1.4)), random.choice((LUKE['wall'], LUKE['trim'], SAND['wall'], WARM['wall'], COOL['wall'])),
-             rz=random.uniform(-3, 3), rx=random.uniform(-3, 3), ry=random.uniform(-3, 3))
+for i in range(120):                                  # 시청사 띠에서 흘러내리는 방울
+    top = random.choice((12, 22, 32))
+    drip(random.uniform(-38, 38), END + 3.6, top, random.uniform(2.0, min(top - 0.8, 11.0)), random.uniform(0.35, 0.9), random.choice((LUKE['trim'], LUKE['wall'])))
+for x, h, r in ((0, 76, 7.0), (-24, 54, 5.0), (24, 58, 5.0), (-38, 44, 4.0), (38, 42, 4.0)):
+    for i in range(10):
+        a = random.uniform(-1.6, 1.6); top = random.uniform(0.55, 1.0)*h
+        drip(x + (r + 0.4)*math.sin(a), END + 12 - (r + 0.4)*math.cos(a), top, random.uniform(3.0, 10.0), random.uniform(0.4, 0.9), LUKE['trim'])
+for i in range(16): puddle(random.uniform(-36, 36), random.uniform(END - 14, END + 2), random.uniform(3, 9), random.uniform(3, 8), 0.3 + 0.012*i, random.choice((LUKE['wall'], LUKE['trim'])))
 
 # ═════ 한 번에: 나누고 → 녹이고 → 휜다 ═════
 def bend(p):
@@ -256,6 +287,7 @@ def melt(p):
     x = p.x + k*(2.6*math.sin(p.z*0.27 + p.y*0.17) + 1.1*math.sin(p.z*0.8 + p.y*0.55))
     y = p.y + k*2.2*math.sin(p.z*0.33 + p.x*0.21)
     z = p.z*(1.0 - 0.2*d*(0.5 + 0.5*math.sin(p.x*0.3 + p.y*0.23))) + k*1.6*math.sin(p.x*0.5 + p.y*0.41)
+    if abs(p.x) > 23: x -= math.copysign(2.6*d*math.exp(-(p.z - 0.9)/3.5)*(0.6 + 0.4*math.sin(p.y*0.7)), p.x)   # 밑동이 흘러나온다
     return Vector((x, y, max(0.3, z)))
 
 for o in bpy.context.scene.objects: o.select_set(True)
