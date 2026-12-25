@@ -18,14 +18,14 @@ ROOF = [mat('Tin%d' % i, c, 0.45, 0.5) for i, c in enumerate(('#B4BEDC', '#C98F9
 PLANK = mat('Plank', '#A08474'); CABLE = mat('Cable', '#1A1C28'); GROUND = mat('Surface', '#2C3148', 0.8); STEM = mat('Stem', '#6B5C7E')
 BLUE = glow('NeonBlue', '#1E8CFF', 2.4); PINK = glow('NeonPink', '#FF2E9A', 2.4); WARM = glow('NeonWindow', '#FFB35C', 2.0); ACID = glow('NeonVirus', '#7CFF5A', 1.8); DEEP = glow('NeonDeep', '#5A1E8C', 0.9)
 
-R0, DEPTH = 92.0, 130.0
+R0, DEPTH = 92.0, 270.0
 def wr(a, z):                                                 # 굴 벽의 반지름(들쭉날쭉)
     return R0*(1 + 0.11*noise.noise(Vector((math.cos(a)*2.3, math.sin(a)*2.3, z*0.03))) + 0.05*noise.noise(Vector((math.cos(a)*7, math.sin(a)*7, z*0.09)))) - 0.12*(-z)
 def P(a, z, inset=0.0):
     rr = wr(a, z) - inset; return Vector((rr*math.cos(a), rr*math.sin(a), z))
 
 # ═════ 굴과 지면 ═════
-COLS, ROWS = 96, 22
+COLS, ROWS = 96, 44
 V = [tuple(P(2*math.pi*i/COLS, -DEPTH*j/ROWS)) for j in range(ROWS + 1) for i in range(COLS)]
 F = [[] for _ in ROCK]
 for j in range(ROWS):
@@ -87,7 +87,7 @@ def shack(a, z, w, h, d, glitch):
     m = Matrix.Translation(q) @ Matrix.Rotation(a - math.pi/2, 4, 'Z')
     for o in set(bpy.context.scene.objects) - b: o.matrix_basis = m @ o.matrix_basis
 
-LEVELS = (-12, -29, -46, -63, -80, -97, -113)
+LEVELS = (-12, -29, -46, -63, -80, -97, -113, -130, -147, -164, -181, -198, -216, -235)
 decks = {}
 for li, z in enumerate(LEVELS):
     a = r.uniform(0, 0.3); end = a + 2*math.pi - 0.14; prev = None
@@ -123,11 +123,11 @@ def bridge(a0, a1, z, m):
     for s in (-1, 1):
         tube('rope', [tuple(x + side*s + Vector((0, 0, 2.6))) for x in pts], 0.25, CABLE, 4)
         tube('deckrope', [tuple(x + side*s) for x in pts], 0.2, m, 4)
-bridge(0.25, 2.5, -30, BLUE); bridge(2.9, 0.75, -66, PINK); bridge(3.55, 5.6, -92, BLUE)
+bridge(0.25, 2.5, -30, BLUE); bridge(2.9, 0.75, -66, PINK); bridge(3.55, 5.6, -92, BLUE); bridge(1.3, 3.9, -128, PINK); bridge(5.1, 1.9, -170, BLUE)
 
 # 지상에서 벽을 타고 내려가는 굵은 전선
 for i in range(18):
-    a = 2*math.pi*i/18 + r.uniform(-0.1, 0.1); end = r.uniform(-60, -125)
+    a = 2*math.pi*i/18 + r.uniform(-0.1, 0.1); end = r.uniform(-90, -240)
     pts = [P(a, 0.8, -12), P(a, 0.8, 0.5)] + [P(a + 0.06*math.sin(k*1.7 + i), end*k/8, 1.0) for k in range(1, 9)]
     tube('trunk', [tuple(p) for p in pts], r.uniform(0.35, 0.8), CABLE, 5)
 
@@ -197,13 +197,42 @@ def shaft_lights():                                          # 미리보기 조�
     def lamp(pos, color, energy):
         l = bpy.data.lights.new('lamp', 'POINT'); l.energy = energy; l.color = color; l.shadow_soft_size = 6
         o = bpy.data.objects.new('lamp', l); bpy.context.scene.collection.objects.link(o); o.location = pos
-    for k, (z, color) in enumerate(((-6, (1.0, 0.72, 0.45)), (-40, (0.35, 0.6, 1.0)), (-74, (1.0, 0.3, 0.7)), (-106, (0.55, 0.35, 1.0)))):
+    for k, (z, color, e) in enumerate(((-4, (1.0, 0.72, 0.45), 17000), (-42, (0.35, 0.6, 1.0), 12000), (-86, (1.0, 0.3, 0.7), 6000), (-140, (0.45, 0.3, 1.0), 2500))):
         for i in range(4):
-            a = math.pi/2*i + 0.6*k; lamp((48*math.cos(a), 48*math.sin(a), z), color, 26000)
-    lamp((0, -40, 70), (0.6, 0.7, 1.0), 160000)
+            a = math.pi/2*i + 0.6*k; lamp((46*math.cos(a), 46*math.sin(a), z), color, e)
+    lamp((0, -40, 80), (0.6, 0.7, 1.0), 60000)
+
+# ═════ 깊을수록 어둡게: 면의 높이에 따라 어두운 재질로 바꾼다 ═════
+bpy.context.view_layer.update()
+for o in bpy.context.scene.objects: o.select_set(True)
+bpy.context.view_layer.objects.active = next(o for o in bpy.context.scene.objects if o.type == 'MESH')
+bpy.ops.object.convert(target='MESH')
+bpy.context.view_layer.update()
+TIERS, shades = 9, {}
+def shade(m, k):
+    if k == 0 or m.name == 'Black': return m
+    if (m.name, k) not in shades:
+        c = m.copy(); c.name = '%s_d%d' % (m.name, k); b = c.node_tree.nodes['Principled BSDF']
+        t = k/(TIERS - 1); f = (1 - t)**1.7*0.97 + 0.03
+        col = b.inputs['Base Color'].default_value; b.inputs['Base Color'].default_value = (col[0]*f, col[1]*f, col[2]*f, 1.0)
+        b.inputs['Metallic'].default_value *= f
+        b.inputs['Emission Strength'].default_value *= (1 - t)**1.5*0.93 + 0.07
+        shades[(m.name, k)] = c
+    return shades[(m.name, k)]
+for o in bpy.context.scene.objects:
+    if o.type != 'MESH' or not o.data.materials: continue
+    me = o.data.copy(); o.data = me; base = list(me.materials); mw = o.matrix_world; slot = {}
+    for poly in me.polygons:
+        z = (mw @ poly.center).z
+        k = min(TIERS - 1, max(0, int((-z - 8)/(DEPTH - 40)*TIERS)))
+        if k == 0: continue
+        key = (poly.material_index, k)
+        if key not in slot:
+            me.materials.append(shade(base[poly.material_index], k)); slot[key] = len(me.materials) - 1
+        poly.material_index = slot[key]
 
 args = sys.argv[sys.argv.index('--')+1:]
 ONLY = os.environ.get('VIEWS', '').split()
-views = [('quarter', (-170, -255, 250), (0, 8, -35), 42),
-         ('gate', (-6.0, -205.0, 175.0), (0, 20, -48), 34)]
+views = [('quarter', (-135, -200, 345), (0, 10, -75), 42),
+         ('gate', (-4.0, -135.0, 310.0), (0, 14, -95), 32)]
 export_and_render('UndernetAbyss', args[0], args[1], [v for v in views if not ONLY or v[0] in ONLY], lens=40, ground=None, night=True, after_export=shaft_lights)
