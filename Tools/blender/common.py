@@ -105,7 +105,7 @@ def curved_roof(name, z, half_w, half_d, top_w, top_d, height, lift, tile, under
     obj(f'{name}_cap', [(x, y, z + height) for x, y in top[:4]], [(0,1,2,3)], tile)
 
 
-def export_and_render(model_name, fbx, shots, views, lens=55, ground='#7FA65A', night=False):
+def export_and_render(model_name, fbx, shots, views, lens=55, ground='#7FA65A', night=False, after_export=None):
     """장면 전체를 하나로 합쳐 FBX로 내보내고 미리보기 PNG를 그린다. views = [(이름, 카메라 위치, 바라볼 곳)]"""
     import os
     os.makedirs(os.path.dirname(fbx), exist_ok=True); os.makedirs(shots, exist_ok=True)
@@ -120,6 +120,7 @@ def export_and_render(model_name, fbx, shots, views, lens=55, ground='#7FA65A', 
     print('TRIANGLES', len(model.data.loop_triangles), 'SIZE', tuple(round(d, 1) for d in model.dimensions))
     bpy.ops.export_scene.fbx(filepath=fbx, use_selection=True, apply_scale_options='FBX_SCALE_ALL',
                              axis_forward='-Z', axis_up='Y', bake_space_transform=True, mesh_smooth_type='FACE')
+    if after_export: after_export()                # 미리보기에만 보이는 것(FBX에는 안 들어감)
     sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun)
     sun.data.energy = 3.0; sun.data.color = (1.0, 0.95, 0.86); sun.data.angle = 0.03
     sun.rotation_euler = (math.radians(50), 0, math.radians(-35))
@@ -134,7 +135,7 @@ def export_and_render(model_name, fbx, shots, views, lens=55, ground='#7FA65A', 
     if night == 'storm':                          # 먹구름 낀 낮 하늘
         sun.data.energy = 2.4; sun.data.color = (0.92, 0.94, 0.97)
         bg.inputs['Color'].default_value = srgb('#6E7580'); bg.inputs['Strength'].default_value = 1.1
-    box('ground', (0, 0, -0.06), (400, 400, 0.1), mat('Ground', ground))
+    if ground: box('ground', (0, 0, -0.06), (400, 400, 0.1), mat('Ground', ground))
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
     cam.data.lens = lens
     sc.render.engine = 'CYCLES'; sc.cycles.samples = 20; sc.cycles.use_denoising = True

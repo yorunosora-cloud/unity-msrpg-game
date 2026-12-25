@@ -18,12 +18,18 @@ BLUE = glow('NeonBlue', '#1E8CFF', 2.4); PINK = glow('NeonPink', '#FF2E9A', 2.4)
 def rbox(name, c, size, m, rz=0.0):
     o = box(name, (0, 0, 0), size, m); o.location = c; o.rotation_euler = (0, 0, rz)
     return o
-def number(text, pos, normal_deg, size, m=GOLD):
-    cu = bpy.data.curves.new('num', 'FONT'); cu.body = str(text); cu.size = size
-    cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = 0.35; cu.resolution_u = 3; cu.materials.append(m)
-    o = bpy.data.objects.new('num', cu); bpy.context.scene.collection.objects.link(o)
-    o.location = pos; o.rotation_euler = (math.pi/2, 0, math.radians(normal_deg - 270))
-    return o
+# 숫자는 모델에 새기지 않는다. 자리(위치·방향·크기)와 내용을 PuzzleFortress_numbers.json으로 내보내고,
+# Unity에서 글자로 올려 자유롭게 바꾼다. 아래 LABELS는 미리보기 렌더에도 쓴다.
+LABELS = []
+def number(text, pos, normal_deg, size, group):
+    k = sum(1 for l in LABELS if l['group'] == group)
+    LABELS.append({'id': '%s_%02d' % (group, k), 'group': group, 'text': str(text), 'pos': [round(float(v), 3) for v in pos], 'facing': normal_deg % 360, 'size': size})
+def show_numbers():
+    for l in LABELS:
+        cu = bpy.data.curves.new('num', 'FONT'); cu.body = l['text']; cu.size = l['size']
+        cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = 0.35; cu.resolution_u = 3; cu.materials.append(GOLD)
+        o = bpy.data.objects.new(l['id'], cu); bpy.context.scene.collection.objects.link(o)
+        o.location = l['pos']; o.rotation_euler = (math.pi/2, 0, math.radians(l['facing'] - 270))
 
 # ═════ 3겹 팔각 성벽: 안쪽일수록 높고 수가 크다 ═════
 PRIMES = ([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53],
@@ -54,7 +60,7 @@ def ring(ap, h, primes, gate_num, edge, size, per):
         for u in cells:
             if f == 0 and abs(u) < 9 + size: continue
             p = primes[k_num % len(primes)]; k_num += 1
-            number(p, at(u, 3.0, h*0.55), deg, size)
+            number(p, at(u, 3.0, h*0.55), deg, size, 'wall%d' % gate_num)
         # 모서리 망루: 엇갈려 돌린 큐브 더미
         a = math.radians(deg + 22.5); R = ap/math.cos(math.radians(22.5)); x, y = R*math.cos(a), R*math.sin(a)
         z = 0.0
@@ -69,7 +75,7 @@ def ring(ap, h, primes, gate_num, edge, size, per):
         rbox('jline', (sx*8.6, y - 4.6, (h + 2)/2), (0.6, 0.4, h - 2), edge)
         lathe('jtip', (sx*11.0, y, h + 8), [(3.4, 0), (0.1, 6.0)], IRON, 4, False)
     rbox('lintel', (0, y, h + 2.5), (18.0, 7.0, 8.0), IRON); rbox('lline', (0, y - 3.7, h - 1.3), (17.0, 0.4, 0.5), edge)
-    number(gate_num, (0, y - 3.8, h + 2.6), 270, 6.4)
+    number(gate_num, (0, y - 3.8, h + 2.6), 270, 6.4, 'gate')
     for x in range(-7, 8, 2): rbox('bar', (x, y, (h - 2)*0.82), (0.45, 0.45, (h - 2)*0.36), STEEL)   # 반쯤 올라간 쇠창살
     rbox('barh', (0, y, (h - 2)*0.64 + 0.3), (16, 0.5, 0.5), edge)
 ring(118, 17, PRIMES[0], 15, BLUE, 6.4, 6)
@@ -88,7 +94,7 @@ for d in range(6):
     obj('dial', v, [(i, (i+1) % 12, 12 + (i+1) % 12, 12 + i) for i in range(12)] + [tuple(range(11, -1, -1)), tuple(range(12, 24))], IRON if d % 2 else STEEL)
     for i in range(12):
         deg = 30*i + off + 30
-        number((i*3 + d*7) % 10, ((ap + 0.3)*math.cos(math.radians(deg)), (ap + 0.3)*math.sin(math.radians(deg)), z + 5.5), deg, 7.0)
+        number((i*3 + d*7) % 10, ((ap + 0.3)*math.cos(math.radians(deg)), (ap + 0.3)*math.sin(math.radians(deg)), z + 5.5), deg, 7.0, 'dial%d' % d)
     z += 11.0
 lathe('collar', (0, 0, z), [(15, 0), (21, 3.5), (21, 5.0)], STEEL, 12, False); z += 5.0
 HZ = z
@@ -122,7 +128,7 @@ def key(sx, m, prime, teeth):
     for rr, hr in ((11.2, 13.2),): tube('bowline', [(x + rr*math.cos(2*math.pi*i/40), -1.0, cz + hr*math.sin(2*math.pi*i/40)) for i in range(41)], 0.55, m, 6)
     tube('bowout', [(x + 18.4*math.cos(2*math.pi*i/40), -1.0, cz + 20.4*math.sin(2*math.pi*i/40)) for i in range(41)], 0.5, m, 6)
     for dx in (-2.4, 2.4): box('vline', (x + dx, -3.6, 62), (0.5, 0.5, 108), m)
-    number(prime, (x, -0.6, cz), 270, 9.0 if prime < 100 else 7.0)
+    number(prime, (x, -0.6, cz), 270, 9.0 if prime < 100 else 7.0, 'key')
     for k, L in enumerate(teeth):                              # 이(tooth): 중심 탑 쪽으로
         zz = 52 + 6.4*k
         rbox('tooth', (x - sx*(3.0 + L/2), 0, zz), (L, 4.6, 4.6), STEEL)
@@ -145,10 +151,15 @@ for sx, m in ((-1, BLUE), (1, PINK)):
     box('edge', (sx*7.6, -105, 0.4), (0.45, 190, 0.3), m)
     for y in (-142, -162, -182):
         box('pyl', (sx*13, y, 6), (3.6, 3.6, 12), IRON); box('pylcap', (sx*13, y, 12.4), (4.2, 4.2, 0.8), m)
-        number((2, 3, 5)[(-y - 142)//20] if sx < 0 else (7, 11, 13)[(-y - 142)//20], (sx*13, y - 1.9, 7), 270, 3.4)
+        number((2, 3, 5)[(-y - 142)//20] if sx < 0 else (7, 11, 13)[(-y - 142)//20], (sx*13, y - 1.9, 7), 270, 3.4, 'pylon')
 
 args = sys.argv[sys.argv.index('--')+1:]
+import json
+os.makedirs(os.path.dirname(args[0]), exist_ok=True)
+with open(args[0][:-4] + '_numbers.json', 'w', encoding='utf-8') as fh:
+    json.dump({'note': '좌표는 블렌더 기준(m, Z가 위, 정면 -Y). facing은 글자가 바라보는 방향(도).', 'color': '#FFC247', 'labels': LABELS}, fh, ensure_ascii=False, indent=1)
+print('LABELS', len(LABELS))
 ONLY = os.environ.get('VIEWS', '').split()
 views = [('quarter', (-250, -320, 250), (0, 0, 40), 42),
          ('gate', (-16.0, -345.0, 70.0), (0, 0, 72), 38)]
-export_and_render('PuzzleFortress', args[0], args[1], [v for v in views if not ONLY or v[0] in ONLY], lens=40, ground='#0B0D13', night=True)
+export_and_render('PuzzleFortress', args[0], args[1], [v for v in views if not ONLY or v[0] in ONLY], lens=40, ground='#0B0D13', night=True, after_export=show_numbers)
