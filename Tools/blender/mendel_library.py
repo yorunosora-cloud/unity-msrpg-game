@@ -63,19 +63,22 @@ def gallery(x0, y0, x1, y1):
 CELL, GAP, MID = 56.0, 9.0, 46.0
 def centre(i): return (-1 if i < 2 else 1)*(MID/2 + CELL/2 + (CELL + GAP if i in (0, 3) else 0))
 GAM = ((1, 1), (1, 0), (0, 1), (0, 0))
-def peas(x, y, w, d, col):
+BLOOMS = []                                                   # 꽃 자리를 모두 모은 뒤 색을 섞는다
+def peas(x, y, w, d):
     box('bed', (x, y, 0.45), (w, d, 0.5), SOIL)
     for px in range(int(w//2.6)):
         qx = x - w/2 + 1.3 + 2.6*px
         for py in range(int(d//3.0)):
             qy = y - d/2 + 1.5 + 3.0*py
             lathe('vine', (qx, qy, 0.6), [(0.8, 0), (0.1, 2.2)], LEAF, 5, False)
-            lathe('bloom', (qx + r.uniform(-0.3, 0.3), qy - 0.3, 1.8), [(0.1, 0), (1.15, 0.7), (0.1, 1.4)], col, 6)
+            BLOOMS.append((qx + r.uniform(-0.3, 0.3), qy - 0.3, 1.8))
         tube('stake', [(qx, y - d/2, 2.6), (qx, y + d/2, 2.6)], 0.09, WOOD2, 4)
+PHENO = [(bool(GAM[i][0] or GAM[j][0]), bool(GAM[i][1] or GAM[j][1])) for i in range(4) for j in range(4)]   # 9:3:3:1
+r.shuffle(PHENO)
 for row in range(4):
     for col in range(4):
         cx, cy = centre(col), -centre(row)
-        yellow = GAM[row][0] or GAM[col][0]; round_ = GAM[row][1] or GAM[col][1]
+        yellow, round_ = PHENO[row*4 + col]
         box('court', (cx, cy, 0.15), (CELL, CELL, 0.3), COURT)
         back = cy + CELL/2 - 10
         hall(cx, back, 34, 13, 8.5, 9)
@@ -83,12 +86,18 @@ for row in range(4):
             b = mark(); hall(0, 0, 20, 9, 6.0, 6)
             transform(b, Matrix.Translation((cx + sx*(CELL/2 - 7), cy - 4, 0)) @ Matrix.Rotation(-sx*math.pi/2, 4, 'Z'))
         colm = YELLOW if yellow else GREEN
-        for sx in (-1, 1): peas(cx + sx*10.0, cy - 9.0, 11, 21, colm)
+        for sx in (-1, 1): peas(cx + sx*10.0, cy - 9.0, 11, 21)
         # 둥근 완두 = 둥근 연못, 주름진 완두 = 주름 연못
         n = 40; pts = [(cx + (4.4 if round_ else 4.4*(1 + 0.3*math.cos(8*2*math.pi*i/n)))*math.cos(2*math.pi*i/n), cy - 9 + (4.4 if round_ else 4.4*(1 + 0.3*math.cos(8*2*math.pi*i/n)))*math.sin(2*math.pi*i/n)) for i in range(n)]
         obj('pond', [(x, y, 0.55) for x, y in pts], [tuple(range(n))], WATER)
         tube('prim', [(x, y, 0.6) for x, y in pts + pts[:1]], 0.5, STONE, 6)
         lathe('peastone', (cx, cy - 9, 0.5), [(0.3, 0), (1.7, 0.9), (1.8, 2.0), (1.2, 3.0), (0.1, 3.4)], colm, 12 if round_ else 6, round_ == 1)
+
+# 완두꽃: 노랑 3 : 초록 1, 자리는 무작위
+assert len(BLOOMS) % 4 == 0
+colours = [YELLOW]*(len(BLOOMS)*3//4) + [GREEN]*(len(BLOOMS)//4); r.shuffle(colours)
+for pos, col_ in zip(BLOOMS, colours): lathe('bloom', pos, [(0.1, 0), (1.15, 0.7), (0.1, 1.4)], col_, 6)
+print('PEAS yellow', colours.count(YELLOW), 'green', colours.count(GREEN))
 
 # 회랑: 칸 사이와 가운데 큰길 양쪽
 edges = sorted([centre(i) + s*(CELL/2 + 2.6) for i in range(4) for s in (-1, 1)])
