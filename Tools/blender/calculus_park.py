@@ -1,4 +1,4 @@
-"""뉴턴·라이프니츠 놀이동산 (아틀란티스): 좌우 두 롤러코스터(미분·적분), 좌우로 갈라지는 후룸라이드, 대관람차. 겉모습만 만든다.
+"""뉴턴·라이프니츠 놀이동산 (아틀란티스): 좌우 두 롤러코스터(미분·적분), 가운데 성, 대관람차, 좌표평면 광장, 울타리. 겉모습만 만든다.
 실행: blender -b -P calculus_park.py -- <fbx> <미리보기 폴더>"""
 import bpy, math, os, sys, random
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -136,40 +136,37 @@ for k in range(20):
 for i in range(60): x, y, z = wp(2*math.pi*i/60, WR + 2.4, -6); ball(x, y, z, 1.0, BULB, 8)
 ball(WX, WY - 9, WZ, 7, GOLD, 24)
 
-# ═════ 후룸라이드: 탑에서 좌우로 갈라지는 폭포 물길 ═════
-def tower_round(x, y):
-    lathe('ftower', (x, y, 0), [(19, 0), (16, 6), (13, 52), (17, 56), (17, 60)], WHITE, 24, False)
-    for z in (14, 30, 46): tube('fband', circle(x, y, 16 - z*0.065, z), 0.9, BLUE, 8)
-    disc('fpond', x, y, 16.5, 60.3, WATER, 32); tube('fkerb', circle(x, y, 17, 61), 1.2, YEL, 8)
-    for k in range(8):
-        a = 2*math.pi*k/8
-        lathe('fpost', (x + 14*math.cos(a), y + 14*math.sin(a), 60), [(1.0, 0), (1.0, 15)], WHITE, 8, False)
-    striped(x, y, 75, 19, 20, PINK, WHITE)
-tower_round(0, 58)
-for s in (-1, 1):
-    path = [Vector((s*x, y, z)) for x, y, z in ((12, 48, 60), (32, 40, 56), (46, 20, 50), (38, 2, 44), (24, -2, 40), (26, -10, 36), (38, -20, 20), (46, -30, 4))]
-    fine = []
-    for i in range(len(path) - 1):
-        p0, p1, p2, p3 = path[max(i - 1, 0)], path[i], path[i + 1], path[min(i + 2, len(path) - 1)]
-        for j in range(10):
-            t = j/10
-            fine.append(0.5*((2*p1) + (p2 - p0)*t + (2*p0 - 5*p1 + 4*p2 - p3)*t*t + (3*p1 - p0 - 3*p2 + p3)*t*t*t))
-    fine.append(path[-1])
-    lf, rt = [], []
-    for i, p in enumerate(fine):
-        t = (fine[min(i + 1, len(fine) - 1)] - fine[max(i - 1, 0)]).normalized()
-        d = t.cross(Vector((0, 0, 1))).normalized()*5.0; lf.append(p - d); rt.append(p + d)
-    m_ = len(fine)
-    obj('flume', [tuple(p) for p in lf] + [tuple(p) for p in rt], [(i, i + 1, m_ + i + 1, m_ + i) for i in range(m_ - 1)], WATER)
-    for edge in (lf, rt): tube('wall', [tuple(p + Vector((0, 0, 1.0))) for p in edge], 1.5, ORANGE, 8)
-    for i in range(6, m_ - 4, 9): tube('fleg', [(fine[i].x, fine[i].y, 0), (fine[i].x, fine[i].y, fine[i].z - 0.5)], 1.1, WHITE, 8)
-    boat = fine[52]; box('log', (boat.x, boat.y, boat.z + 1.8), (5, 7, 3), TRUNK)
-    disc('splash', s*50, -40, 24, 0.7, WATER, 48); tube('srim', circle(s*50, -40, 24, 1.2), 1.6, WHITE, 8)
-    for _ in range(26):
-        a, d = r.uniform(0, 2*math.pi), r.uniform(0, 12); rad = r.uniform(1.4, 3.6)
-        lathe('foam', (s*47 + d*math.cos(a), -33 + d*math.sin(a)*0.6, 0.7), [(rad, 0), (rad*0.8, rad*0.7), (0.1, rad*1.3)], FOAM, 8)
+# ═════ 가운데 성 (포물선 높이의 탑들) ═════
+STONE = mat('CastleStone', '#E9DCC4', 0.7); ROOFB = mat('CastleRoof', '#2F6FB5', 0.45); DOOR = mat('CastleDoor', '#4A2F55', 0.7)
+def spire(x, y, z0, h, rad, m=ROOFB):
+    lathe('tw', (x, y, z0), [(rad*1.15, 0), (rad, 2.5), (rad*0.94, h - 2), (rad*1.2, h), (rad*1.2, h + 2)], STONE, 20, False)
+    for k in range(3): box('twin', (x, y - rad*0.98, z0 + h*(0.3 + 0.22*k)), (rad*0.3, 0.6, rad*0.6), BULB)
+    lathe('cone', (x, y, z0 + h + 2), [(rad*1.45, 0), (rad*0.7, rad*1.5), (0.1, rad*3.6)], m, 24, False)
+    top = z0 + h + 2 + rad*3.6
+    tube('cpole', [(x, y, top - 1), (x, y, top + 6)], 0.3, GOLD, 5); obj('cflag', [(x, y, top + 6), (x + 7, y, top + 4.2), (x, y, top + 2.4)], [(0, 1, 2)], PINK)
+    ball(x, y, top, rad*0.2, GOLD)
+CY = 48.0
+box('cbase', (0, CY, 3), (86, 44, 6), PATH)
+box('keep', (0, CY + 4, 22), (58, 24, 32), STONE)
+for x in range(-28, 29, 8): box('merlon', (x, CY - 8, 39.5), (4, 2.5, 3), STONE)
+box('gatehouse', (0, CY - 12, 18), (24, 10, 24), STONE)
+box('cdoor', (0, CY - 17.2, 14), (10, 0.6, 14), DOOR); obj('carch', [(5*math.cos(math.pi*i/16), CY - 17.55, 21 + 5*math.sin(math.pi*i/16)) for i in range(17)], [tuple(range(17))], DOOR)
+for i in range(6): box('cstep', (0, CY - 23 - 1.2*(5 - i), 0.5*(i + 1)), (16, 1.4, 1.0*(i + 1)), PATH)
+for x in (-20, -11, 11, 20): box('kwin', (x, CY - 8.2, 27), (4, 0.6, 8), BULB)
+for x in (-38, -24, -12, 0, 12, 24, 38):                      # 탑 높이가 뒤집은 포물선을 그린다
+    h = 66 - 0.028*x*x
+    spire(x, CY + (10 if x == 0 else (-6 if abs(x) == 24 else 4)), 6, h, 6.5 if x == 0 else (5.6 if abs(x) == 38 else 4.4), PINK if abs(x) in (12,) else ROOFB)
 
 # ═════ 회전목마, 찻잔, 그네, 낙하탑 ═════
+TANPINK = glow('MarkPink', '#FF2E93', 1.3)
+def text(body, x, y, z, size, m, depth=0.25):
+    cu = bpy.data.curves.new('t', 'FONT'); cu.body = body; cu.size = size; cu.extrude = depth; cu.offset = size*0.018
+    cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
+    tmp = bpy.data.objects.new('tmp', cu); bpy.context.scene.collection.objects.link(tmp)
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(tmp); o = bpy.data.objects.new('text', me); bpy.context.scene.collection.objects.link(o)
+    me.materials.clear(); me.materials.append(m); o.location = (x, y, z); o.rotation_euler = (math.pi/2, 0, 0)
+    return o
 def carousel(x, y):
     lathe('cbase', (x, y, 0), [(27, 0), (26, 3), (0.1, 3)], WHITE, 48, False); tube('cring', circle(x, y, 26.6, 3.2), 0.8, GOLD, 8)
     lathe('core', (x, y, 3), [(7, 0), (7, 17)], PINK, 16, False)
@@ -206,6 +203,10 @@ def drop(x, y):
         for sy in (-3.5, 3.5): tube('dpost', [(x + sx, y + sy, 5), (x + sx, y + sy, 150)], 0.8, ORANGE, 8)
     for z in range(10, 148, 9):
         tube('dlace', [(x - 3.5, y - 3.5, z), (x + 3.5, y - 3.5, z + 9), (x + 3.5, y + 3.5, z), (x - 3.5, y + 3.5, z + 9), (x - 3.5, y - 3.5, z)], 0.35, ORANGE, 4)
+    for k in (1, 2, 3, 4):                                    # 떨어진 거리 ∝ 시간² : 1, 4, 9, 16
+        z = 150 - 9*k*k
+        tube('mark', [(x - 6, y - 6, z), (x + 6, y - 6, z), (x + 6, y + 6, z), (x - 6, y + 6, z), (x - 6, y - 6, z)], 0.9, TANPINK, 6)
+        box('mplate', (x - 12, y - 6, z), (10, 0.8, 7), DARK); text(str(k*k), x - 12, y - 6.6, z, 6.0, BULB)
     lathe('gondola', (x, y, 108), [(7, 0), (12, 2), (12, 5), (6, 6)], PURPLE, 24, False)
     for k in range(12): ball(x + 11*math.cos(2*math.pi*k/12), y + 11*math.sin(2*math.pi*k/12), 115, 1.1, WHITE, 8)
     lathe('dcap', (x, y, 150), [(8, 0), (8, 3), (0.1, 12)], YEL, 16, False); ball(x, y, 165, 2.4, BULB)
@@ -242,8 +243,6 @@ for dz, m, rad in ((0, RED, 2.2), (5, YEL, 1.6), (9, BLUE, 1.2)): tube('arch', [
 for x, y, z in arch[1::2]: ball(x, GY - 2.8, z, 1.0, BULB, 8)
 for s in (-1, 1):
     box('wing', (s*42, GY, 9), (14, 9, 18), PINK); box('wroof', (s*42, GY, 19), (16, 11, 2), GOLD)
-    for i in range(14): box('fence', (s*(68 + 10*i), GY + (i*i)*0.35, 4), (1.6, 1.6, 8), CANDY[i % 6])
-    tube('frail', [(s*(68 + 10*i), GY + (i*i)*0.35, 6.5) for i in range(14)], 0.5, WHITE, 6)
 def stall(x, y, m):
     box('counter', (x, y, 3), (12, 9, 6), WHITE); box('top', (x, y, 6.3), (13, 10, 0.6), m)
     for sx in (-5.8, 5.8):
@@ -265,9 +264,92 @@ for _ in range(230):
 for x, y in ((-90, -40), (90, -40), (-58, -150), (58, -150), (-150, -130), (150, -130), (-170, 170), (170, 170), (-58, 120), (58, 120)):
     for _ in range(4): tree(x + r.uniform(-14, 14), y + r.uniform(-14, 14), r.uniform(0.7, 1.2))
 
+# ═════ 둘레 울타리: 쇠창살, 기둥, 산울타리 ═════
+IRON = mat('Iron', '#26304A', 0.4, 0.6); HEDGE = mat('Hedge', '#3E7030', 0.95)
+FR, FC = 262.0, (0.0, 14.0)
+def fp(a, rad=FR): return (FC[0] + rad*math.cos(a), FC[1] + rad*math.sin(a))
+gap = math.asin(62/FR)
+a0, a1 = 1.5*math.pi + gap, 3.5*math.pi - gap
+npk = int((a1 - a0)*FR/3.2)
+for i in range(npk + 1):
+    a = a0 + (a1 - a0)*i/npk; x, y = fp(a)
+    lathe('picket', (x, y, 0), [(0.32, 0), (0.32, 9.0), (0.85, 9.6), (0.05, 11.4)], IRON, 6, False)
+for z, rad in ((2.0, 0.42), (7.8, 0.42)): tube('frail', [fp(a0 + (a1 - a0)*i/240) + (z,) for i in range(241)], rad, IRON, 6)
+tube('hedge', [fp(a0 + (a1 - a0)*i/240, FR - 4.5) + (1.4,) for i in range(241)], 2.6, HEDGE, 8)
+for i in range(29):
+    a = a0 + (a1 - a0)*i/28; x, y = fp(a)
+    box('fpillar', (x, y, 6.5), (4.6, 4.6, 13), STONE); box('fcap', (x, y, 13.5), (5.8, 5.8, 1.2), GOLD); ball(x, y, 16, 1.9, BULB, 10)
+for s in (-1, 1):                                             # 정문과 울타리를 잇는 담
+    x1, y1 = fp(1.5*math.pi + s*gap)
+    for i in range(12):
+        t = i/11; x, y = s*62 + (x1 - s*62)*t, GY + (y1 - GY)*t
+        lathe('picket', (x, y, 0), [(0.32, 0), (0.32, 9.0), (0.85, 9.6), (0.05, 11.4)], IRON, 6, False)
+    for z in (2.0, 7.8): tube('frail', [(s*62, GY, z), (x1, y1, z)], 0.42, IRON, 6)
+
+# ═════ 좌표평면 광장: 축, 눈금, 사인(연두)과 그 미분인 코사인(분홍) ═════
+AX = mat('AxisInk', '#2B3352', 0.6); SIN = mat('SinPaint', '#8FB300', 0.6); COS = mat('CosPaint', '#E0337F', 0.6)
+OY = -86.0
+def flat(name, pts, w, m, z):
+    lf, rt = [], []
+    for i, p in enumerate(pts):
+        q0, q1 = pts[max(i - 1, 0)], pts[min(i + 1, len(pts) - 1)]
+        dx, dy = q1[0] - q0[0], q1[1] - q0[1]; l = math.hypot(dx, dy) or 1
+        lf.append((p[0] - dy/l*w/2, p[1] + dx/l*w/2, z)); rt.append((p[0] + dy/l*w/2, p[1] - dx/l*w/2, z))
+    n = len(pts); obj(name, lf + rt, [(i, n + i, n + i + 1, i + 1) for i in range(n - 1)], m)
+flat('xaxis', [(-228, OY), (228, OY)], 2.6, AX, 0.62); flat('yaxis', [(0, OY), (0, 150)], 2.6, AX, 0.62)
+for x in range(-200, 201, 40):
+    if x: flat('tick', [(x, OY - 6), (x, OY + 6)], 1.8, AX, 0.64)
+obj('xarrow', [(246, OY, 0.66), (226, OY + 9, 0.66), (226, OY - 9, 0.66)], [(0, 1, 2)], AX)
+obj('yarrow', [(0, 168, 0.66), (-9, 148, 0.66), (9, 148, 0.66)], [(0, 1, 2)], AX)
+xs = [-214 + 428*i/300 for i in range(301)]
+flat('sin', [(x, OY + 40*math.sin(x/34)) for x in xs], 5.0, SIN, 0.68)
+flat('cos', [(x, OY + 40*math.cos(x/34)) for x in xs], 3.0, COS, 0.70)
+
+# ═════ 전광판과 탑승장 ═════
+def board(x, y, z, w, h):
+    box('board', (x, y, z), (w, 2.0, h), DARK)
+    tube('bframe', [(x - w/2, y - 1.2, z - h/2), (x + w/2, y - 1.2, z - h/2), (x + w/2, y - 1.2, z + h/2), (x - w/2, y - 1.2, z + h/2), (x - w/2, y - 1.2, z - h/2)], 0.8, GOLD, 8)
+    for i in range(int(w/5) + 1):
+        for dz in (-h/2 - 1.6, h/2 + 1.6): ball(x - w/2 + w*i/int(w/5), y - 1.2, z + dz, 0.8, BULB, 8)
+MY = GY - 6
+board(0, MY, 62, 66, 17)
+text('∫', -26, MY - 1.3, 62, 12.0, BULB); text('b', -22.5, MY - 1.3, 67, 4.0, BULB); text('a', -22.6, MY - 1.3, 57.0, 4.6, BULB)
+text('f(x) dx = F(b) − F(a)', 5.5, MY - 1.3, 62, 5.4, BULB)
+def station(x, y, sign, col):
+    box('deck', (x, y, 5), (34, 14, 2), PATH)
+    for sx in (-15, 0, 15):
+        for sy in (-5.5, 5.5): tube('stpost', [(x + sx, y + sy, 0), (x + sx, y + sy, 19)], 0.7, WHITE, 6)
+    curved_b = mark(); striped(0, 0, 19, 12, 7, col, WHITE, 16, False)
+    for o in set(bpy.context.scene.objects) - curved_b: o.matrix_basis = Matrix.Translation((x, y, 0)) @ Matrix.Diagonal((1.6, 0.8, 1, 1)) @ o.matrix_basis
+    board(x, y - 11, 19, 24, 11); text(sign, x, y - 12.3, 19, 7.0, BULB)
+    for k in range(4):                                        # 지그재그 대기줄
+        yy = y - 16 - 4*k
+        tube('queue', [(x - 14, yy, 2.6), (x + 14, yy, 2.6)], 0.3, STEEL, 5)
+        for qx in range(-14, 15, 7): tube('qpost', [(x + qx, yy, 0), (x + qx, yy, 2.8)], 0.3, STEEL, 5)
+station(-112, -30, 'dy/dx', RED)
+station(112, -34, '∫ f dx', BLUE)
+
+# ═════ 먹거리 광장, 벤치, 풍선 ═════
+def table(x, y, m):
+    lathe('tleg', (x, y, 0), [(0.4, 0), (0.4, 3.2), (3.0, 3.4), (3.0, 3.8), (0.1, 3.8)], WHITE, 12, False)
+    tube('upole', [(x, y, 3.8), (x, y, 9)], 0.25, STEEL, 5); striped(x, y, 8.2, 5.2, 2.6, m, WHITE, 10, False)
+for i in range(4):
+    for j in range(3): table(-190 + 17*i + 6*(j % 2), -122 - 17*j, CANDY[(i + j) % 6])
+for i in range(3): stall(-192 + 28*i, -102, CANDY[(i*2 + 1) % 6])
+for i in range(7):
+    for s in (-1, 1):
+        y = -114 - 17*i
+        box('bench', (s*12.4, y, 2.0), (2.4, 7, 0.8), TRUNK); box('bback', (s*13.6, y, 3.4), (0.6, 7, 2.2), TRUNK)
+for bx, by in ((-34, -212), (34, -196), (-44, -100), (46, -118)):
+    for k in range(7):
+        dx, dy, dz = r.uniform(-4, 4), r.uniform(-4, 4), r.uniform(11, 18)
+        tube('string', [(bx, by, 4), (bx + dx, by + dy, dz)], 0.08, DARK, 3); ball(bx + dx, by + dy, dz + 1.6, 1.8, CANDY[k % 6], 10)
+    box('cart', (bx, by, 2), (4, 4, 4), RED)
+
 def preview(): box('far', (0, 0, -0.3), (2600, 2600, 0.3), GRASS)
 args = sys.argv[sys.argv.index('--')+1:]
 ONLY = os.environ.get('VIEWS', '').split()
-views = [('quarter', (-330, -540, 370), (0, -12, 36), 52),
-         ('gate', (-40.0, -610.0, 150.0), (0, -20, 66), 50)]
+views = [('quarter', (-300, -520, 440), (0, -12, 20), 48),
+         ('gate', (-40.0, -610.0, 150.0), (0, -20, 66), 50),
+         ('sign', (0.0, -430.0, 70.0), (0, -238, 48), 70)]
 export_and_render('CalculusPark', args[0], args[1], [v for v in views if not ONLY or v[0] in ONLY], lens=40, ground=None, after_export=preview)
