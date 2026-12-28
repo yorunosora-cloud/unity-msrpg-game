@@ -23,10 +23,15 @@ def transform(before, m):
 def circle(cx, cy, rad, z, n=64): return [(cx + rad*math.cos(2*math.pi*i/n), cy + rad*math.sin(2*math.pi*i/n), z) for i in range(n + 1)]
 
 X0, X1, HT = 14.0, 170.0, 172.0                               # 폭포의 x 범위와 꼭대기 높이
-def f(x):                                                     # 넓이를 재는 곡선 (위에서 오른쪽 아래로)
-    u = (x - X0)/(X1 - X0)
-    return 14 + (HT - 14)*(1 - u*u*(3 - 2*u))
-def df(x): return (f(x + 0.1) - f(x - 0.1))/0.2
+# 극점 (u, 높이). 좌우가 서로 다른 함수: 왼쪽은 봉우리 둘, 오른쪽은 큰 골짜기 하나
+NODES = {-1: ((0, HT), (0.22, 74), (0.46, 136), (0.70, 46), (0.85, 82), (1, 16)),
+          1: ((0, HT), (0.30, 54), (0.62, 118), (0.80, 66), (1, 14))}
+def f(x, s):
+    u = min(1, max(0, (x - X0)/(X1 - X0))); n = NODES[s]
+    for (u0, h0), (u1, h1) in zip(n, n[1:]):
+        if u <= u1:
+            t = (u - u0)/(u1 - u0); return h0 + (h1 - h0)*t*t*(3 - 2*t)
+    return n[-1][1]
 
 # ═════ 절벽: 네모 돌기둥 ═════
 def pillar(x, y, w, d, h, m, cap=True):
@@ -35,18 +40,19 @@ def pillar(x, y, w, d, h, m, cap=True):
 x = -228.0
 while x < 228:
     w = r.uniform(9, 16); cx = x + w/2; ax = abs(cx)
-    top = (f(min(max(ax, X0), X1)) - 1) if ax < X1 + 2 else max(8, 40 - (ax - X1)*0.6)
+    side = -1 if cx < 0 else 1
+    top = (f(ax, side) - 1) if ax < X1 + 2 else max(8, 40 - (ax - X1)*0.6)
     pillar(cx, 18 + r.uniform(-3, 3), w, 36, max(6, top - r.uniform(0, 3)), r.choice(ROCKS), ax >= X1)
-    h2 = (f(min(max(ax, X0), X1)) + r.uniform(8, 30)) if ax < X1 else r.uniform(14, 44)
+    h2 = (f(ax, side) + r.uniform(6, 18)) if ax < X1 else r.uniform(14, 44)
     pillar(cx + r.uniform(-2, 2), 52 + r.uniform(-4, 4), w + 1, 30, h2, r.choice(ROCKS))
     pillar(cx + r.uniform(-4, 4), 80 + r.uniform(-5, 5), w + 3, 28, h2*r.uniform(0.55, 0.85), r.choice(ROCKS))
     x += w
 
 # ═════ 좌우 폭포: 직사각형 물기둥 = 리만 합, 곡선과 접선 ═════
-N = 24; dx = (X1 - X0)/N
+N = 26; dx = (X1 - X0)/N
 def fall(s):
     for i in range(N):
-        a = X0 + dx*i; mid = a + dx/2; h = f(mid); cx = s*mid
+        a = X0 + dx*i; mid = a + dx/2; h = f(mid, s); cx = s*mid
         front = -7.0 - 2.2*(i % 2)
         box('sheet', (cx, (front + 1)/2, h/2), (dx - 1.1, 1 - front, h), W1 if i % 2 else W2)
         box('lip', (cx, (front + 1)/2 - 0.3, h + 0.35), (dx - 0.9, 1.8 - front, 0.8), LIP)
@@ -56,11 +62,11 @@ def fall(s):
         for _ in range(3):
             rad = r.uniform(1.6, 3.4); px, py = cx + r.uniform(-3, 3), front - r.uniform(0.5, 7)
             lathe('foam', (px, py, 0), [(rad, 0), (rad*0.75, rad*0.55), (0.1, rad*0.8)], FOAM, 9)
-    tube('curve', [(s*x, -12.5, f(x)) for x in [X0 + (X1 - X0)*i/90 for i in range(91)]], 1.25, GOLD, 10)
-    x0 = X0 + (X1 - X0)*(0.17 if s < 0 else 0.83)             # 접선: 왼쪽과 오른쪽이 다른 점
-    m = df(x0); half = 62/math.sqrt(1 + m*m)
-    tube('tangent', [(s*(x0 - half), -15.5, f(x0) - m*half), (s*(x0 + half), -15.5, f(x0) + m*half)], 1.0, TAN, 8)
-    lathe('point', (s*x0, -15.8, f(x0) - 3.8), [(0.1, 0), (3.2, 1.6), (3.8, 3.8), (3.2, 6.0), (0.1, 7.6)], TAN, 24)
+    tube('curve', [(s*x, -12.5, f(x, s)) for x in [X0 + (X1 - X0)*i/180 for i in range(181)]], 1.25, GOLD, 10)
+    x0 = X0 + (X1 - X0)*(0.46 if s < 0 else 0.30)             # 접선: 봉우리(극댓값)와 골짜기(극솟값)에서 수평
+    z = f(x0, s)
+    tube('tangent', [(s*(x0 - 34), -15.5, z), (s*(x0 + 34), -15.5, z)], 1.0, TAN, 8)
+    lathe('point', (s*x0, -15.8, z - 3.8), [(0.1, 0), (3.2, 1.6), (3.8, 3.8), (3.2, 6.0), (0.1, 7.6)], TAN, 24)
 for s in (-1, 1): fall(s)
 
 # ═════ 가운데: 물이 갈라지는 꼭대기 샘과 신전 ═════
