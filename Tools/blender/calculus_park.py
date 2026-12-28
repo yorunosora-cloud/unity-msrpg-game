@@ -42,7 +42,7 @@ def spline(P, per=14):
             t = j/per
             out.append(0.5*((2*p1) + (p2 - p0)*t + (2*p0 - 5*p1 + 4*p2 - p3)*t*t + (3*p1 - p0 - 3*p2 + p3)*t*t*t))
     return out
-def coaster(pts, col, spine, car_at):
+def coaster(pts, col, spine, car_at, no_sup=()):
     path = spline(pts); n = len(path)
     ups, sides, tans = [], [], []
     up = Vector((0, 0, 1))
@@ -60,7 +60,7 @@ def coaster(pts, col, spine, car_at):
         run += (path[(i + 1) % n] - path[i]).length
         if i % 3 == 0:
             tube('tie', [tuple(path[i] - sides[i]*2.2), tuple(path[i] - ups[i]*2.4), tuple(path[i] + sides[i]*2.2)], 0.35, spine, 4)
-        if run - last_sup > 19 and ups[i].z > 0.6 and path[i].z > 9:
+        if run - last_sup > 19 and ups[i].z > 0.6 and path[i].z > 9 and not (no_sup and no_sup[0] <= i < no_sup[1]):
             last_sup = run
             b = path[i] - ups[i]*3.2
             tube('support', [(b.x, b.y, 0), tuple(b)], 1.0, WHITE, 8)
@@ -75,15 +75,48 @@ def coaster(pts, col, spine, car_at):
         v = [tuple(o + t*a + s*b_ + u*h) for h in (-0.8, 2.2) for a, b_ in ((-3.3, -2.7), (3.3, -2.7), (3.3, 2.7), (-3.3, 2.7))]
         obj('car', v, [(0,3,2,1), (4,5,6,7), (0,1,5,4), (1,2,6,5), (2,3,7,6), (3,0,4,7)], YEL if col is RED else PINK)
         for a in (-1.5, 1.5): ball(*(o + t*a + u*3.0), 1.0, WHITE, 8)
+    return path, tans, ups
 
 # 왼쪽(뉴턴·미분): 높은 리프트 → 수직 낙하 → 수직 회전 → 낙타 등
 loop = [(-138 + 30*math.sin(a), -62 + 7*a/(2*math.pi), 8 + 34*(1 - math.cos(a))) for a in [2*math.pi*i/10 for i in range(11)]]
-coaster([(-60, -40, 12), (-52, 30, 26), (-64, 96, 78), (-92, 128, 128), (-124, 136, 140), (-158, 126, 122), (-176, 108, 40), (-192, 80, 9), (-224, 34, 30), (-226, -20, 56), (-204, -60, 14), (-176, -68, 8)]
+RP, RT, RU = coaster([(-60, -40, 12), (-52, 30, 26), (-64, 96, 78), (-92, 128, 128), (-124, 136, 140), (-158, 126, 122), (-176, 108, 40), (-192, 80, 9), (-224, 34, 30), (-226, -20, 56), (-204, -60, 14), (-176, -68, 8)]
         + loop + [(-104, -56, 9), (-76, -84, 30), (-48, -82, 12)], RED, DARK, 0.30)
 # 오른쪽(라이프니츠·적분): 점점 낮아지는 작은 언덕의 연속 + 나선
 helix = [(168 + (30 - k*0.4)*math.cos(a), 82 + (30 - k*0.4)*math.sin(a), 96 - 3.6*k) for k, a in enumerate([-math.pi/2 + 2*math.pi*k/8 for k in range(17)])]
-coaster([(56, -46, 12), (50, 24, 34), (74, 72, 76), (120, 62, 100)] + helix
-        + [(188, 40, 30), (218, 8, 52), (228, -24, 20), (212, -58, 44), (184, -78, 14), (154, -76, 36), (126, -72, 10), (100, -76, 28), (74, -82, 10)], BLUE, WHITE, 0.62)
+BP, BT, BU = coaster([(56, -46, 12), (50, 24, 34), (74, 72, 76), (120, 62, 100)] + helix
+        + [(188, 40, 30), (218, 8, 52), (228, -26, 34), (210, -66, 72), (178, -86, 90), (146, -90, 62), (116, -90, 40), (90, -88, 26), (66, -82, 12)], BLUE, WHITE, 0.62, no_sup=(14*22, 14*28))
+
+# ── 적분: 선로 아래 넓이를 채우는 직사각형 판. 뒤로 갈수록 얇아진다 (리만 합의 극한) ──
+RIEM = [glow('Riem%d' % i, c, 0.25, 0.8, 0.3) for i, c in enumerate(('#C8D200', '#35B8D8'))]
+seg = BP[14*22:14*28 + 1]
+acc = [0.0]
+for a, b_ in zip(seg, seg[1:]): acc.append(acc[-1] + math.hypot(b_.x - a.x, b_.y - a.y))
+def at(d):
+    for i in range(len(seg) - 1):
+        if d <= acc[i + 1]:
+            t = (d - acc[i])/max(acc[i + 1] - acc[i], 1e-6); return seg[i].lerp(seg[i + 1], t)
+    return seg[-1]
+d, k = 0.0, 0
+while d < acc[-1] - 2:
+    w = 11.0 - 8.4*(d/acc[-1])
+    a, m_, b_ = at(d), at(d + w/2), at(min(d + w, acc[-1]))
+    h = m_.z - 3.8
+    if h > 2:
+        o = box('riemann', (0, 0, 0), (w - 0.7, 3.2, h), RIEM[k % 2])
+        o.location = (m_.x, m_.y, h/2); o.rotation_euler = (0, 0, math.atan2(b_.y - a.y, b_.x - a.x))
+        tube('rtop', [(a.x, a.y, h + 0.1), (b_.x, b_.y, h + 0.1)], 0.5, WHITE, 5)
+    d += w; k += 1
+
+# ── 미분: 빨간 선로의 접선 (꼭대기·급강하·바닥) ──
+TAN = glow('Tangent', '#FF2E93', 1.3)
+crest = max(range(14*9), key=lambda i: RP[i].z)
+drop_ = min(range(crest, crest + 14*3), key=lambda i: RT[i].z)
+valley = min(range(crest, crest + 14*5), key=lambda i: RP[i].z)
+for i, half in ((crest, 34), (drop_, 32), (valley, 30)):
+    q = RP[i] + Vector((0, -4.0, 0)); t = RT[i].copy()
+    if i != drop_: t.z = 0; t.normalize()
+    tube('tangent', [tuple(q - t*half*1.15), tuple(q + t*half*1.15)], 1.35, TAN, 8)
+    ball(q.x, q.y, q.z, 3.4, TAN, 16)
 
 # ═════ 대관람차 ═════
 WX, WY, WZ, WR = 0.0, 165.0, 100.0, 82.0
@@ -166,7 +199,7 @@ def swings(x, y):
     for k in range(18):
         a = 2*math.pi*k/18; top = (x + 18*math.cos(a), y + 18*math.sin(a), 46); seat = (x + 31*math.cos(a), y + 31*math.sin(a), 22)
         tube('chain', [top, seat], 0.2, DARK, 4); box('seat', seat, (2.6, 2.6, 1.0), CANDY[k % 6]); ball(seat[0], seat[1], seat[2] + 2.0, 1.0, WHITE, 8)
-swings(112, -128)
+swings(196, -150)
 def drop(x, y):
     lathe('dbase', (x, y, 0), [(14, 0), (12, 5), (0.1, 5)], DARK, 8, False)
     for sx in (-3.5, 3.5):
@@ -190,12 +223,25 @@ def turret(x, m):
     striped(x, GY, 39, 13.5, 24, m, WHITE)
     tube('flagpole', [(x, GY, 63), (x, GY, 74)], 0.3, GOLD, 5)
     obj('flag', [(x, GY, 74), (x + 9, GY, 71.5), (x, GY, 69)], [(0, 1, 2)], YEL)
-for x, m in ((-52, BLUE), (-24, RED), (24, RED), (52, BLUE)): turret(x, m)
-arch = [(24*math.cos(math.pi - math.pi*i/30), GY, 26 + 20*math.sin(math.pi*i/30)) for i in range(31)]
+for x, m in ((-54, BLUE), (54, BLUE)): turret(x, m)
+# 정문 기둥: 거대한 적분 기호 ∫
+for sx in (-30, 30):
+    lathe('ibase', (sx, GY, 0), [(10, 0), (9, 5), (6, 6), (0.1, 6)], WHITE, 24, False)
+    S = [(-10, 16), (-9, 10), (-5, 7.5), (-1.5, 10), (-0.4, 18), (0, 30), (0, 45), (0.4, 62), (1.5, 74), (5, 81), (9, 78.5), (10, 72)]
+    fine = []
+    for i in range(len(S) - 1):
+        p0, p1, p2, p3 = (Vector((S[k][0], 0, S[k][1])) for k in (max(i - 1, 0), i, i + 1, min(i + 2, len(S) - 1)))
+        for j in range(8):
+            t = j/8; fine.append(0.5*((2*p1) + (p2 - p0)*t + (2*p0 - 5*p1 + 4*p2 - p3)*t*t + (3*p1 - p0 - 3*p2 + p3)*t*t*t))
+    fine.append(Vector((S[-1][0], 0, S[-1][1])))
+    tube('integral', [(sx + v.x, GY + v.y, v.z) for v in fine], 3.4, GOLD, 16)
+    for v in (fine[0], fine[-1]): ball(sx + v.x, GY, v.z, 4.8, GOLD, 24)
+    for z in (30, 45): tube('iring', circle(sx, GY, 5.0, z, 32), 0.7, RED, 6)
+arch = [(26*math.cos(math.pi - math.pi*i/30), GY, 26 + 20*math.sin(math.pi*i/30)) for i in range(31)]
 for dz, m, rad in ((0, RED, 2.2), (5, YEL, 1.6), (9, BLUE, 1.2)): tube('arch', [(x*(1 + dz/48), y, z + dz) for x, y, z in arch], rad, m, 10)
 for x, y, z in arch[1::2]: ball(x, GY - 2.8, z, 1.0, BULB, 8)
 for s in (-1, 1):
-    box('wing', (s*38, GY, 9), (18, 9, 18), PINK); box('wroof', (s*38, GY, 19), (20, 11, 2), GOLD)
+    box('wing', (s*42, GY, 9), (14, 9, 18), PINK); box('wroof', (s*42, GY, 19), (16, 11, 2), GOLD)
     for i in range(14): box('fence', (s*(68 + 10*i), GY + (i*i)*0.35, 4), (1.6, 1.6, 8), CANDY[i % 6])
     tube('frail', [(s*(68 + 10*i), GY + (i*i)*0.35, 6.5) for i in range(14)], 0.5, WHITE, 6)
 def stall(x, y, m):
