@@ -36,7 +36,7 @@
 ## 스킬
 
 기본기 1개 + 스킬 4개 = 총 5개. 슬롯 키는 [26_키-배정](../../../../../../설계도/26_키-배정.md)을 따른다
-(0=좌클릭/오른쪽 Shift, 1=Q, 2=R, 3=F, 4=G).
+(0=좌클릭/오른쪽 Shift, 1=Q, 2=R, 3=F. 패시브는 키가 없고 항상 적용).
 
 ### [0/좌클릭] 휘두르기(가닥)
 - skillId: `runa_s0` / ownerId: `runa_sr` / slot: 0
@@ -81,8 +81,8 @@
 - **사실 기반**: 작은 RNA가 특정 유전자의 발현을 막는다. **게임적 설정**: 끊기와 침묵.
 - 구현 메모: 보스는 24번 §3-6과 22번의 면역 규칙을 따른다.
 
-### [4/G] rRNA (패시브)
-- skillId: `runa_s4` / ownerId: `runa_sr` / slot: 4
+### [패시브] rRNA
+- skillId: `runa_s4` / ownerId: `runa_sr`
 - skillType: Passive / passiveTrigger: OnHit
 - nameKo: rRNA (실제 용어 — 리보솜 RNA)
 - descKo: 아미노산을 이어 붙여 한꺼번에 터뜨린다.

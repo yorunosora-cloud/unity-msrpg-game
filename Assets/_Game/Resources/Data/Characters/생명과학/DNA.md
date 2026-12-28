@@ -36,7 +36,7 @@
 ## 스킬
 
 기본기 1개 + 스킬 4개 = 총 5개. 슬롯 키는 [26_키-배정](../../../../../../설계도/26_키-배정.md)을 따른다
-(0=좌클릭/오른쪽 Shift, 1=Q, 2=R, 3=F, 4=G).
+(0=좌클릭/오른쪽 Shift, 1=Q, 2=R, 3=F. 패시브는 키가 없고 항상 적용).
 
 ### [0/좌클릭] 베기(염기쌍)
 - skillId: `genovia_s0` / ownerId: `genovia_sr` / slot: 0
@@ -84,8 +84,8 @@
 - 마일스톤(Lv.3): milestoneDescKo="증가 강화", +10%→+15%
 - **사실 기반**: 유전자는 단백질 등을 만드는 정보를 담은 DNA 구간이다. **게임적 설정**: 능력치 증가.
 
-### [4/G] 수복 (패시브)
-- skillId: `genovia_s4` / ownerId: `genovia_sr` / slot: 4
+### [패시브] 수복
+- skillId: `genovia_s4` / ownerId: `genovia_sr`
 - skillType: Passive
 - nameKo: 수복 (실제 용어 — DNA repair)
 - descKo: 틀어진 곳을 스스로 고친다.
